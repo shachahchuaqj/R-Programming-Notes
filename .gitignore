@@ -1,0 +1,19 @@
+/.quarto/
+**/*.quarto_ipynb
+
+# RStudio files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto temporary files
+.quarto/
+*_cache/
+
+# macOS system files
+.DS_Store
+
+# Environment variables
+.Renviron
+.env

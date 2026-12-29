@@ -1,0 +1,75 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "IDS R Notes"
+  subtitle: "R Programming and Data Analysis"
+  search: true
+
+  chapters:
+    - index.qmd
+
+    - part: "R Fundamentals"
+      chapters:
+        - chapters/01-basic-syntax.qmd
+        - chapters/02-data-structures.qmd
+        - chapters/03-importing-data.qmd
+
+    - part: "Data Wrangling"
+      chapters:
+        - chapters/04-data-manipulation.qmd
+        - chapters/05-grouping-aggregation.qmd
+        - chapters/06-combining-dataframes.qmd
+        - chapters/07-data-cleaning-transformation.qmd
+
+    - part: "Exploratory Data Analysis"
+      chapters:
+        - chapters/08-descriptive-statistics.qmd
+        - chapters/09-probability-simulation.qmd
+        - chapters/10-data-visualisation.qmd
+
+    - part: "Statistical Inference and Modelling"
+      chapters:
+        - chapters/11-hypothesis-testing.qmd
+        - chapters/12-regression-modelling.qmd
+
+    - part: "Machine Learning"
+      chapters:
+        - chapters/13-supervised-learning.qmd
+        - chapters/14-dimensionality-reduction.qmd
+
+    - part: "General Programming"
+      chapters:
+        - chapters/15-general-programming.qmd
+
+  appendices:
+    - revision/syntax-summary.qmd
+    - revision/common-mistakes.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+
+    number-sections: true
+
+    code-copy: true
+    code-fold: false
+    code-overflow: wrap
+
+    fig-align: center
+
+    smooth-scroll: true
+
+execute:
+  echo: true
+  warning: false
+  message: false
+  error: false
+
+lang: en-GB

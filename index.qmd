@@ -1,0 +1,110 @@
+---
+title: "IDS R Notes"
+format: html
+editor: visual
+---
+
+# Preface {.unnumbered}
+
+These notes cover R programming and its applications to the Introduction to Data Science (IDS) module at Imperial College London.
+
+The notes are organised thematically rather than chronologically, progressing from the fundamentals of R to data wrangling, exploratory data analysis, statistical inference, modelling and machine learning.
+
+## Organisation of notes
+
+The notes are divided into six parts:
+
+| Part | Title | Scope |
+|------------------------|------------------------|------------------------|
+| I | R Fundamentals | Basic syntax, data structures, indexing and importing data |
+| II | Data Wrangling | Manipulation, aggregation, joins, cleaning and transformation |
+| III | Exploratory Data Analysis | Descriptive statistics, probability and visualisation |
+| IV | Statistical Inference and Modelling | Hypothesis testing and regression |
+| V | Machine Learning | Supervised learning and dimensionality reduction |
+| VI | General Programming | Control flow, functions and general programming techniques |
+
+## Priority classifications
+
+Commands and concepts are classified according to their importance for examination revision.
+
+### [Essential (to memorise)]{.essential}
+
+Commands, syntax and concepts that should be recalled and applied without reference to documentation.
+
+For example, this includes:
+
+- Recalling the general syntax and principal arguments.
+- Writing and executing code independently.
+- Predict the output of a given code segment.
+- Identifying and correcting common errors.
+- Determining when the command is appropriate.
+
+### [Important (to understand)]{.important}
+
+Commands and concepts whose purpose, behaviour and principal arguments should be understood.
+
+One should be able to recognise and interpret their usage, although memorisation of every argument or implementation detail is not necessary.
+
+### [Supplementary]{.supplementary}
+
+Additional functionality, alternative implementations and extensions that are useful for broader proficiency in R, but are of lower priority for immediate examination revision.
+
+::: callout-note
+These classifications indicate revision priority rather than examinability. They are not official classifications provided by the module.
+:::
+
+## Package conventions
+
+The package associated with each function is specified where appropriate.
+
+Functions belonging to standard R packages, such as `base`, `stats` and `utils`, are generally available without explicitly loading a package in a standard R session.
+
+Functions belonging to external packages require the relevant package to be installed.
+
+A package may be loaded using:
+
+``` r
+library(package)
+```
+
+Alternatively, a function may be accessed directly from its package namespace:
+
+``` r
+package::function_name()
+```
+
+For example:
+
+``` r
+dplyr::filter()
+stats::lm()
+```
+
+## Code conventions
+
+General syntax is presented using non-executable code blocks. For example:
+
+``` r
+mean(x, na.rm = FALSE)
+```
+
+Worked examples are presented using executable R code blocks, allowing their outputs to be generated automatically.
+
+```{r}
+x <- c(1, 2, 3, 4, 5)
+mean(x)
+```
+
+Each chapter is intended to be largely self-contained, with the necessary packages and example datasets introduced where required.
+
+## Recommended approach to revision
+
+When revising a command, consider the following questions:
+
+1.  What is the purpose of the command?
+2.  Which package does it belong to?
+3.  What arguments does it accept?
+4.  What type of object does it return?
+5.  How does it affect the dimensions or structure of the data?
+6.  When should it be used instead of an alternative command?
+7.  What are the common mistakes associated with its usage?

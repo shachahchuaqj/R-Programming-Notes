@@ -1,0 +1,523 @@
+# Basic Syntax and Operations
+
+This chapter introduces the fundamental syntax, operators
+and data types used in R.
+
+## Packages and libraries
+
+[Essential (to memorise)]{.essential}
+
+A package is a collection of functions, datasets and
+documentation that extends the functionality of R.
+
+| Command | Purpose |
+|---|---|
+| `install.packages("package")` | Install a package |
+| `library(package)` | Load an installed package |
+| `package::function()` | Access a function from a specific package |
+| `help(function_name)` | Access documentation |
+| `?function_name` | Shorthand for accessing documentation |
+
+:::{.callout-tip}
+## Looking up during exam settings
+`?function_name` is useful in closed-book exam settings, and can be done in the console. 
+:::
+
+For example:
+
+```r
+install.packages("tidyverse")
+library(tidyverse)
+```
+
+A package generally only needs to be installed once,
+but must be loaded in each new R session if its functions
+are to be accessed directly.
+
+Alternatively, functions may be accessed without loading
+the entire package:
+
+```r
+dplyr::filter(df, GDP > 1000)
+```
+
+This is particularly useful when multiple packages contain
+functions with the same name, such as `dplyr::filter()`
+and `stats::filter()`.
+
+## Variables and assignment
+
+[Essential (to memorise)]{.essential}
+
+Variables are typically assigned using the assignment
+operator `<-`.
+
+```{r}
+x <- 5
+y <- 10
+z <- x + y
+
+z
+```
+
+Although `=` may also be used for assignment, `<-` is
+the conventional assignment operator in R.
+
+R is case-sensitive, meaning that `x` and `X` refer
+to different objects.
+
+Comments are preceded by `#` and are not executed.
+
+```{r}
+# This is a comment
+x <- 10
+```
+
+::: {.callout-warning}
+## Assignment and comparison
+
+Do not confuse the following:
+
+- `<-`: Assignment.
+- `=`: Assignment or specification of named arguments.
+- `==`: Equality comparison.
+:::
+
+## Arithmetic operators
+
+[Essential (to memorise)]{.essential}
+
+| Operator | Purpose | Example | Result |
+|---|---|---|---|
+| `+` | Addition | `7 + 3` | 10 |
+| `-` | Subtraction | `7 - 3` | 4 |
+| `*` | Multiplication | `7 * 3` | 21 |
+| `/` | Division | `7 / 2` | 3.5 |
+| `^` | Exponentiation | `2 ^ 3` | 8 |
+| `%%` | Modulo (remainder) | `7 %% 3` | 1 |
+| `%/%` | Integer division | `7 %/% 3` | 2 |
+
+Standard mathematical precedence applies. Parentheses
+may be used to explicitly specify the order of operations.
+
+```{r}
+2 + 3 * 4
+(2 + 3) * 4
+```
+
+### Common mathematical functions
+
+| Function | Purpose |
+|---|---|
+| `abs(x)` | Absolute value |
+| `sqrt(x)` | Square root |
+| `exp(x)` | Exponential function |
+| `log(x)` | Natural logarithm (i.e. $\ln{x}$) |
+| `log(x, base = b)` | Logarithm with base b |
+| `log10(x)` | Base-10 logarithm |
+| `round(x, digits = n)` | Round to n decimal places |
+| `floor(x)` | Round down to the nearest integer |
+| `ceiling(x)` | Round up to the nearest integer |
+
+```{r}
+sqrt(16)
+log(exp(2))
+round(3.14159, digits = 2)
+```
+
+## Relational operators
+
+[Essential (to memorise)]{.essential}
+
+Relational operators compare values and return logical
+values (`TRUE` or `FALSE`).
+
+| Operator | Meaning |
+|---|---|
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+
+```{r}
+x <- 5
+
+x == 5
+x != 5
+x > 3
+x <= 4
+```
+
+::: {.callout-tip}
+Relational operators can also be **applied elementwise**
+to vectors.
+
+```{r}
+x <- c(1, 3, 5, 7, 9)
+
+x > 4
+```
+
+The result is a logical vector of the same length as `x`.
+
+This behaviour is particularly important for logical
+indexing and filtering dataframes.
+:::
+
+## Logical operators
+
+[Essential (to memorise)]{.essential}
+
+Logical operators combine or modify logical conditions.
+
+| Operator | Meaning |
+|---|---|
+| `&` | Elementwise AND |
+| `\|` | Elementwise OR |
+| `!` | NOT |
+| `%in%` | Membership |
+
+### AND, OR and NOT
+
+```{r}
+x <- c(1, 3, 5, 7, 9)
+
+x > 3 & x < 9
+x < 3 | x > 7
+!(x > 5)
+```
+
+The truth tables for AND and OR are:
+
+| A | B | A & B | A OR B |
+|---|---|---|---|
+| TRUE | TRUE | TRUE | TRUE |
+| TRUE | FALSE | FALSE | TRUE |
+| FALSE | TRUE | FALSE | TRUE |
+| FALSE | FALSE | FALSE | FALSE |
+
+### Membership operator
+
+[Essential (to memorise)]{.essential}
+
+The `%in%` operator determines whether each element
+of one vector appears in another vector (similar to the logical $\in$, 
+but **applied elementwise**).
+
+```r
+x %in% y
+```
+
+```{r}
+x <- c("UK", "Japan", "Singapore", "France")
+
+x %in% c("Japan", "Singapore")
+```
+
+To test for non-membership, negate the condition.
+
+```{r}
+!(x %in% c("Japan", "Singapore"))
+```
+
+## Data types
+
+[Essential (to memorise)]{.essential}
+
+The main atomic data types in R are:
+
+| Data type | Description | Example in R | Python equivalent |
+|---|---|---|---|
+| Double | Numeric values | `3.14` | `float` |
+| Integer | Integer values | `3L` | `int` |
+| Character | Text | `"Singapore"` | `str` |
+| Logical | Boolean values | `TRUE`, `FALSE` | `bool` |
+| Complex | Complex numbers | `2 + 3i` | `complex` |
+| Raw | Raw bytes | `as.raw(10)` | `bytes` |
+
+Double, integer, character and logical values are
+the most relevant for introductory data analysis.
+
+::: {.callout-note}
+Unlike in Python, ordinary numerical literals in R are
+stored as doubles, even when they represent whole numbers.
+
+To explicitly create an integer in R, use the suffix `L`, as in `5L`.
+:::
+
+```{r}
+typeof(5)
+typeof(5L)
+typeof("5")
+typeof(TRUE)
+```
+
+### Factors
+
+[Important (to understand)]{.important}
+
+A **factor** represents categorical data with a defined
+set of possible values, known as *levels*.
+
+```{r}
+x <- factor(c("Low", "High", "Medium", "Low"))
+
+x
+```
+
+Factors are discussed in greater detail in the chapter
+on data structures.
+
+## Type inspection and coercion
+
+### Inspecting data types
+
+[Essential (to memorise)]{.essential}
+
+| Function | Purpose |
+|---|---|
+| `class(x)` | Determine the class of an object |
+| `typeof(x)` | Determine its underlying storage type |
+| `is.numeric(x)` | Check whether x is numeric |
+| `is.character(x)` | Check whether x is character |
+| `is.logical(x)` | Check whether x is logical |
+| `is.factor(x)` | Check whether x is a factor |
+
+The class of an object describes how it behaves,
+whereas its type describes how it is stored internally.
+
+```{r}
+x <- 5
+
+class(x)
+typeof(x)
+```
+
+These are not necessarily identical.
+
+```{r}
+x <- factor(c("A", "B", "A"))
+
+class(x)
+typeof(x)
+```
+
+### Explicit type conversion
+
+[Essential (to memorise)]{.essential}
+
+| Function | Purpose |
+|---|---|
+| `as.numeric(x)` | Convert to numeric |
+| `as.integer(x)` | Convert to integer |
+| `as.character(x)` | Convert to character |
+| `as.logical(x)` | Convert to logical |
+| `as.factor(x)` | Convert to factor |
+
+```{r}
+as.numeric("123")
+as.character(123)
+as.integer(3.9)
+as.numeric(TRUE)
+as.numeric(FALSE)
+```
+
+::: {.callout-tip}
+Logical values are converted to numerical values
+according to the following convention:
+
+$$
+\text{TRUE} = 1, \qquad \text{FALSE} = 0.
+$$
+:::
+
+::: {.callout-warning}
+## Converting character values to numeric
+
+Character values that cannot be interpreted as numbers
+are converted to `NA`, with a warning.
+
+```{r}
+#| warning: true
+
+as.numeric("hello")
+```
+:::
+
+### Implicit coercion
+
+[Important (to understand)]{.important}
+
+An atomic vector can only contain elements of 
+*a single underlying data type*.
+
+When elements of different types are combined,
+R automatically **converts them to a common type**.
+
+For the most commonly encountered types, the
+coercion hierarchy is:
+
+$$
+\text{Logical}
+\rightarrow \text{Integer}
+\rightarrow \text{Double}
+\rightarrow \text{Character}
+$$
+
+```{r}
+c(TRUE, 2, 3)
+c(1, 2, "three")
+```
+
+The elements of the second vector are all converted
+to character values.
+
+## Special values
+
+[Essential (to memorise)]{.essential}
+
+R contains several special values that represent
+missing, undefined or infinite quantities.
+
+| Value | Meaning | Example in R | Python equivalent |
+|---|---|---|---|
+| `NA` | Missing or unavailable value | Missing observation | `pd.NA` (pandas) |
+| `NaN` | Not a Number | `0 / 0` | `float("nan")` or `np.nan` |
+| `NULL` | Absence of an object or value | `NULL` | `None` |
+| `Inf` | Positive infinity | `1 / 0` | `float("inf")` or `np.inf` |
+| `-Inf` | Negative infinity | `-1 / 0` | `float("-inf")` or `-np.inf` |
+
+```{r}
+0 / 0
+1 / 0
+-1 / 0
+```
+
+::: {.callout-note appearance="minimal"}
+## Comparison with Python
+
+Unlike R, standard Python does not have a dedicated
+missing value equivalent to `NA`. However, pandas
+provides `pd.NA` for representing missing data.
+
+Furthermore, expressions such as `0 / 0` and `1 / 0`
+produce a `ZeroDivisionError` in standard Python,
+rather than returning `NaN` or `Inf` as in R.
+
+NumPy, however, generally behaves similarly to R
+for floating-point division by zero.
+:::
+
+### Identifying special values
+
+| Function | Purpose |
+|---|---|
+| `is.na(x)` | Identify missing values, including NaN |
+| `is.nan(x)` | Identify NaN values |
+| `is.null(x)` | Check whether an object is NULL |
+| `is.infinite(x)` | Identify infinite values |
+| `is.finite(x)` | Identify finite values |
+
+```{r}
+x <- c(1, NA, NaN, Inf, 5)
+
+is.na(x)
+is.nan(x)
+is.finite(x)
+```
+
+::: {.callout-warning}
+## Checking for missing values
+
+Do not use `x == NA` to identify missing values. 
+This is the same good habit as in Python.
+
+```{r}
+x <- c(1, NA, 3)
+
+x == NA
+is.na(x)
+```
+
+Comparisons involving `NA` generally produce `NA`
+rather than `TRUE` or `FALSE`.
+:::
+
+Missing data handling is discussed in greater detail
+in the chapter on data cleaning and transformation.
+
+## Vectorised operations
+
+[Essential (to memorise)]{.essential}
+
+Many operations in R are vectorised, meaning that
+they **operate on multiple elements simultaneously**
+without requiring an explicit loop.
+
+### Elementwise operations
+
+```{r}
+x <- c(1, 2, 3)
+y <- c(4, 5, 6)
+
+x + y
+x * y
+x ^ 2
+x > 1
+```
+
+Mathematical functions can also be vectorised.
+
+```{r}
+sqrt(c(1, 4, 9, 16))
+```
+
+### Recycling rule
+
+[Important (to understand)]{.important}
+
+When an operation involves vectors of different
+lengths, R may *recycle* the elements of the shorter
+vector to match the length of the longer vector.
+
+For example, a scalar is recycled across all
+elements of a vector.
+
+```{r}
+x <- c(1, 2, 3, 4)
+
+x + 10
+```
+
+Recycling also occurs when both operands are vectors.
+
+```{r}
+c(1, 2, 3, 4) + c(10, 20)
+```
+
+This is equivalent to:
+
+```{r}
+c(1, 2, 3, 4) + c(10, 20, 10, 20)
+```
+
+If the length of the longer vector is not an integer
+multiple of the length of the shorter vector, R
+generally produces a warning for arithmetic operations.
+
+```{r}
+#| warning: true
+
+c(1, 2, 3) + c(10, 20)
+```
+
+::: {.callout-warning}
+## Elementwise multiplication
+
+The `*` operator performs elementwise multiplication,
+not matrix multiplication.
+
+Matrix multiplication is performed using `%*%`.
+:::

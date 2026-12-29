@@ -1,0 +1,18 @@
+/* =========================================
+   Priority classifications
+   ========================================= */
+
+.essential {
+  color: #f22e4f;
+  font-weight: 600;
+}
+
+.important {
+  color: #f2d018;
+  font-weight: 600;
+}
+
+.supplementary {
+  color: #90d4c4;
+  font-weight: 600;
+}

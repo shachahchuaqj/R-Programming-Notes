@@ -1,0 +1,172 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "IDS R Notes",
+    "section": "",
+    "text": "Preface\nThese notes cover R programming and its applications to the Introduction to Data Science (IDS) module at Imperial College London.\nThe notes are organised thematically rather than chronologically, progressing from the fundamentals of R to data wrangling, exploratory data analysis, statistical inference, modelling and machine learning.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>IDS R Notes</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#organisation-of-notes",
+    "href": "index.html#organisation-of-notes",
+    "title": "IDS R Notes",
+    "section": "0.1 Organisation of notes",
+    "text": "0.1 Organisation of notes\nThe notes are divided into six parts:\n\n\n\n\n\n\n\n\nPart\nTitle\nScope\n\n\n\n\nI\nR Fundamentals\nBasic syntax, data structures, indexing and importing data\n\n\nII\nData Wrangling\nManipulation, aggregation, joins, cleaning and transformation\n\n\nIII\nExploratory Data Analysis\nDescriptive statistics, probability and visualisation\n\n\nIV\nStatistical Inference and Modelling\nHypothesis testing and regression\n\n\nV\nMachine Learning\nSupervised learning and dimensionality reduction\n\n\nVI\nGeneral Programming\nControl flow, functions and general programming techniques",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>IDS R Notes</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#priority-classifications",
+    "href": "index.html#priority-classifications",
+    "title": "IDS R Notes",
+    "section": "0.2 Priority classifications",
+    "text": "0.2 Priority classifications\nCommands and concepts are classified according to their importance for examination revision.\n\n0.2.1 Essential (to memorise)\nCommands, syntax and concepts that should be recalled and applied without reference to documentation.\nFor example, this includes:\n\nRecalling the general syntax and principal arguments.\nWriting and executing code independently.\nPredict the output of a given code segment.\nIdentifying and correcting common errors.\nDetermining when the command is appropriate.\n\n\n\n0.2.2 Important (to understand)\nCommands and concepts whose purpose, behaviour and principal arguments should be understood.\nOne should be able to recognise and interpret their usage, although memorisation of every argument or implementation detail is not necessary.\n\n\n0.2.3 Supplementary\nAdditional functionality, alternative implementations and extensions that are useful for broader proficiency in R, but are of lower priority for immediate examination revision.\n\n\n\n\n\n\nNote\n\n\n\nThese classifications indicate revision priority rather than examinability. They are not official classifications provided by the module.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>IDS R Notes</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#package-conventions",
+    "href": "index.html#package-conventions",
+    "title": "IDS R Notes",
+    "section": "0.3 Package conventions",
+    "text": "0.3 Package conventions\nThe package associated with each function is specified where appropriate.\nFunctions belonging to standard R packages, such as base, stats and utils, are generally available without explicitly loading a package in a standard R session.\nFunctions belonging to external packages require the relevant package to be installed.\nA package may be loaded using:\nlibrary(package)\nAlternatively, a function may be accessed directly from its package namespace:\npackage::function_name()\nFor example:\ndplyr::filter()\nstats::lm()",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>IDS R Notes</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#code-conventions",
+    "href": "index.html#code-conventions",
+    "title": "IDS R Notes",
+    "section": "0.4 Code conventions",
+    "text": "0.4 Code conventions\nGeneral syntax is presented using non-executable code blocks. For example:\nmean(x, na.rm = FALSE)\nWorked examples are presented using executable R code blocks, allowing their outputs to be generated automatically.\n\nx &lt;- c(1, 2, 3, 4, 5)\nmean(x)\n\n[1] 3\n\n\nEach chapter is intended to be largely self-contained, with the necessary packages and example datasets introduced where required.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>IDS R Notes</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#recommended-approach-to-revision",
+    "href": "index.html#recommended-approach-to-revision",
+    "title": "IDS R Notes",
+    "section": "0.5 Recommended approach to revision",
+    "text": "0.5 Recommended approach to revision\nWhen revising a command, consider the following questions:\n\nWhat is the purpose of the command?\nWhich package does it belong to?\nWhat arguments does it accept?\nWhat type of object does it return?\nHow does it affect the dimensions or structure of the data?\nWhen should it be used instead of an alternative command?\nWhat are the common mistakes associated with its usage?",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>IDS R Notes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html",
+    "href": "chapters/01-basic-syntax.html",
+    "title": "2  Basic Syntax and Operations",
+    "section": "",
+    "text": "2.1 Packages and libraries\nThis chapter introduces the fundamental syntax, operators and data types used in R.\nEssential (to memorise)\nA package is a collection of functions, datasets and documentation that extends the functionality of R.\nFor example:\nA package generally only needs to be installed once, but must be loaded in each new R session if its functions are to be accessed directly.\nAlternatively, functions may be accessed without loading the entire package:\nThis is particularly useful when multiple packages contain functions with the same name, such as dplyr::filter() and stats::filter().",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#packages-and-libraries",
+    "href": "chapters/01-basic-syntax.html#packages-and-libraries",
+    "title": "2  Basic Syntax and Operations",
+    "section": "",
+    "text": "Command\nPurpose\n\n\n\n\ninstall.packages(\"package\")\nInstall a package\n\n\nlibrary(package)\nLoad an installed package\n\n\npackage::function()\nAccess a function from a specific package\n\n\nhelp(function_name)\nAccess documentation\n\n\n?function_name\nShorthand for accessing documentation\n\n\n\n\n\n\n\n\n\nTipLooking up during exam settings\n\n\n\n?function_name is useful in closed-book exam settings, and can be done in the console.\n\n\n\ninstall.packages(\"tidyverse\")\nlibrary(tidyverse)\n\n\ndplyr::filter(df, GDP &gt; 1000)",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#variables-and-assignment",
+    "href": "chapters/01-basic-syntax.html#variables-and-assignment",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.2 Variables and assignment",
+    "text": "2.2 Variables and assignment\nEssential (to memorise)\nVariables are typically assigned using the assignment operator &lt;-.\n\nx &lt;- 5\ny &lt;- 10\nz &lt;- x + y\n\nz\n\n[1] 15\n\n\nAlthough = may also be used for assignment, &lt;- is the conventional assignment operator in R.\nR is case-sensitive, meaning that x and X refer to different objects.\nComments are preceded by # and are not executed.\n\n# This is a comment\nx &lt;- 10\n\n\n\n\n\n\n\nWarningAssignment and comparison\n\n\n\nDo not confuse the following:\n\n&lt;-: Assignment.\n=: Assignment or specification of named arguments.\n==: Equality comparison.",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#arithmetic-operators",
+    "href": "chapters/01-basic-syntax.html#arithmetic-operators",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.3 Arithmetic operators",
+    "text": "2.3 Arithmetic operators\nEssential (to memorise)\n\n\n\nOperator\nPurpose\nExample\nResult\n\n\n\n\n+\nAddition\n7 + 3\n10\n\n\n-\nSubtraction\n7 - 3\n4\n\n\n*\nMultiplication\n7 * 3\n21\n\n\n/\nDivision\n7 / 2\n3.5\n\n\n^\nExponentiation\n2 ^ 3\n8\n\n\n%%\nModulo (remainder)\n7 %% 3\n1\n\n\n%/%\nInteger division\n7 %/% 3\n2\n\n\n\nStandard mathematical precedence applies. Parentheses may be used to explicitly specify the order of operations.\n\n2 + 3 * 4\n\n[1] 14\n\n(2 + 3) * 4\n\n[1] 20\n\n\n\n2.3.1 Common mathematical functions\n\n\n\nFunction\nPurpose\n\n\n\n\nabs(x)\nAbsolute value\n\n\nsqrt(x)\nSquare root\n\n\nexp(x)\nExponential function\n\n\nlog(x)\nNatural logarithm (i.e. \\(\\ln{x}\\))\n\n\nlog(x, base = b)\nLogarithm with base b\n\n\nlog10(x)\nBase-10 logarithm\n\n\nround(x, digits = n)\nRound to n decimal places\n\n\nfloor(x)\nRound down to the nearest integer\n\n\nceiling(x)\nRound up to the nearest integer\n\n\n\n\nsqrt(16)\n\n[1] 4\n\nlog(exp(2))\n\n[1] 2\n\nround(3.14159, digits = 2)\n\n[1] 3.14",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#relational-operators",
+    "href": "chapters/01-basic-syntax.html#relational-operators",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.4 Relational operators",
+    "text": "2.4 Relational operators\nEssential (to memorise)\nRelational operators compare values and return logical values (TRUE or FALSE).\n\n\n\nOperator\nMeaning\n\n\n\n\n==\nEqual to\n\n\n!=\nNot equal to\n\n\n&gt;\nGreater than\n\n\n&lt;\nLess than\n\n\n&gt;=\nGreater than or equal to\n\n\n&lt;=\nLess than or equal to\n\n\n\n\nx &lt;- 5\n\nx == 5\n\n[1] TRUE\n\nx != 5\n\n[1] FALSE\n\nx &gt; 3\n\n[1] TRUE\n\nx &lt;= 4\n\n[1] FALSE\n\n\n\n\n\n\n\n\nTip\n\n\n\nRelational operators can also be applied elementwise to vectors.\n\nx &lt;- c(1, 3, 5, 7, 9)\n\nx &gt; 4\n\n[1] FALSE FALSE  TRUE  TRUE  TRUE\n\n\nThe result is a logical vector of the same length as x.\nThis behaviour is particularly important for logical indexing and filtering dataframes.",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#logical-operators",
+    "href": "chapters/01-basic-syntax.html#logical-operators",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.5 Logical operators",
+    "text": "2.5 Logical operators\nEssential (to memorise)\nLogical operators combine or modify logical conditions.\n\n\n\nOperator\nMeaning\n\n\n\n\n&\nElementwise AND\n\n\n\\|\nElementwise OR\n\n\n!\nNOT\n\n\n%in%\nMembership\n\n\n\n\n2.5.1 AND, OR and NOT\n\nx &lt;- c(1, 3, 5, 7, 9)\n\nx &gt; 3 & x &lt; 9\n\n[1] FALSE FALSE  TRUE  TRUE FALSE\n\nx &lt; 3 | x &gt; 7\n\n[1]  TRUE FALSE FALSE FALSE  TRUE\n\n!(x &gt; 5)\n\n[1]  TRUE  TRUE  TRUE FALSE FALSE\n\n\nThe truth tables for AND and OR are:\n\n\n\nA\nB\nA & B\nA OR B\n\n\n\n\nTRUE\nTRUE\nTRUE\nTRUE\n\n\nTRUE\nFALSE\nFALSE\nTRUE\n\n\nFALSE\nTRUE\nFALSE\nTRUE\n\n\nFALSE\nFALSE\nFALSE\nFALSE\n\n\n\n\n\n2.5.2 Membership operator\nEssential (to memorise)\nThe %in% operator determines whether each element of one vector appears in another vector (similar to the logical \\(\\in\\), but applied elementwise).\nx %in% y\n\nx &lt;- c(\"UK\", \"Japan\", \"Singapore\", \"France\")\n\nx %in% c(\"Japan\", \"Singapore\")\n\n[1] FALSE  TRUE  TRUE FALSE\n\n\nTo test for non-membership, negate the condition.\n\n!(x %in% c(\"Japan\", \"Singapore\"))\n\n[1]  TRUE FALSE FALSE  TRUE",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#data-types",
+    "href": "chapters/01-basic-syntax.html#data-types",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.6 Data types",
+    "text": "2.6 Data types\nEssential (to memorise)\nThe main atomic data types in R are:\n\n\n\nData type\nDescription\nExample in R\nPython equivalent\n\n\n\n\nDouble\nNumeric values\n3.14\nfloat\n\n\nInteger\nInteger values\n3L\nint\n\n\nCharacter\nText\n\"Singapore\"\nstr\n\n\nLogical\nBoolean values\nTRUE, FALSE\nbool\n\n\nComplex\nComplex numbers\n2 + 3i\ncomplex\n\n\nRaw\nRaw bytes\nas.raw(10)\nbytes\n\n\n\nDouble, integer, character and logical values are the most relevant for introductory data analysis.\n\n\n\n\n\n\nNote\n\n\n\nUnlike in Python, ordinary numerical literals in R are stored as doubles, even when they represent whole numbers.\nTo explicitly create an integer in R, use the suffix L, as in 5L.\n\n\n\ntypeof(5)\n\n[1] \"double\"\n\ntypeof(5L)\n\n[1] \"integer\"\n\ntypeof(\"5\")\n\n[1] \"character\"\n\ntypeof(TRUE)\n\n[1] \"logical\"\n\n\n\n2.6.1 Factors\nImportant (to understand)\nA factor represents categorical data with a defined set of possible values, known as levels.\n\nx &lt;- factor(c(\"Low\", \"High\", \"Medium\", \"Low\"))\n\nx\n\n[1] Low    High   Medium Low   \nLevels: High Low Medium\n\n\nFactors are discussed in greater detail in the chapter on data structures.",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#type-inspection-and-coercion",
+    "href": "chapters/01-basic-syntax.html#type-inspection-and-coercion",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.7 Type inspection and coercion",
+    "text": "2.7 Type inspection and coercion\n\n2.7.1 Inspecting data types\nEssential (to memorise)\n\n\n\nFunction\nPurpose\n\n\n\n\nclass(x)\nDetermine the class of an object\n\n\ntypeof(x)\nDetermine its underlying storage type\n\n\nis.numeric(x)\nCheck whether x is numeric\n\n\nis.character(x)\nCheck whether x is character\n\n\nis.logical(x)\nCheck whether x is logical\n\n\nis.factor(x)\nCheck whether x is a factor\n\n\n\nThe class of an object describes how it behaves, whereas its type describes how it is stored internally.\n\nx &lt;- 5\n\nclass(x)\n\n[1] \"numeric\"\n\ntypeof(x)\n\n[1] \"double\"\n\n\nThese are not necessarily identical.\n\nx &lt;- factor(c(\"A\", \"B\", \"A\"))\n\nclass(x)\n\n[1] \"factor\"\n\ntypeof(x)\n\n[1] \"integer\"\n\n\n\n\n2.7.2 Explicit type conversion\nEssential (to memorise)\n\n\n\nFunction\nPurpose\n\n\n\n\nas.numeric(x)\nConvert to numeric\n\n\nas.integer(x)\nConvert to integer\n\n\nas.character(x)\nConvert to character\n\n\nas.logical(x)\nConvert to logical\n\n\nas.factor(x)\nConvert to factor\n\n\n\n\nas.numeric(\"123\")\n\n[1] 123\n\nas.character(123)\n\n[1] \"123\"\n\nas.integer(3.9)\n\n[1] 3\n\nas.numeric(TRUE)\n\n[1] 1\n\nas.numeric(FALSE)\n\n[1] 0\n\n\n\n\n\n\n\n\nTip\n\n\n\nLogical values are converted to numerical values according to the following convention:\n\\[\n\\text{TRUE} = 1, \\qquad \\text{FALSE} = 0.\n\\]\n\n\n\n\n\n\n\n\nWarningConverting character values to numeric\n\n\n\nCharacter values that cannot be interpreted as numbers are converted to NA, with a warning.\n\nas.numeric(\"hello\")\n\nWarning: NAs introduced by coercion\n\n\n[1] NA\n\n\n\n\n\n\n2.7.3 Implicit coercion\nImportant (to understand)\nAn atomic vector can only contain elements of a single underlying data type.\nWhen elements of different types are combined, R automatically converts them to a common type.\nFor the most commonly encountered types, the coercion hierarchy is:\n\\[\n\\text{Logical}\n\\rightarrow \\text{Integer}\n\\rightarrow \\text{Double}\n\\rightarrow \\text{Character}\n\\]\n\nc(TRUE, 2, 3)\n\n[1] 1 2 3\n\nc(1, 2, \"three\")\n\n[1] \"1\"     \"2\"     \"three\"\n\n\nThe elements of the second vector are all converted to character values.",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#special-values",
+    "href": "chapters/01-basic-syntax.html#special-values",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.8 Special values",
+    "text": "2.8 Special values\nEssential (to memorise)\nR contains several special values that represent missing, undefined or infinite quantities.\n\n\n\n\n\n\n\n\n\nValue\nMeaning\nExample in R\nPython equivalent\n\n\n\n\nNA\nMissing or unavailable value\nMissing observation\npd.NA (pandas)\n\n\nNaN\nNot a Number\n0 / 0\nfloat(\"nan\") or np.nan\n\n\nNULL\nAbsence of an object or value\nNULL\nNone\n\n\nInf\nPositive infinity\n1 / 0\nfloat(\"inf\") or np.inf\n\n\n-Inf\nNegative infinity\n-1 / 0\nfloat(\"-inf\") or -np.inf\n\n\n\n\n0 / 0\n\n[1] NaN\n\n1 / 0\n\n[1] Inf\n\n-1 / 0\n\n[1] -Inf\n\n\n\n\n\n\n\n\nNoteComparison with Python\n\n\n\nUnlike R, standard Python does not have a dedicated missing value equivalent to NA. However, pandas provides pd.NA for representing missing data.\nFurthermore, expressions such as 0 / 0 and 1 / 0 produce a ZeroDivisionError in standard Python, rather than returning NaN or Inf as in R.\nNumPy, however, generally behaves similarly to R for floating-point division by zero.\n\n\n\n2.8.1 Identifying special values\n\n\n\nFunction\nPurpose\n\n\n\n\nis.na(x)\nIdentify missing values, including NaN\n\n\nis.nan(x)\nIdentify NaN values\n\n\nis.null(x)\nCheck whether an object is NULL\n\n\nis.infinite(x)\nIdentify infinite values\n\n\nis.finite(x)\nIdentify finite values\n\n\n\n\nx &lt;- c(1, NA, NaN, Inf, 5)\n\nis.na(x)\n\n[1] FALSE  TRUE  TRUE FALSE FALSE\n\nis.nan(x)\n\n[1] FALSE FALSE  TRUE FALSE FALSE\n\nis.finite(x)\n\n[1]  TRUE FALSE FALSE FALSE  TRUE\n\n\n\n\n\n\n\n\nWarningChecking for missing values\n\n\n\nDo not use x == NA to identify missing values. This is the same good habit as in Python.\n\nx &lt;- c(1, NA, 3)\n\nx == NA\n\n[1] NA NA NA\n\nis.na(x)\n\n[1] FALSE  TRUE FALSE\n\n\nComparisons involving NA generally produce NA rather than TRUE or FALSE.\n\n\nMissing data handling is discussed in greater detail in the chapter on data cleaning and transformation.",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-basic-syntax.html#vectorised-operations",
+    "href": "chapters/01-basic-syntax.html#vectorised-operations",
+    "title": "2  Basic Syntax and Operations",
+    "section": "2.9 Vectorised operations",
+    "text": "2.9 Vectorised operations\nEssential (to memorise)\nMany operations in R are vectorised, meaning that they operate on multiple elements simultaneously without requiring an explicit loop.\n\n2.9.1 Elementwise operations\n\nx &lt;- c(1, 2, 3)\ny &lt;- c(4, 5, 6)\n\nx + y\n\n[1] 5 7 9\n\nx * y\n\n[1]  4 10 18\n\nx ^ 2\n\n[1] 1 4 9\n\nx &gt; 1\n\n[1] FALSE  TRUE  TRUE\n\n\nMathematical functions can also be vectorised.\n\nsqrt(c(1, 4, 9, 16))\n\n[1] 1 2 3 4\n\n\n\n\n2.9.2 Recycling rule\nImportant (to understand)\nWhen an operation involves vectors of different lengths, R may recycle the elements of the shorter vector to match the length of the longer vector.\nFor example, a scalar is recycled across all elements of a vector.\n\nx &lt;- c(1, 2, 3, 4)\n\nx + 10\n\n[1] 11 12 13 14\n\n\nRecycling also occurs when both operands are vectors.\n\nc(1, 2, 3, 4) + c(10, 20)\n\n[1] 11 22 13 24\n\n\nThis is equivalent to:\n\nc(1, 2, 3, 4) + c(10, 20, 10, 20)\n\n[1] 11 22 13 24\n\n\nIf the length of the longer vector is not an integer multiple of the length of the shorter vector, R generally produces a warning for arithmetic operations.\n\nc(1, 2, 3) + c(10, 20)\n\nWarning in c(1, 2, 3) + c(10, 20): longer object length is not a multiple of\nshorter object length\n\n\n[1] 11 22 13\n\n\n\n\n\n\n\n\nWarningElementwise multiplication\n\n\n\nThe * operator performs elementwise multiplication, not matrix multiplication.\nMatrix multiplication is performed using %*%.",
+    "crumbs": [
+      "R Fundamentals",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Basic Syntax and Operations</span>"
+    ]
+  }
+]
