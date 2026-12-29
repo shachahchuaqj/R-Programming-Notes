@@ -216,11 +216,13 @@ x <- c("UK", "Japan", "Singapore", "France")
 x %in% c("Japan", "Singapore")
 ```
 
+::: {.callout-tip}
 To test for non-membership, negate the condition.
 
 ```{r}
 !(x %in% c("Japan", "Singapore"))
 ```
+:::
 
 ## Data types
 
@@ -395,7 +397,7 @@ missing, undefined or infinite quantities.
 -1 / 0
 ```
 
-::: {.callout-note appearance="minimal"}
+::: {.callout-note}
 ## Comparison with Python
 
 Unlike R, standard Python does not have a dedicated
