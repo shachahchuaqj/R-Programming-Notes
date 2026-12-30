@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -77,6 +112,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -180,13 +244,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-combining-dataframes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-data-cleaning-transformation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practice/02-data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Practice Questions (Data Wrangling)</span></span></a>
   </div>
 </li>
       </ul>
@@ -203,19 +273,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-probability-simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-data-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -232,13 +302,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-regression-modelling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
   </div>
 </li>
       </ul>
@@ -255,13 +325,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-supervised-learning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-dimensionality-reduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
   </div>
 </li>
       </ul>
@@ -278,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/15-general-programming.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -311,8 +381,65 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction-to-the-tidyverse" id="toc-introduction-to-the-tidyverse" class="nav-link active" data-scroll-target="#introduction-to-the-tidyverse"><span class="header-section-number">6.1</span> Introduction to the Tidyverse</a>
+  <ul class="collapse">
+  <li><a href="#tidy-data" id="toc-tidy-data" class="nav-link" data-scroll-target="#tidy-data"><span class="header-section-number">6.1.1</span> Tidy Data</a></li>
+  <li><a href="#example-dataset" id="toc-example-dataset" class="nav-link" data-scroll-target="#example-dataset"><span class="header-section-number">6.1.2</span> Example Dataset</a></li>
+  </ul></li>
+  <li><a href="#pipe-operators" id="toc-pipe-operators" class="nav-link" data-scroll-target="#pipe-operators"><span class="header-section-number">6.2</span> Pipe Operators</a>
+  <ul class="collapse">
+  <li><a href="#native-r-pipe" id="toc-native-r-pipe" class="nav-link" data-scroll-target="#native-r-pipe"><span class="header-section-number">6.2.1</span> Native R Pipe</a></li>
+  <li><a href="#the-dot-placeholder" id="toc-the-dot-placeholder" class="nav-link" data-scroll-target="#the-dot-placeholder"><span class="header-section-number">6.2.2</span> The Dot Placeholder</a></li>
+  </ul></li>
+  <li><a href="#selecting-and-extracting-columns" id="toc-selecting-and-extracting-columns" class="nav-link" data-scroll-target="#selecting-and-extracting-columns"><span class="header-section-number">6.3</span> Selecting and Extracting Columns</a>
+  <ul class="collapse">
+  <li><a href="#selecting-columns-with-select" id="toc-selecting-columns-with-select" class="nav-link" data-scroll-target="#selecting-columns-with-select"><span class="header-section-number">6.3.1</span> Selecting Columns with <code>select()</code></a></li>
+  <li><a href="#renaming-columns" id="toc-renaming-columns" class="nav-link" data-scroll-target="#renaming-columns"><span class="header-section-number">6.3.2</span> Renaming Columns</a></li>
+  <li><a href="#extracting-a-vector-with-pull" id="toc-extracting-a-vector-with-pull" class="nav-link" data-scroll-target="#extracting-a-vector-with-pull"><span class="header-section-number">6.3.3</span> Extracting a Vector with <code>pull()</code></a></li>
+  </ul></li>
+  <li><a href="#filtering-rows" id="toc-filtering-rows" class="nav-link" data-scroll-target="#filtering-rows"><span class="header-section-number">6.4</span> Filtering Rows</a>
+  <ul class="collapse">
+  <li><a href="#multiple-conditions" id="toc-multiple-conditions" class="nav-link" data-scroll-target="#multiple-conditions"><span class="header-section-number">6.4.1</span> Multiple Conditions</a></li>
+  <li><a href="#missing-values-in-conditions" id="toc-missing-values-in-conditions" class="nav-link" data-scroll-target="#missing-values-in-conditions"><span class="header-section-number">6.4.2</span> Missing Values in Conditions</a></li>
+  </ul></li>
+  <li><a href="#sorting-observations" id="toc-sorting-observations" class="nav-link" data-scroll-target="#sorting-observations"><span class="header-section-number">6.5</span> Sorting Observations</a>
+  <ul class="collapse">
+  <li><a href="#sorting-by-multiple-variables" id="toc-sorting-by-multiple-variables" class="nav-link" data-scroll-target="#sorting-by-multiple-variables"><span class="header-section-number">6.5.1</span> Sorting by Multiple Variables</a></li>
+  <li><a href="#comparison-with-standard-r" id="toc-comparison-with-standard-r" class="nav-link" data-scroll-target="#comparison-with-standard-r"><span class="header-section-number">6.5.2</span> Comparison with Standard R</a></li>
+  </ul></li>
+  <li><a href="#constructing-and-modifying-columns" id="toc-constructing-and-modifying-columns" class="nav-link" data-scroll-target="#constructing-and-modifying-columns"><span class="header-section-number">6.6</span> Constructing and Modifying Columns</a>
+  <ul class="collapse">
+  <li><a href="#constructing-multiple-columns" id="toc-constructing-multiple-columns" class="nav-link" data-scroll-target="#constructing-multiple-columns"><span class="header-section-number">6.6.1</span> Constructing Multiple Columns</a></li>
+  <li><a href="#modifying-and-removing-existing-columns" id="toc-modifying-and-removing-existing-columns" class="nav-link" data-scroll-target="#modifying-and-removing-existing-columns"><span class="header-section-number">6.6.2</span> Modifying and Removing Existing Columns</a></li>
+  <li><a href="#conditional-transformations-if_else" id="toc-conditional-transformations-if_else" class="nav-link" data-scroll-target="#conditional-transformations-if_else"><span class="header-section-number">6.6.3</span> Conditional Transformations: <code>if_else()</code></a></li>
+  <li><a href="#conditional-transformations-case_when" id="toc-conditional-transformations-case_when" class="nav-link" data-scroll-target="#conditional-transformations-case_when"><span class="header-section-number">6.6.4</span> Conditional Transformations: <code>case_when()</code></a></li>
+  </ul></li>
+  <li><a href="#lagged-and-leading-values" id="toc-lagged-and-leading-values" class="nav-link" data-scroll-target="#lagged-and-leading-values"><span class="header-section-number">6.7</span> Lagged and Leading Values</a>
+  <ul class="collapse">
+  <li><a href="#calculating-percentage-changes" id="toc-calculating-percentage-changes" class="nav-link" data-scroll-target="#calculating-percentage-changes"><span class="header-section-number">6.7.1</span> Calculating Percentage Changes</a></li>
+  </ul></li>
+  <li><a href="#selecting-rows-by-position-or-rank" id="toc-selecting-rows-by-position-or-rank" class="nav-link" data-scroll-target="#selecting-rows-by-position-or-rank"><span class="header-section-number">6.8</span> Selecting Rows by Position or Rank</a></li>
+  <li><a href="#removing-duplicate-observations" id="toc-removing-duplicate-observations" class="nav-link" data-scroll-target="#removing-duplicate-observations"><span class="header-section-number">6.9</span> Removing Duplicate Observations</a>
+  <ul class="collapse">
+  <li><a href="#distinct-values-across-selected-columns" id="toc-distinct-values-across-selected-columns" class="nav-link" data-scroll-target="#distinct-values-across-selected-columns"><span class="header-section-number">6.9.1</span> Distinct Values across Selected Columns</a></li>
+  </ul></li>
+  <li><a href="#combining-operations-into-pipelines" id="toc-combining-operations-into-pipelines" class="nav-link" data-scroll-target="#combining-operations-into-pipelines"><span class="header-section-number">6.10</span> Combining Operations into Pipelines</a>
+  <ul class="collapse">
+  <li><a href="#worked-example" id="toc-worked-example" class="nav-link" data-scroll-target="#worked-example"><span class="header-section-number">6.10.1</span> Worked Example</a></li>
+  <li><a href="#why-the-order-of-operations-matters" id="toc-why-the-order-of-operations-matters" class="nav-link" data-scroll-target="#why-the-order-of-operations-matters"><span class="header-section-number">6.10.2</span> Why the Order of Operations Matters</a></li>
+  </ul></li>
+  <li><a href="#essential-syntax-summary" id="toc-essential-syntax-summary" class="nav-link" data-scroll-target="#essential-syntax-summary"><span class="header-section-number">6.11</span> Essential Syntax Summary</a>
+  <ul class="collapse">
+  <li><a href="#essential-to-apply-independently" id="toc-essential-to-apply-independently" class="nav-link" data-scroll-target="#essential-to-apply-independently"><span class="header-section-number">6.11.1</span> Essential (to Apply Independently)</a></li>
+  <li><a href="#important-to-understand" id="toc-important-to-understand" class="nav-link" data-scroll-target="#important-to-understand"><span class="header-section-number">6.11.2</span> Important (to Understand)</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -336,8 +463,1475 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>This chapter introduces the principal <code>dplyr</code> operations for manipulating a single data frame. These operations provide a convenient alternative to the standard R indexing and vectorised operations introduced in Part I.</p>
+<p>The emphasis is on selecting, filtering, sorting and transforming data, and combining these operations into reproducible pipelines.</p>
+<section id="introduction-to-the-tidyverse" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="introduction-to-the-tidyverse"><span class="header-section-number">6.1</span> Introduction to the Tidyverse</h2>
+<p><span class="important">Important (to understand)</span></p>
+<p>The tidyverse is a collection of R packages designed for data analysis. The package most relevant to this chapter is <code>dplyr</code>, which provides functions for manipulating data frames and tibbles.</p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;1</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install once using console, if necessary</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Alternatively, <code>library(dplyr)</code> is sufficient for the core data manipulation functions in this chapter, including <code>%&gt;%</code>.</p>
+<section id="tidy-data" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="tidy-data"><span class="header-section-number">6.1.1</span> Tidy Data</h3>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p>A tidy dataset has the following characteristics:</p>
+<ul>
+<li>Each row represents one observation.</li>
+<li>Each column represents one variable.</li>
+<li>Each cell contains one value.</li>
+</ul>
+<p>The definition of an observation depends on the dataset. For example, a row of retail data might represent a transaction, whereas a row of stock market data might represent one trading day.</p>
+<p>Reshaping data into tidy format will be discussed in the chapter on data cleaning and transformation.</p>
+</section>
+<section id="example-dataset" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="example-dataset"><span class="header-section-number">6.1.2</span> Example Dataset</h3>
+<p>Consider the following synthetic dataset of sales transactions, which will be used throughout this chapter.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">101</span><span class="sc">:</span><span class="dv">108</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Manchester"</span>, <span class="st">"Leeds"</span>, <span class="st">"London"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Manchester"</span>, <span class="st">"Leeds"</span>, <span class="st">"London"</span>, <span class="st">"London"</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">channel =</span> <span class="fu">c</span>(<span class="st">"Online"</span>, <span class="st">"Store"</span>, <span class="st">"Online"</span>, <span class="st">"Store"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Online"</span>, <span class="cn">NA</span>, <span class="st">"Online"</span>, <span class="st">"Online"</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">price =</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">75</span>, <span class="dv">40</span>, <span class="dv">250</span>, <span class="dv">100</span>, <span class="dv">90</span>, <span class="cn">NA</span>, <span class="dv">150</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">quantity =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">unit_cost =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">50</span>, <span class="dv">25</span>, <span class="dv">180</span>, <span class="dv">60</span>, <span class="dv">55</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   103 Leeds      Online     40        5        25
+4   104 London     Store     250        1       180
+5   105 Manchester Online    100        4        60
+6   106 Leeds      &lt;NA&gt;       90        2        55
+7   107 London     Online     NA        3        75
+8   108 London     Online    150        2       100</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="pipe-operators" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="pipe-operators"><span class="header-section-number">6.2</span> Pipe Operators</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr or tidyverse (<code>%&gt;%</code>)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p>The pipe operator <code>%&gt;%</code> <strong>passes the result of the expression on its left into the function on its right</strong>, generally as the first argument.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">f</span>()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalent to:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">f</span>(x)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%&gt;%</span> <span class="fu">f</span>(y)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalent to:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">f</span>(x, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For example:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8</code></pre>
+</div>
+</div>
+<p>Pipes are particularly useful when several operations need to be performed sequentially.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(region, price) <span class="sc">%&gt;%</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(price <span class="sc">&gt;=</span> <span class="dv">100</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  region     price
+  &lt;chr&gt;      &lt;dbl&gt;
+1 London       250
+2 London       150
+3 London       120
+4 Manchester   100</code></pre>
+</div>
+</div>
+<p>Without pipes, the equivalent code is:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">arrange</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">select</span>(sales, region, price), price <span class="sc">&gt;=</span> <span class="dv">100</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">desc</span>(price)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  region     price
+  &lt;chr&gt;      &lt;dbl&gt;
+1 London       250
+2 London       150
+3 London       120
+4 Manchester   100</code></pre>
+</div>
+</div>
+<p>The piped expression is read from top to bottom, whereas the nested expression is evaluated from the innermost function outwards.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Storing the Result of a Pipeline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Displaying the result of a pipeline does not automatically modify the original data frame.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To retain the result, use assignment.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>london_sales <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This creates a new object while preserving <code>sales</code>. To overwrite the original object, assign the result back to <code>sales</code> explicitly.</p>
+</div>
+</div>
+<section id="native-r-pipe" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="native-r-pipe"><span class="header-section-number">6.2.1</span> Native R Pipe</h3>
+<p><span class="important">Important (to understand)</span></p>
+<p>Modern versions of R (R 4.1 or later) provide the native pipe operator <code>|&gt;</code>, which does not require a package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+     id price
+  &lt;int&gt; &lt;dbl&gt;
+1   101   120
+2   104   250
+3   107    NA
+4   108   150</code></pre>
+</div>
+</div>
+<p>For ordinary data manipulation pipelines, the two pipe operators can usually be used interchangeably.</p>
+</section>
+<section id="the-dot-placeholder" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="the-dot-placeholder"><span class="header-section-number">6.2.2</span> The Dot Placeholder</h3>
+<p><span class="important">Important (to understand)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p>With <code>%&gt;%</code>, the dot <code>.</code> can specify where the piped object should appear in the next function call. This is useful when it is not the first argument.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Leeds"</span>) <span class="sc">%&gt;%</span> <span class="fu">paste</span>(<span class="st">"Region:"</span>, .)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Region: London" "Region: Leeds" </code></pre>
+</div>
+</div>
+<p>This is equivalent to:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"Region:"</span>, <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Leeds"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Region: London" "Region: Leeds" </code></pre>
+</div>
+</div>
+<p>The dot placeholder is a feature of <code>%&gt;%</code>, not the native <code>|&gt;</code> pipe.</p>
+</section>
+</section>
+<section id="selecting-and-extracting-columns" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="selecting-and-extracting-columns"><span class="header-section-number">6.3</span> Selecting and Extracting Columns</h2>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<section id="selecting-columns-with-select" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="selecting-columns-with-select"><span class="header-section-number">6.3.1</span> Selecting Columns with <code>select()</code></h3>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;1</span></p>
+<p><code>select()</code> chooses columns and returns a data frame or tibble. It does not filter rows.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(df, col1, col2)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Or:</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">select</span>(col1, col2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">select</span>(id, region, price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 3
+     id region     price
+  &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt;
+1   101 London       120
+2   102 Manchester    75
+3   103 Leeds         40
+4   104 London       250
+5   105 Manchester   100
+6   106 Leeds         90
+7   107 London        NA
+8   108 London       150</code></pre>
+</div>
+</div>
+<p>The columns appear in the order specified.</p>
+<p>To exclude columns, use the minus sign.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="sc">-</span>channel, <span class="sc">-</span>unit_cost)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+     id region     price quantity
+  &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt;    &lt;dbl&gt;
+1   101 London       120        3
+2   102 Manchester    75        2
+3   103 Leeds         40        5
+4   104 London       250        1
+5   105 Manchester   100        4
+6   106 Leeds         90        2
+7   107 London        NA        3
+8   108 London       150        2</code></pre>
+</div>
+</div>
+<p>To select a consecutive range of columns in their existing order, use <code>:</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">select</span>(region<span class="sc">:</span>quantity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+  region     channel price quantity
+  &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;
+1 London     Online    120        3
+2 Manchester Store      75        2
+3 Leeds      Online     40        5
+4 London     Store     250        1
+5 Manchester Online    100        4
+6 Leeds      &lt;NA&gt;       90        2
+7 London     Online     NA        3
+8 London     Online    150        2</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Column Names
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Within most <code>dplyr</code> verbs, <strong>column names are written directly</strong>, without quotation marks or the <code>$</code> operator. For a non-syntactic name containing spaces, use backticks, such as <code>select(df, `Unit Price`)</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Selection Helpers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="important">Important (to understand)</span></p>
+<p>The following helpers allow columns to be selected according to their names or data types.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>starts_with("prefix")</code></td>
+<td>Names starting with a prefix</td>
+</tr>
+<tr class="even">
+<td><code>ends_with("suffix")</code></td>
+<td>Names ending with a suffix</td>
+</tr>
+<tr class="odd">
+<td><code>contains("text")</code></td>
+<td>Names containing text</td>
+</tr>
+<tr class="even">
+<td><code>where(is.numeric)</code></td>
+<td>All numeric columns</td>
+</tr>
+<tr class="odd">
+<td><code>everything()</code></td>
+<td>All columns (useful for retaining the remaining columns after reordering)</td>
+</tr>
+<tr class="even">
+<td><code>all_of(cols)</code></td>
+<td>Columns specified by an external character vector</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">where</span>(is.numeric))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+     id price quantity unit_cost
+  &lt;int&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101   120        3        80
+2   102    75        2        50
+3   103    40        5        25
+4   104   250        1       180
+5   105   100        4        60
+6   106    90        2        55
+7   107    NA        3        75
+8   108   150        2       100</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"region"</span>, <span class="st">"channel"</span>, <span class="st">"price"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="fu">all_of</span>(cols))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 3
+  region     channel price
+  &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;
+1 London     Online    120
+2 Manchester Store      75
+3 Leeds      Online     40
+4 London     Store     250
+5 Manchester Online    100
+6 Leeds      &lt;NA&gt;       90
+7 London     Online     NA
+8 London     Online    150</code></pre>
+</div>
+</div>
+<p>Use <code>all_of()</code> when the column names are stored in a character vector rather than written directly in the command. It gives an error if any requested name is absent; <code>any_of(cols)</code> instead ignores absent names.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Relocating Columns
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="supplementary">Supplementary</span></p>
+<p><code>relocate()</code> changes column order without removing columns or changing their values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">relocate</span>(price, <span class="at">.after =</span> id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+     id price region     channel quantity unit_cost
+  &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;      &lt;dbl&gt;     &lt;dbl&gt;
+1   101   120 London     Online         3        80
+2   102    75 Manchester Store          2        50
+3   103    40 Leeds      Online         5        25
+4   104   250 London     Store          1       180
+5   105   100 Manchester Online         4        60
+6   106    90 Leeds      &lt;NA&gt;           2        55
+7   107    NA London     Online         3        75
+8   108   150 London     Online         2       100</code></pre>
+</div>
+</div>
+<p>Use <code>.before</code> or <code>.after</code> to specify the desired position.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="renaming-columns" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="renaming-columns"><span class="header-section-number">6.3.2</span> Renaming Columns</h3>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The syntax of <code>rename()</code> is <code>new_name = old_name</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">transaction_id =</span> id, <span class="at">unit_price =</span> price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+  transaction_id region     channel unit_price quantity unit_cost
+           &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1            101 London     Online         120        3        80
+2            102 Manchester Store           75        2        50
+3            103 Leeds      Online          40        5        25
+4            104 London     Store          250        1       180
+5            105 Manchester Online         100        4        60
+6            106 Leeds      &lt;NA&gt;            90        2        55
+7            107 London     Online          NA        3        75
+8            108 London     Online         150        2       100</code></pre>
+</div>
+</div>
+<p>All other columns are retained. Renaming can also be performed within <code>select()</code>, but only the selected columns are retained.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">select</span>(<span class="at">transaction_id =</span> id, <span class="at">unit_price =</span> price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 2
+  transaction_id unit_price
+           &lt;int&gt;      &lt;dbl&gt;
+1            101        120
+2            102         75
+3            103         40
+4            104        250
+5            105        100
+6            106         90
+7            107         NA
+8            108        150</code></pre>
+</div>
+</div>
+</section>
+<section id="extracting-a-vector-with-pull" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="extracting-a-vector-with-pull"><span class="header-section-number">6.3.3</span> Extracting a Vector with <code>pull()</code></h3>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p><code>pull()</code> extracts a column as a vector, making it particularly useful at the end of a pipeline.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">pull</span>(price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 120  75  40 250 100  90  NA 150</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(price) <span class="sc">%&gt;%</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 173.3333</code></pre>
+</div>
+</div>
+<p>The distinction between selecting and extracting a column is important, as discussed in Chapter 2.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Return type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>df %&gt;% select(price)</code></td>
+<td>One-column data frame or tibble</td>
+</tr>
+<tr class="even">
+<td><code>df %&gt;% pull(price)</code></td>
+<td>Vector</td>
+</tr>
+<tr class="odd">
+<td><code>df$price</code></td>
+<td>Vector</td>
+</tr>
+<tr class="even">
+<td><code>df[["price"]]</code></td>
+<td>Vector</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-column data frame should <strong>not</strong> be passed directly into <code>mean()</code> to obtain the mean of the column. Use <code>pull()</code> or an equivalent extraction operation first.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="filtering-rows" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="filtering-rows"><span class="header-section-number">6.4</span> Filtering Rows</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: pp.&nbsp;1-2</span></p>
+<p><code>filter()</code> retains rows for which a logical condition evaluates to <code>TRUE</code>. Columns are retained unless a separate selection operation is performed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 6
+     id region channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London Online    120        3        80
+2   104 London Store     250        1       180
+3   107 London Online     NA        3        75
+4   108 London Online    150        2       100</code></pre>
+</div>
+</div>
+<p>This corresponds to logical row indexing in standard R. Within <code>filter()</code>, however, the <strong>column names can be written directly</strong>.</p>
+<section id="multiple-conditions" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="multiple-conditions"><span class="header-section-number">6.4.1</span> Multiple Conditions</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span>, price <span class="sc">&gt;=</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+     id region channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London Online    120        3        80
+2   104 London Store     250        1       180
+3   108 London Online    150        2       100</code></pre>
+</div>
+</div>
+<p>Multiple conditions separated by commas can be combined using AND. The above expression is equivalent to:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span> <span class="sc">&amp;</span> price <span class="sc">&gt;=</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+     id region channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London Online    120        3        80
+2   104 London Store     250        1       180
+3   108 London Online    150        2       100</code></pre>
+</div>
+</div>
+<p>For OR conditions, use the elementwise operator <code>|</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">==</span> <span class="st">"London"</span> <span class="sc">|</span> region <span class="sc">==</span> <span class="st">"Manchester"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   104 London     Store     250        1       180
+4   105 Manchester Online    100        4        60
+5   107 London     Online     NA        3        75
+6   108 London     Online    150        2       100</code></pre>
+</div>
+</div>
+<p>For membership in a set, <code>%in%</code> is usually more concise.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(region <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Manchester"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   104 London     Store     250        1       180
+4   105 Manchester Online    100        4        60
+5   107 London     Online     NA        3        75
+6   108 London     Online    150        2       100</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equal to a value</td>
+<td><code>filter(x == value)</code></td>
+</tr>
+<tr class="even">
+<td>Both conditions</td>
+<td><code>filter(a &amp; b)</code> or <code>filter(a, b)</code></td>
+</tr>
+<tr class="odd">
+<td>At least one condition</td>
+<td><code>filter(a | b)</code></td>
+</tr>
+<tr class="even">
+<td>Membership</td>
+<td><code>filter(x %in% c(a, b))</code></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Filtering within an Interval
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p><code>between(x, lower, upper)</code> checks whether values lie within an inclusive interval.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">between</span>(price, <span class="dv">75</span>, <span class="dv">150</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   105 Manchester Online    100        4        60
+4   106 Leeds      &lt;NA&gt;       90        2        55
+5   108 London     Online    150        2       100</code></pre>
+</div>
+</div>
+<p>This is equivalent to <code>filter(price &gt;= 75 &amp; price &lt;= 150)</code>. In particular, both boundary values are included.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="missing-values-in-conditions" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="missing-values-in-conditions"><span class="header-section-number">6.4.2</span> Missing Values in Conditions</h3>
+<p>Unlike ordinary logical subsetting with <code>[</code>, <code>filter()</code> <strong>drops observations for which the condition is <code>NA</code> as well as <code>FALSE</code></strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(price <span class="sc">&gt;=</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   104 London     Store     250        1       180
+3   105 Manchester Online    100        4        60
+4   108 London     Online    150        2       100</code></pre>
+</div>
+</div>
+<p>To explicitly select missing or non-missing values:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">is.na</span>(price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 6
+     id region channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   107 London Online     NA        3        75</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(price), <span class="sc">!</span><span class="fu">is.na</span>(channel))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   103 Leeds      Online     40        5        25
+4   104 London     Store     250        1       180
+5   105 Manchester Online    100        4        60
+6   108 London     Online    150        2       100</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not use <code>x == NA</code> or <code>x != NA</code>. These comparisons do not test missingness correctly. Use <code>is.na(x)</code> or <code>!is.na(x)</code>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sorting-observations" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sorting-observations"><span class="header-section-number">6.5</span> Sorting Observations</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p><code>arrange()</code> changes the order of the rows without removing observations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   103 Leeds      Online     40        5        25
+2   102 Manchester Store      75        2        50
+3   106 Leeds      &lt;NA&gt;       90        2        55
+4   105 Manchester Online    100        4        60
+5   101 London     Online    120        3        80
+6   108 London     Online    150        2       100
+7   104 London     Store     250        1       180
+8   107 London     Online     NA        3        75</code></pre>
+</div>
+</div>
+<p>By default, sorting is ascending. <strong>Use <code>desc()</code> for descending order.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   104 London     Store     250        1       180
+2   108 London     Online    150        2       100
+3   101 London     Online    120        3        80
+4   105 Manchester Online    100        4        60
+5   106 Leeds      &lt;NA&gt;       90        2        55
+6   102 Manchester Store      75        2        50
+7   103 Leeds      Online     40        5        25
+8   107 London     Online     NA        3        75</code></pre>
+</div>
+</div>
+<p>For ordinary local data frames and tibbles, missing values are placed last even when sorting in descending order.</p>
+<section id="sorting-by-multiple-variables" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="sorting-by-multiple-variables"><span class="header-section-number">6.5.1</span> Sorting by Multiple Variables</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(region, <span class="fu">desc</span>(price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   106 Leeds      &lt;NA&gt;       90        2        55
+2   103 Leeds      Online     40        5        25
+3   104 London     Store     250        1       180
+4   108 London     Online    150        2       100
+5   101 London     Online    120        3        80
+6   107 London     Online     NA        3        75
+7   105 Manchester Online    100        4        60
+8   102 Manchester Store      75        2        50</code></pre>
+</div>
+</div>
+<p>One neat thing about <code>arrange()</code> is that the observations <strong>can be sorted by multiple variables</strong> and by some priority order of those variables. In this example, the observations are first sorted alphabetically by region. Within observations sharing the same region, they are sorted by price in descending order.</p>
+</section>
+<section id="comparison-with-standard-r" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="comparison-with-standard-r"><span class="header-section-number">6.5.2</span> Comparison with Standard R</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Standard R</th>
+<th>dplyr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sort a vector</td>
+<td><code>sort(x)</code></td>
+<td>Not required</td>
+</tr>
+<tr class="even">
+<td>Obtain sorting indices</td>
+<td><code>order(x)</code></td>
+<td>Not required</td>
+</tr>
+<tr class="odd">
+<td>Sort data frame rows</td>
+<td><code>df[order(df$x), ]</code></td>
+<td><code>df %&gt;% arrange(x)</code></td>
+</tr>
+<tr class="even">
+<td>Sort rows in descending order</td>
+<td><code>df[order(df$x, decreasing = TRUE), ]</code></td>
+<td><code>df %&gt;% arrange(desc(x))</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>sort()</code> returns sorted values, whereas <code>order()</code> returns the positions required to sort them. <code>arrange()</code> returns the entire reordered data frame.</p>
+</section>
+</section>
+<section id="constructing-and-modifying-columns" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="constructing-and-modifying-columns"><span class="header-section-number">6.6</span> Constructing and Modifying Columns</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: pp.&nbsp;1-2</span></p>
+<p><code>mutate()</code> has two important uses: <strong>creating new columns</strong>, and <strong>modifying existing columns in-place</strong> while preserving the number of observations. It is the tidyverse equivalent of assigning vectorised expressions to data frame columns.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">new_column =</span> expression)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">revenue =</span> price <span class="sc">*</span> quantity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 7
+     id region     channel price quantity unit_cost revenue
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1   101 London     Online    120        3        80     360
+2   102 Manchester Store      75        2        50     150
+3   103 Leeds      Online     40        5        25     200
+4   104 London     Store     250        1       180     250
+5   105 Manchester Online    100        4        60     400
+6   106 Leeds      &lt;NA&gt;       90        2        55     180
+7   107 London     Online     NA        3        75      NA
+8   108 London     Online    150        2       100     300</code></pre>
+</div>
+</div>
+<section id="constructing-multiple-columns" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="constructing-multiple-columns"><span class="header-section-number">6.6.1</span> Constructing Multiple Columns</h3>
+<p>Multiple new columns can be defined in the same call. A newly constructed column can be used in subsequent expressions within that call.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">revenue =</span> price <span class="sc">*</span> quantity,</span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_cost =</span> unit_cost <span class="sc">*</span> quantity,</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">profit =</span> revenue <span class="sc">-</span> total_cost,</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">profit_margin =</span> profit <span class="sc">/</span> revenue <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a>sales_revenue</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 10
+     id region     channel price quantity unit_cost revenue total_cost profit
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;
+1   101 London     Online    120        3        80     360        240    120
+2   102 Manchester Store      75        2        50     150        100     50
+3   103 Leeds      Online     40        5        25     200        125     75
+4   104 London     Store     250        1       180     250        180     70
+5   105 Manchester Online    100        4        60     400        240    160
+6   106 Leeds      &lt;NA&gt;       90        2        55     180        110     70
+7   107 London     Online     NA        3        75      NA        225     NA
+8   108 London     Online    150        2       100     300        200    100
+# ℹ 1 more variable: profit_margin &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>Here, the example assumes that known revenues are non-zero. Missing prices naturally produce missing revenues and profits.</p>
+</section>
+<section id="modifying-and-removing-existing-columns" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="modifying-and-removing-existing-columns"><span class="header-section-number">6.6.2</span> Modifying and Removing Existing Columns</h3>
+<p>If the new column name already exists, <code>mutate()</code> replaces the value of that column in the returned data frame.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">price =</span> price <span class="sc">*</span> <span class="fl">0.9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online  108          3        80
+2   102 Manchester Store    67.5        2        50
+3   103 Leeds      Online   36          5        25
+4   104 London     Store   225          1       180
+5   105 Manchester Online   90          4        60
+6   106 Leeds      &lt;NA&gt;     81          2        55
+7   107 London     Online   NA          3        75
+8   108 London     Online  135          2       100</code></pre>
+</div>
+</div>
+<p>To preserve the original variable, use a different name instead.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">discounted_price =</span> price <span class="sc">*</span> <span class="fl">0.9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 7
+     id region     channel price quantity unit_cost discounted_price
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;            &lt;dbl&gt;
+1   101 London     Online    120        3        80            108  
+2   102 Manchester Store      75        2        50             67.5
+3   103 Leeds      Online     40        5        25             36  
+4   104 London     Store     250        1       180            225  
+5   105 Manchester Online    100        4        60             90  
+6   106 Leeds      &lt;NA&gt;       90        2        55             81  
+7   107 London     Online     NA        3        75             NA  
+8   108 London     Online    150        2       100            135  </code></pre>
+</div>
+</div>
+<p>As with matrices and other data frame operations, setting a column equal to <code>NULL</code> removes it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">total_cost =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 9
+     id region     channel price quantity unit_cost revenue profit profit_margin
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;         &lt;dbl&gt;
+1   101 London     Online    120        3        80     360    120          33.3
+2   102 Manchester Store      75        2        50     150     50          33.3
+3   103 Leeds      Online     40        5        25     200     75          37.5
+4   104 London     Store     250        1       180     250     70          28  
+5   105 Manchester Online    100        4        60     400    160          40  
+6   106 Leeds      &lt;NA&gt;       90        2        55     180     70          38.9
+7   107 London     Online     NA        3        75      NA     NA          NA  
+8   108 London     Online    150        2       100     300    100          33.3</code></pre>
+</div>
+</div>
+<p>An equivalent way to remove the column is <code>select(-total_cost)</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mutation versus Presentation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If a question asks for a rounded value to be displayed while retaining its original precision, do not overwrite the original column using <code>mutate()</code> or assignment. <em>Instead, round the extracted value when displaying it</em>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span> <span class="fu">pull</span>(profit_margin) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</section>
+<section id="conditional-transformations-if_else" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="conditional-transformations-if_else"><span class="header-section-number">6.6.3</span> Conditional Transformations: <code>if_else()</code></h3>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><code>if_else()</code> performs a vectorised conditional operation. It is useful when there are two possible outcomes for each observation.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">if_else</span>(condition, true, false)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">order_size =</span> <span class="fu">if_else</span>(revenue <span class="sc">&gt;=</span> <span class="dv">300</span>, <span class="st">"Large"</span>, <span class="st">"Small"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, revenue, order_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 3
+     id revenue order_size
+  &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;     
+1   101     360 Large     
+2   102     150 Small     
+3   103     200 Small     
+4   104     250 Small     
+5   105     400 Large     
+6   106     180 Small     
+7   107      NA &lt;NA&gt;      
+8   108     300 Large     </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A missing condition normally produces a missing result. To explicitly assign a value for missing conditions, use the <code>missing</code> argument.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">order_size =</span> <span class="fu">if_else</span>(</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>    revenue <span class="sc">&gt;=</span> <span class="dv">300</span>, <span class="st">"Large"</span>, <span class="st">"Small"</span>, <span class="at">missing =</span> <span class="st">"Unknown"</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, revenue, order_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 3
+     id revenue order_size
+  &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;     
+1   101     360 Large     
+2   102     150 Small     
+3   103     200 Small     
+4   104     250 Small     
+5   105     400 Large     
+6   106     180 Small     
+7   107      NA Unknown   
+8   108     300 Large     </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The alternatives should have compatible types. Base R also provides <code>ifelse(condition, yes, no)</code>, which does not require <code>dplyr</code>, but its type coercion behaviour differs.</p>
+<p>Unlike the ordinary <code>if</code> statement, these functions can evaluate a different condition for each element of a vector.</p>
+</section>
+<section id="conditional-transformations-case_when" class="level3" data-number="6.6.4">
+<h3 data-number="6.6.4" class="anchored" data-anchor-id="conditional-transformations-case_when"><span class="header-section-number">6.6.4</span> Conditional Transformations: <code>case_when()</code></h3>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p><code>case_when()</code> is useful when observations may <strong>fall into more than two categories</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">case_when</span>(</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>  condition1 <span class="sc">~</span> result1,</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>  condition2 <span class="sc">~</span> result2,</span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>  <span class="cn">TRUE</span> <span class="sc">~</span> default_result</span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span></span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">order_size =</span> <span class="fu">case_when</span>(</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">is.na</span>(revenue) <span class="sc">~</span> <span class="st">"Unknown"</span>,</span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>    revenue <span class="sc">&gt;=</span> <span class="dv">400</span> <span class="sc">~</span> <span class="st">"High"</span>,</span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>    revenue <span class="sc">&gt;=</span> <span class="dv">250</span> <span class="sc">~</span> <span class="st">"Medium"</span>,</span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Low"</span></span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, revenue, order_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 3
+     id revenue order_size
+  &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;     
+1   101     360 Medium    
+2   102     150 Low       
+3   103     200 Low       
+4   104     250 Medium    
+5   105     400 High      
+6   106     180 Low       
+7   107      NA Unknown   
+8   108     300 Medium    </code></pre>
+</div>
+</div>
+<p>The conditions are considered in order. The result corresponding to the first matching condition is used for each observation. <code>TRUE ~</code> is a convenient default case for any remaining observations.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Ordering Conditions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A revenue of 500 satisfies both <code>revenue &gt;= 400</code> and <code>revenue &gt;= 250</code>. The higher threshold must appear first if it is to receive the label <code>"High"</code>.</p>
+<p>Conditions that evaluate to <code>NA</code> do not match. If missing values should receive their own category rather than the default category, explicitly test <code>is.na()</code> before the default case.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="lagged-and-leading-values" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="lagged-and-leading-values"><span class="header-section-number">6.7</span> Lagged and Leading Values</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2 (lagged percentage change)</span></p>
+<p><code>lag()</code> and <code>lead()</code> <strong>shift a vector relative to its current position</strong>. They are particularly useful for time-series calculations, such as changes in stock prices, GDP growth and inflation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">110</span>, <span class="dv">105</span>, <span class="dv">120</span>)</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lag</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  NA 100 110 105</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lead</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 110 105 120  NA</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>lag(x)</code></td>
+<td>Value from the preceding observation</td>
+</tr>
+<tr class="even">
+<td><code>lag(x, n = 2)</code></td>
+<td>Value two observations earlier</td>
+</tr>
+<tr class="odd">
+<td><code>lead(x)</code></td>
+<td>Value from the following observation</td>
+</tr>
+<tr class="even">
+<td><code>lead(x, n = 2)</code></td>
+<td>Value two observations later</td>
+</tr>
+</tbody>
+</table>
+<p>Prioritise learning <code>lag()</code> and the percentage-change pattern. <code>lead()</code> is important to understand as the corresponding forward-looking operation.</p>
+<p>The result has the same length as the original vector. Values without a corresponding previous or next observation are padded with <code>NA</code> by default.</p>
+<section id="calculating-percentage-changes" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="calculating-percentage-changes"><span class="header-section-number">6.7.1</span> Calculating Percentage Changes</h3>
+<p>Suppose that the following observations represent monthly revenue.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>monthly_sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">month =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>),</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">105</span>, <span class="dv">100</span>, <span class="dv">120</span>, <span class="dv">110</span>)</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>monthly_sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  month revenue
+  &lt;dbl&gt;   &lt;dbl&gt;
+1     3     105
+2     1     100
+3     4     120
+4     2     110</code></pre>
+</div>
+</div>
+<p>The absolute change is <span class="math inline">\(x_t-x_{t-1}\)</span> and the percentage change is</p>
+<p><span class="math display">\[
+\frac{x_t - x_{t-1}}{x_{t-1}} \times 100.
+\]</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>monthly_sales <span class="sc">%&gt;%</span></span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(month) <span class="sc">%&gt;%</span></span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">previous_revenue =</span> <span class="fu">lag</span>(revenue),</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">change =</span> revenue <span class="sc">-</span> previous_revenue,</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_change =</span> change <span class="sc">/</span> previous_revenue <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  month revenue previous_revenue change pct_change
+  &lt;dbl&gt;   &lt;dbl&gt;            &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;
+1     1     100               NA     NA      NA   
+2     2     110              100     10      10   
+3     3     105              110     -5      -4.55
+4     4     120              105     15      14.3 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Ordering and Lagged Values
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>lag()</code> refers to the previous position in the current row order, not necessarily the previous date. Sort observations chronologically before calculating time-series changes.</p>
+<p>The percentage-change formula also requires a non-zero previous value. If observations represent multiple companies or countries, calculate lags separately within each group rather than across the entire dataset. Grouped transformations are discussed in Chapter 5.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="selecting-rows-by-position-or-rank" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="selecting-rows-by-position-or-rank"><span class="header-section-number">6.8</span> Selecting Rows by Position or Rank</h2>
+<p><span class="important">Important (to understand)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p>Unlike <code>filter()</code>, which selects according to values, <code>slice()</code> selects observations according to their row positions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   103 Leeds      Online     40        5        25</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>slice(1:3)</code></td>
+<td>Select the first three rows</td>
+</tr>
+<tr class="even">
+<td><code>slice(-1)</code></td>
+<td>Exclude the first row</td>
+</tr>
+<tr class="odd">
+<td><code>slice_head(n = 3)</code></td>
+<td>Select the first three rows</td>
+</tr>
+<tr class="even">
+<td><code>slice_tail(n = 3)</code></td>
+<td>Select the last three rows</td>
+</tr>
+<tr class="odd">
+<td><code>slice_max(order_by = x, n = 3)</code></td>
+<td>Select rows with the largest values of <code>x</code></td>
+</tr>
+<tr class="even">
+<td><code>slice_min(order_by = x, n = 3)</code></td>
+<td>Select rows with the smallest values of <code>x</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, to obtain the two transactions with the largest known revenues:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span></span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(<span class="at">order_by =</span> revenue, <span class="at">n =</span> <span class="dv">2</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>, <span class="at">na_rm =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+     id region     revenue
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1   105 Manchester     400
+2   101 London         360</code></pre>
+</div>
+</div>
+<p>By default, <code>slice_max()</code> and <code>slice_min()</code> include ties, so they may return more than the requested number of rows. Set <code>with_ties = FALSE</code> when a specific number of rows is required (provided enough eligible rows exist).</p>
+<p>An alternative using familiar operations is:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>sales_revenue <span class="sc">%&gt;%</span></span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(revenue)) <span class="sc">%&gt;%</span></span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(revenue)) <span class="sc">%&gt;%</span></span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+     id region     revenue
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1   105 Manchester     400
+2   101 London         360</code></pre>
+</div>
+</div>
+</section>
+<section id="removing-duplicate-observations" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="removing-duplicate-observations"><span class="header-section-number">6.9</span> Removing Duplicate Observations</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p>In Chapter 3, duplicate rows were identified using <code>duplicated()</code> and removed using <code>unique()</code>. The tidyverse equivalent for retaining distinct observations is <code>distinct()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>repeated_sales <span class="ot">&lt;-</span> sales[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>), ]</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>repeated_sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   101 London     Online    120        3        80</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>repeated_sales <span class="sc">%&gt;%</span> <span class="fu">distinct</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50</code></pre>
+</div>
+</div>
+<p>When no columns are specified, <code>distinct()</code> compares entire rows. Only the first occurrence of each distinct row is retained.</p>
+<section id="distinct-values-across-selected-columns" class="level3" data-number="6.9.1">
+<h3 data-number="6.9.1" class="anchored" data-anchor-id="distinct-values-across-selected-columns"><span class="header-section-number">6.9.1</span> Distinct Values across Selected Columns</h3>
+<p>To obtain the distinct combinations of regions and sales channels:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">distinct</span>(region, channel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 2
+  region     channel
+  &lt;chr&gt;      &lt;chr&gt;  
+1 London     Online 
+2 Manchester Store  
+3 Leeds      Online 
+4 London     Store  
+5 Manchester Online 
+6 Leeds      &lt;NA&gt;   </code></pre>
+</div>
+</div>
+<p>Only the named columns are retained by default. To retain all columns while keeping the first observation for each distinct region:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">distinct</span>(region, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+     id region     channel price quantity unit_cost
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London     Online    120        3        80
+2   102 Manchester Store      75        2        50
+3   103 Leeds      Online     40        5        25</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="combining-operations-into-pipelines" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="combining-operations-into-pipelines"><span class="header-section-number">6.10</span> Combining Operations into Pipelines</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>Most data manipulation tasks require several operations in succession. Consider the following general workflow:</p>
+<ol type="1">
+<li>Identify the observations to retain.</li>
+<li>Construct the required new variables.</li>
+<li>Select the desired output columns.</li>
+<li>Sort the result if necessary.</li>
+<li>Store and inspect the result.</li>
+</ol>
+<section id="worked-example" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="worked-example"><span class="header-section-number">6.10.1</span> Worked Example</h3>
+<p>Suppose that we wish to identify online transactions in London or Manchester with known selling prices. We want to calculate their revenue and profit, retain transactions with revenue of at least 300, and display the identifier, region, revenue and profit in descending order of profit.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>selected_sales <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span></span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a>    region <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Manchester"</span>),</span>
+<span id="cb108-4"><a href="#cb108-4" aria-hidden="true" tabindex="-1"></a>    channel <span class="sc">==</span> <span class="st">"Online"</span>,</span>
+<span id="cb108-5"><a href="#cb108-5" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(price)</span>
+<span id="cb108-6"><a href="#cb108-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb108-7"><a href="#cb108-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb108-8"><a href="#cb108-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">revenue =</span> price <span class="sc">*</span> quantity,</span>
+<span id="cb108-9"><a href="#cb108-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">profit =</span> revenue <span class="sc">-</span> unit_cost <span class="sc">*</span> quantity</span>
+<span id="cb108-10"><a href="#cb108-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb108-11"><a href="#cb108-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(revenue <span class="sc">&gt;=</span> <span class="dv">300</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb108-12"><a href="#cb108-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue, profit) <span class="sc">%&gt;%</span></span>
+<span id="cb108-13"><a href="#cb108-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(profit))</span>
+<span id="cb108-14"><a href="#cb108-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb108-15"><a href="#cb108-15" aria-hidden="true" tabindex="-1"></a>selected_sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+     id region     revenue profit
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;  &lt;dbl&gt;
+1   105 Manchester     400    160
+2   101 London         360    120
+3   108 London         300    100</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(selected_sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>The result can be used as an input to a separate analysis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>selected_sales <span class="sc">%&gt;%</span> <span class="fu">pull</span>(revenue) <span class="sc">%&gt;%</span> <span class="fu">mean</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 353.3333</code></pre>
+</div>
+</div>
+</section>
+<section id="why-the-order-of-operations-matters" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="why-the-order-of-operations-matters"><span class="header-section-number">6.10.2</span> Why the Order of Operations Matters</h3>
+<p>Each operation receives the result of the previous operation. For example, once <code>select()</code> removes a variable, that variable is no longer available to subsequent operations. Similarly, <code>filter(revenue &gt;= 300)</code> must appear after the revenue variable has been constructed.</p>
+<p>When debugging a pipeline, execute it one step at a time and inspect intermediate results using <code>head()</code>, <code>names()</code>, <code>dim()</code> or <code>str()</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Examination Technique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Translate the requirements of the question into operations before writing the full pipeline. Check which rows should be retained, which variables must be constructed, and whether the requested result is a data frame, vector, count or numerical summary.</p>
+<p>Not every task requires assignment, but if the question asks for a named object to be used later, store the result using <code>&lt;-</code>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="essential-syntax-summary" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="essential-syntax-summary"><span class="header-section-number">6.11</span> Essential Syntax Summary</h2>
+<p>Unless otherwise stated, the following functions belong to <code>dplyr</code> and can be used after loading <code>library(dplyr)</code> or <code>library(tidyverse)</code>.</p>
+<section id="essential-to-apply-independently" class="level3" data-number="6.11.1">
+<h3 data-number="6.11.1" class="anchored" data-anchor-id="essential-to-apply-independently"><span class="header-section-number">6.11.1</span> Essential (to Apply Independently)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chain operations with a pipe</td>
+<td><code>df %&gt;% f() %&gt;% g()</code></td>
+</tr>
+<tr class="even">
+<td>Select columns</td>
+<td><code>df %&gt;% select(x, y)</code></td>
+</tr>
+<tr class="odd">
+<td>Exclude a column</td>
+<td><code>df %&gt;% select(-x)</code></td>
+</tr>
+<tr class="even">
+<td>Extract a column as a vector</td>
+<td><code>df %&gt;% pull(x)</code></td>
+</tr>
+<tr class="odd">
+<td>Retain matching rows</td>
+<td><code>df %&gt;% filter(condition)</code></td>
+</tr>
+<tr class="even">
+<td>Retain rows satisfying both conditions</td>
+<td><code>df %&gt;% filter(a, b)</code></td>
+</tr>
+<tr class="odd">
+<td>Filter by membership</td>
+<td><code>df %&gt;% filter(x %in% c(a, b))</code></td>
+</tr>
+<tr class="even">
+<td>Exclude missing values in a column</td>
+<td><code>df %&gt;% filter(!is.na(x))</code></td>
+</tr>
+<tr class="odd">
+<td>Sort ascending</td>
+<td><code>df %&gt;% arrange(x)</code></td>
+</tr>
+<tr class="even">
+<td>Sort descending</td>
+<td><code>df %&gt;% arrange(desc(x))</code></td>
+</tr>
+<tr class="odd">
+<td>Sort by multiple columns</td>
+<td><code>df %&gt;% arrange(x, y)</code></td>
+</tr>
+<tr class="even">
+<td>Create or modify a column</td>
+<td><code>df %&gt;% mutate(z = x * y)</code></td>
+</tr>
+<tr class="odd">
+<td>Remove a column</td>
+<td><code>df %&gt;% mutate(x = NULL)</code></td>
+</tr>
+<tr class="even">
+<td>Two conditional outcomes</td>
+<td><code>if_else(condition, yes, no)</code></td>
+</tr>
+<tr class="odd">
+<td>Multiple conditional outcomes</td>
+<td><code>case_when(a ~ x, b ~ y, TRUE ~ z)</code></td>
+</tr>
+<tr class="even">
+<td>Obtain previous value</td>
+<td><code>lag(x)</code></td>
+</tr>
+<tr class="odd">
+<td>Remove exact duplicate rows</td>
+<td><code>df %&gt;% distinct()</code></td>
+</tr>
+<tr class="even">
+<td>Obtain distinct combinations</td>
+<td><code>df %&gt;% distinct(x, y)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="important-to-understand" class="level3" data-number="6.11.2">
+<h3 data-number="6.11.2" class="anchored" data-anchor-id="important-to-understand"><span class="header-section-number">6.11.2</span> Important (to Understand)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Store transformed data</td>
+<td><code>new_df &lt;- df %&gt;% ...</code></td>
+</tr>
+<tr class="even">
+<td>Use native R pipe (no package)</td>
+<td><code>df |&gt; f()</code></td>
+</tr>
+<tr class="odd">
+<td>Specify pipe argument position</td>
+<td><code>x %&gt;% f(y, .)</code></td>
+</tr>
+<tr class="even">
+<td>Rename a column</td>
+<td><code>df %&gt;% rename(new = old)</code></td>
+</tr>
+<tr class="odd">
+<td>Filter by inclusive interval</td>
+<td><code>df %&gt;% filter(between(x, a, b))</code></td>
+</tr>
+<tr class="even">
+<td>Select using a vector of column names</td>
+<td><code>df %&gt;% select(all_of(cols))</code></td>
+</tr>
+<tr class="odd">
+<td>Select numeric columns</td>
+<td><code>df %&gt;% select(where(is.numeric))</code></td>
+</tr>
+<tr class="even">
+<td>Select rows by position</td>
+<td><code>df %&gt;% slice(1:5)</code></td>
+</tr>
+<tr class="odd">
+<td>Select the first n rows</td>
+<td><code>df %&gt;% slice_head(n = n)</code></td>
+</tr>
+<tr class="even">
+<td>Select highest values</td>
+<td><code>df %&gt;% slice_max(order_by = x, n = 3)</code></td>
+</tr>
+<tr class="odd">
+<td>Select lowest values</td>
+<td><code>df %&gt;% slice_min(order_by = x, n = 3)</code></td>
+</tr>
+<tr class="even">
+<td>Keep first row for each distinct value</td>
+<td><code>df %&gt;% distinct(x, .keep_all = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Obtain following value</td>
+<td><code>lead(x)</code></td>
+</tr>
+<tr class="even">
+<td>Calculate percentage change</td>
+<td><code>mutate(change = (x - lag(x)) / lag(x) * 100)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The next chapter extends these operations to grouped data and summary statistics using <code>group_by()</code> and <code>summarise()</code>.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

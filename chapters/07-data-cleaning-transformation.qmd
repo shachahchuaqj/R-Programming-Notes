@@ -1,1 +1,1066 @@
 # Data Cleaning and Transformation
+
+Real-world datasets often contain missing observations, inconsistent labels, incorrectly formatted values and unsuitable data structures. Data cleaning seeks to identify and address these issues so that the resulting data are appropriate for the intended analysis.
+
+This chapter builds on the operations introduced in Chapters 1 to 6, with particular emphasis on missing data, strings, dates and reshaping.
+
+```{r}
+library(tidyverse)
+```
+
+## Data Cleaning Workflow
+
+[Important (to understand)]{.important}
+
+A useful workflow is to:
+
+1. Inspect the dimensions, column names and data types.
+2. Identify missing values, repeated observations and inconsistent categories.
+3. Convert variables to appropriate data types and standardise their formats.
+4. Investigate or address invalid values according to the analytical objective.
+5. Reshape the dataset if necessary.
+6. Verify the resulting data before analysis.
+
+Keep the original dataset unchanged where possible, and store the cleaned data under a different name. This makes cleaning reproducible and allows decisions about problematic observations to be reviewed.
+
+### Example Dataset
+
+The following synthetic sales dataset deliberately contains several data quality issues.
+
+```{r}
+raw_sales <- tibble(
+  id = c(101L, 102L, 103L, 104L, 105L, 106L, 107L, 108L, 102L),
+  region = c(" london ", "MANCHESTER", "Leeds", "London",
+             "Manchester", "leeds ", "London", "London", "MANCHESTER"),
+  channel = c("Online", "Store", " online ", "Store", "N/A",
+              "Online", NA, "Online", "Store"),
+  date_text = c("2026-01-02", "2026-01-03", "2026-01-04", "2026-01-05",
+                "2026-02-01", "2026-02-02", "2026-02-03", "2026-02-04",
+                "2026-01-03"),
+  price_text = c("$120.00", "$75.00", "$40.00", "$1,250.00", "N/A",
+                 "$90.00", "", "-15.00", "$75.00"),
+  quantity = c(3L, 2L, 5L, 1L, 4L, 2L, 3L, 2L, 2L),
+  unit_cost = c(80, 50, 25, 180, 60, 55, 75, 100, 50)
+)
+raw_sales
+```
+
+Possible issues include inconsistent capitalisation, unnecessary whitespace, missing-value placeholders, currency formatting, a repeated row and a negative selling price. We will address these issues using the techniques in this chapter.
+
+## Handling Missing Values
+
+[Essential (to apply independently)]{.essential}
+
+In Chapter 3, we introduced methods for identifying and counting missing values. Here we focus on how to handle them.
+
+```{r}
+inventory <- tibble(
+  id = 1:5,
+  price = c(100, NA, 60, 90, NA),
+  quantity = c(2L, 3L, NA_integer_, 4L, NA_integer_),
+  note = c("ok", "ok", NA, "ok", "pending")
+)
+inventory
+```
+
+### Removing Incomplete Observations
+
+[Package: tidyr (tidyverse)]{.package}
+
+`drop_na()` removes rows with missing values. By default, every column is considered.
+
+```{r}
+inventory %>% drop_na()
+```
+
+To consider only selected columns:
+
+```{r}
+inventory %>% drop_na(price)
+```
+
+```{r}
+inventory %>% drop_na(price, quantity)
+```
+
+The second expression retains only observations where both price and quantity are known. Missing values in unrelated columns do not necessarily require an observation to be removed.
+
+### Converting Placeholders into Missing Values
+
+[Package: dplyr (tidyverse)]{.package}
+
+`na_if(x, y)` replaces values of `x` equal to `y` with `NA`.
+
+```{r}
+x <- c("Online", "N/A", "", "Store", NA)
+na_if(x, "N/A")
+```
+
+Multiple placeholders can be handled sequentially.
+
+```{r}
+x %>% na_if("N/A") %>% na_if("")
+```
+
+This is useful when importing data containing special missing-value codes that were not already handled by `read.csv(na.strings = ...)` or `read_csv(na = ...)`.
+
+A numerical sentinel value can be converted in the same way:
+
+```{r}
+na_if(c(12, -999, 25), -999)
+```
+
+### Replacing Missing Values
+
+[Package: tidyr (tidyverse)]{.package}
+
+`replace_na()` replaces missing elements with a specified value.
+
+```{r}
+replace_na(c("Online", NA, "Store"), "Unknown")
+```
+
+When operating on an entire data frame, supply a named list of replacements.
+
+```{r}
+inventory %>% replace_na(list(note = "Unknown"))
+```
+
+Within `mutate()`, use the vector form of the function.
+
+```{r}
+inventory %>% mutate(note = replace_na(note, "Unknown"))
+```
+
+The replacement should be compatible with the type of the variable. For example, a numerical column should normally receive a numerical replacement.
+
+### Combining Available Values with `coalesce()`
+
+[Important (to understand)]{.important}
+
+[Package: dplyr (tidyverse)]{.package}
+
+`coalesce(x, y)` returns the first non-missing value at each position. It is useful when two variables contain alternative measurements of the same quantity.
+
+```{r}
+primary_price <- c(100, NA, 60, NA)
+backup_price <- c(95, 80, NA, NA)
+
+coalesce(primary_price, backup_price)
+```
+
+If both values at a position are missing, the result remains missing. More than two vectors can be supplied in order of preference.
+
+### Summary of Missing-Value Operations
+
+| Objective | Syntax | Package |
+|---|---|---|
+| Count missing observations | `sum(is.na(x))` | base |
+| Count missing values per column | `colSums(is.na(df))` | base |
+| Remove rows missing any variable | `drop_na(df)` | tidyr |
+| Remove rows missing selected variables | `drop_na(df, x, y)` | tidyr |
+| Identify complete rows | `complete.cases(df)` | stats |
+| Convert sentinel values to `NA` | `na_if(x, value)` | dplyr |
+| Replace missing values | `replace_na(x, value)` | tidyr |
+| Use an alternative when missing | `coalesce(x, y)` | dplyr |
+
+## Identifying Invalid and Inconsistent Observations
+
+[Essential (to apply independently)]{.essential}
+
+Data quality checks often require no new functions, but rather appropriate combinations of the operations introduced earlier.
+
+### Checking Categories and Duplicates
+
+```{r}
+unique(raw_sales$region)
+raw_sales %>% count(region, sort = TRUE)
+```
+
+Several entries represent the same region but have different formatting. These should be standardised before grouping or joining.
+
+To inspect repeated identifiers:
+
+```{r}
+raw_sales %>% count(id) %>% filter(n > 1)
+```
+
+To count and remove exact duplicate rows:
+
+```{r}
+sum(duplicated(raw_sales))
+raw_sales %>% distinct()
+```
+
+A repeated identifier is not necessarily an error. For example, a customer identifier may legitimately appear in several transactions. Check what one row represents before removing any observations.
+
+### Checking Permissible Ranges
+
+Suppose the following values represent quantities ordered for several transactions.
+
+```{r}
+quantity_check <- tibble(
+  id = 1:5,
+  quantity = c(3L, -2L, 5L, 0L, NA_integer_)
+)
+
+quantity_check %>% filter(!is.na(quantity), quantity < 0)
+```
+
+To retain all rows and instead create a flag for review:
+
+```{r}
+quantity_check %>% mutate(invalid_quantity = quantity < 0)
+```
+
+A missing quantity produces a missing flag, distinguishing unknown values from known valid or invalid values.
+
+For variables with known lower and upper bounds, `between()` can be useful for identifying values outside the acceptable range.
+
+::: {.callout-note}
+An unusually large or small value is not necessarily erroneous. Investigate suspected outliers rather than automatically removing every extreme observation. Outlier detection is discussed further in the descriptive statistics chapter.
+:::
+
+## String Manipulation
+
+[Essential (to apply independently)]{.essential}
+
+[Package: stringr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+Many data cleaning tasks involve searching, replacing or extracting parts of character strings. The `stringr` package provides vectorised functions for these operations.
+
+### Detecting Patterns
+
+`str_detect(string, pattern)` returns a logical vector indicating whether each string contains a match for the pattern.
+
+```{r}
+x <- c("Private room", "Entire home", "Private bath", "Shared room")
+str_detect(x, "Private")
+```
+
+The result can be used directly inside `filter()`.
+
+```{r}
+listings <- tibble(
+  id = 1:4,
+  room_type = x
+)
+
+listings %>% filter(str_detect(room_type, "Private"))
+```
+
+By default, matching is case-sensitive. Use `fixed()` or `regex()` with `ignore_case = TRUE` where appropriate.
+
+```{r}
+str_detect(c("Private room", "PRIVATE BATH", "Shared room"),
+           fixed("private", ignore_case = TRUE))
+```
+
+A missing input normally produces a missing logical result; `filter()` retains only rows for which the condition is `TRUE`.
+
+### Extracting Matching Strings
+
+`str_subset()` returns the strings themselves rather than a logical vector.
+
+```{r}
+str_subset(x, "Private")
+```
+
+| Expression | Return value |
+|---|---|
+| `str_detect(x, pattern)` | Logical vector identifying matches |
+| `str_subset(x, pattern)` | Character vector of matching strings |
+| `df %>% filter(str_detect(col, pattern))` | Data frame containing matching observations |
+
+Use `str_subset()` to extract values from a vector, and `filter(str_detect(...))` to retain entire data frame rows.
+
+### Replacing Patterns
+
+`str_replace()` replaces the first occurrence of a matching pattern in each string, whereas `str_replace_all()` replaces every occurrence.
+
+```{r}
+text <- c("A-B-C", "D-E-F")
+str_replace(text, "-", "/")
+str_replace_all(text, "-", "/")
+```
+
+To remove a pattern entirely, use an empty string as the replacement.
+
+```{r}
+str_replace_all(c("1,250", "2,500"), ",", "")
+```
+
+The standard R function `gsub()` also replaces all occurrences.
+
+```{r}
+gsub(",", "", c("1,250", "2,500"))
+```
+
+Note the different argument order. `stringr` functions generally take the string first, whereas `sub()` and `gsub()` take the pattern and replacement before the string.
+
+### Basic Regular Expressions
+
+[Important (to understand)]{.important}
+
+A regular expression (regex) is a pattern used to match text. By default, `stringr` interprets its pattern argument as a regular expression, so certain characters have special meanings.
+
+| Pattern (as an R string) | Meaning |
+|---|---|
+| `"^A"` | Starts with A |
+| `"A$"` | Ends with A |
+| `"[0-9]"` | Any digit |
+| `"[0-9]+"` | One or more consecutive digits |
+| `"\\s"` | A whitespace character |
+| `"\\$"` | A literal dollar sign |
+| `"."` | Any character except a newline by default |
+| `"\\."` | A literal full stop |
+
+For example:
+
+```{r}
+codes <- c("A101", "B202", "A303", "Unknown")
+str_detect(codes, "^A")
+str_extract(codes, "[0-9]+")
+```
+
+A dollar sign has a special meaning in regex. To match it literally, escape it with a backslash in the regex, represented by two backslashes in the R string.
+
+```{r}
+prices <- c("$120.00", "$1,250.00", "$95.50")
+str_replace_all(prices, "\\$", "")
+```
+
+Alternatively, `fixed()` interprets a pattern as literal text rather than a regular expression.
+
+```{r}
+str_replace_all(prices, fixed("$"), "")
+```
+
+::: {.callout-tip}
+If a pattern contains characters such as `$`, `.`, `(` or `)`, consider using `fixed()` when you want an exact literal match. This is often simpler than remembering the correct regex escaping.
+:::
+
+### Standardising Text
+
+```{r}
+labels <- c(" london ", "LONDON", "Leeds  ", " New   York ")
+
+str_trim(labels)
+str_squish(labels)
+str_to_lower(str_squish(labels))
+str_to_title(str_squish(labels))
+```
+
+Standardising text can prevent different representations of the same category from being treated as distinct groups or join keys. Be careful not to change case when the original capitalisation is meaningful, such as in some identifiers.
+
+| Function | Purpose |
+|---|---|
+| `str_trim(x)` | Remove surrounding whitespace |
+| `str_squish(x)` | Remove surrounding whitespace and collapse internal whitespace |
+| `str_to_lower(x)` | Convert to lowercase |
+| `str_to_upper(x)` | Convert to uppercase |
+| `str_to_title(x)` | Convert to title case |
+
+### Other Useful String Operations
+
+[Important (to understand)]{.important}
+
+| Function | Purpose | Return type |
+|---|---|---|
+| `str_length(x)` | Count characters | Integer vector |
+| `str_count(x, pattern)` | Count matches | Integer vector |
+| `str_extract(x, pattern)` | Extract the first match from each string | Character vector |
+| `str_split(x, pattern)` | Split each string | List of character vectors |
+| `str_view(x, pattern)` | Display pattern matches for inspection | Display-oriented output |
+
+```{r}
+str_count(c("A-B-C", "D-E"), "-")
+str_split(c("2025-01", "2026-02"), "-")
+```
+
+`str_split()` returns a list because individual strings may split into different numbers of elements. To split a data frame column into several columns, it is often more convenient to use `separate()` from `tidyr`, introduced later in this chapter.
+
+The information sheet also includes `str_view()`, which is useful for visually checking a regular expression during interactive work.
+
+```r
+str_view(c("A101", "B202"), "[0-9]+")
+```
+
+## Cleaning Formatted Numerical Values
+
+[Essential (to apply independently)]{.essential}
+
+[Package: readr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+Numerical quantities may be imported as character strings because of currency symbols, thousands separators, percentage signs or surrounding text.
+
+```{r}
+prices <- c("$1,250.00", "$450.00", "$95.50", NA)
+readr::parse_number(prices)
+```
+
+`readr::parse_number()` extracts the first number from each string, ignoring surrounding non-numerical text and interpreting grouping and decimal separators according to the specified locale.
+
+This is more convenient than applying `as.numeric()` directly to currency-formatted strings.
+
+### Standard R Alternative
+
+Both the currency symbol and thousands separator must be removed before converting the strings using `as.numeric()`.
+
+```{r}
+clean_prices <- gsub("[$,]", "", prices)
+as.numeric(clean_prices)
+```
+
+This alternative assumes that the currency symbol and commas have the stated meanings in the dataset.
+
+::: {.callout-note}
+The official mock examination requires cleaning a currency-formatted price column. Removing a dollar sign alone is not sufficient if the string still contains a thousands separator. `readr::parse_number()` is usually the simpler approach in this situation.
+:::
+
+### Handling Missing Placeholders during Parsing
+
+```{r}
+raw_sales %>%
+  mutate(price = parse_number(price_text, na = c("", "NA", "N/A"))) %>%
+  select(id, price_text, price)
+```
+
+The `na` argument specifies which strings should be regarded as missing. This also avoids treating recognised missing placeholders as failed number conversions.
+
+### Percentage Strings
+
+```{r}
+growth <- c("12.5%", "-3.2%", "0.8%")
+parse_number(growth)
+parse_number(growth) / 100
+```
+
+`parse_number("12.5%")` returns 12.5, not 0.125. Divide by 100 only if the required quantity is a proportion rather than a percentage.
+
+::: {.callout-warning}
+`parse_number()` is not a general-purpose mathematical parser or unit converter. For example, it extracts 100 from `"100 kg 50 g"`, rather than combining the two quantities. Inspect the original strings and confirm that the extracted number has the intended interpretation.
+
+For factors representing numerical values, `as.numeric(factor)` returns internal level codes. Convert to character first if the intention is to obtain the numerical labels.
+:::
+
+## Date Manipulation
+
+[Essential (to apply independently)]{.essential}
+
+Dates are particularly important for time-series data. Imported date columns may initially be character strings and need to be converted before sorting, filtering or performing date arithmetic.
+
+### Converting to the `Date` Class
+
+[Package: base (standard R)]{.package}
+
+`as.Date()` converts compatible character strings to Date objects.
+
+```{r}
+dates <- as.Date(c("2026-01-02", "2026-02-15", "2026-03-01"))
+dates
+class(dates)
+```
+
+When the input does not use an unambiguous year-month-day format, specify the format explicitly.
+
+```{r}
+as.Date("30/12/2026", format = "%d/%m/%Y")
+as.Date("12-30-2026", format = "%m-%d-%Y")
+```
+
+Help with the following formatting can be found via `?strptime` in the console.
+
+| Format symbol | Meaning | Example |
+|---|---|---|
+| `%Y` | Four-digit year | 2026 |
+| `%y` | Two-digit year | 26 |
+| `%m` | Month number | 12 |
+| `%d` | Day of the month | 30 |
+| `%b` | Abbreviated month name | Dec |
+| `%B` | Full month name | December |
+
+Check ambiguity carefully. A string such as `"03/04/2026"` could refer to 3 April or 4 March, depending on the source's date convention.
+
+### Parsing Dates with `lubridate`
+
+[Important (to understand)]{.important}
+
+[Package: lubridate (tidyverse)]{.package}
+
+The `lubridate` package provides convenient functions determined by the order of date components.
+
+```{r}
+lubridate::ymd("2026-12-30")
+lubridate::dmy("30/12/2026")
+lubridate::mdy("12/30/2026")
+```
+
+| Function | Expected component order |
+|---|---|
+| `ymd(x)` | Year, month, day |
+| `dmy(x)` | Day, month, year |
+| `mdy(x)` | Month, day, year |
+
+All three examples above represent the same calendar date.
+
+### Extracting Date Components
+
+[Essential (to apply independently)]{.essential}
+
+[Package: lubridate (tidyverse)]{.package}
+
+```{r}
+lubridate::year(dates)
+lubridate::month(dates)
+lubridate::day(dates)
+```
+
+These functions return the component of each date, and can be used in `mutate()` to construct grouping variables.
+
+```{r}
+sales_dates <- raw_sales %>%
+  mutate(
+    sale_date = as.Date(date_text),
+    year = lubridate::year(sale_date),
+    month = lubridate::month(sale_date)
+  )
+
+sales_dates %>% select(id, date_text, sale_date, year, month)
+```
+
+### Formatting and Grouping Dates
+
+[Important (to understand)]{.important}
+
+`format()` converts dates into character strings with the specified representation.
+
+```{r}
+format(dates, "%Y-%m")
+format(dates, "%d %b %Y")
+```
+
+For a variable that represents the beginning of each calendar month while retaining the Date class, use `lubridate::floor_date()`.
+
+```{r}
+lubridate::floor_date(dates, unit = "month")
+```
+
+The formatted character string is useful as a label, whereas the Date object remains convenient for time-based operations and date axes.
+
+### Date Filtering and Arithmetic
+
+```{r}
+sales_dates %>%
+  filter(sale_date >= as.Date("2026-02-01")) %>%
+  arrange(sale_date) %>%
+  select(id, sale_date)
+```
+
+The difference between two dates can be expressed in days:
+
+```{r}
+start_date <- as.Date("2026-01-01")
+end_date <- as.Date("2026-01-15")
+
+as.numeric(difftime(end_date, start_date, units = "days"))
+```
+
+For dates, chronological sorting with `arrange(date)` is important before using `lag()` to calculate changes. Time-series grouping and lagged values were discussed in Chapter 5.
+
+## Applying Operations across Columns
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+`across()` applies one or more functions to selected columns inside data manipulation verbs such as `mutate()` or `summarise()`.
+
+### Applying a Function to Selected Columns
+
+Consider a dataset with several numerical and character variables.
+
+```{r}
+accounts <- tibble(
+  region = c(" london ", "LEEDS"),
+  channel = c(" Online ", "Store"),
+  revenue = c(120.4567, 80.1234),
+  cost = c(75.8923, 40.5678)
+)
+```
+
+Instead of writing separate transformations for revenue and cost:
+
+```r
+accounts %>% mutate(revenue = round(revenue, 2), cost = round(cost, 2))
+```
+
+We can use `across()` to apply the same operation to both columns:
+
+```{r}
+accounts %>% mutate(across(c(revenue, cost), ~ round(.x, 2)))
+```
+
+The first argument selects the columns. The second argument specifies the function to apply.
+
+A simple function can be supplied directly by name when no additional arguments are required.
+
+```{r}
+accounts %>% mutate(across(c(region, channel), str_trim))
+```
+
+### Applying Functions According to Column Type
+
+`where()` selects columns satisfying a predicate, such as being numeric or character.
+
+```{r}
+accounts %>%
+  mutate(across(where(is.character), ~ str_to_lower(str_trim(.x))))
+```
+
+```{r}
+accounts %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2)))
+```
+
+| Selection syntax | Columns selected |
+|---|---|
+| `across(c(x, y), f)` | The specified columns |
+| `across(everything(), f)` | All columns |
+| `across(where(is.numeric), f)` | Numeric columns |
+| `across(where(is.character), f)` | Character columns |
+| `across(starts_with("price"), f)` | Columns with names beginning with `price` |
+
+::: {.callout-important}
+Choose columns for which the transformation is actually meaningful. Applying a string operation or numerical calculation to every column indiscriminately may change identifiers or produce unexpected type conversions.
+:::
+
+### Custom Functions and the `.x` Placeholder
+
+A formula beginning with `~` specifies a short anonymous function in `across()`. The placeholder `.x` refers to the current column vector.
+
+```r
+across(where(is.numeric), ~ mean(.x, na.rm = TRUE))
+```
+
+This is not the same as the `.` placeholder used in magrittr pipes, although both are useful for specifying where data enter an expression.
+
+For example, the information sheet uses an across-column string replacement. If a dataset contains decimal-comma strings with no thousands separators:
+
+```{r}
+decimal_data <- tibble(x = c("1,5", "2,7"), y = c("3,4", "5,2"))
+
+decimal_data %>%
+  mutate(across(everything(), ~ str_replace_all(.x, ",", ".")))
+```
+
+This replacement is only appropriate when commas genuinely represent decimal separators. For general locale-aware numerical conversion, use the appropriate `readr` parsing options instead.
+
+### Using `across()` with `summarise()`
+
+We can calculate a summary statistic for each numeric variable in a single operation.
+
+```{r}
+accounts %>%
+  summarise(across(where(is.numeric), ~ mean(.x, na.rm = TRUE)))
+```
+
+We can also count missing values across columns, rather than only calculating numerical summaries.
+
+```{r}
+inventory %>% summarise(across(everything(), ~ sum(is.na(.x))))
+```
+
+The result is a one-row tibble containing a missing-value count for each original column. The standard R alternative `colSums(is.na(inventory))` instead returns a named vector.
+
+## Separating and Combining Columns
+
+[Essential (to apply independently)]{.essential}
+
+[Package: tidyr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+Some variables contain more than one piece of information in a single string, such as a combined year-month identifier. Other tasks require combining multiple variables into a new label or identifier.
+
+### Separating a Column with `separate()`
+
+```{r}
+periods <- tibble(
+  period = c("2025-01", "2025-02", "2026-01"),
+  revenue = c(100, 110, 125)
+)
+periods
+```
+
+```{r}
+separated <- periods %>%
+  separate(period, into = c("year", "month"), sep = "-",
+           convert = TRUE)
+separated
+```
+
+| Argument | Purpose |
+|---|---|
+| `col` | Column to split |
+| `into` | Character vector of new column names |
+| `sep` | Separator between components |
+| `remove` | Whether to remove the original column (default `TRUE`) |
+| `convert` | Attempt to convert resulting components to appropriate types |
+
+By default, the separated components are character strings. `convert = TRUE` is useful for converting components such as years and month numbers to numerical values, but may remove meaningful leading zeros from identifiers.
+
+`separate()` is superseded by more specialised functions such as `separate_wider_delim()`, but it remains relevant because the official information sheet demonstrates it.
+
+### Combining Columns with `unite()`
+
+```{r}
+separated %>%
+  unite(period, year, month, sep = "-", remove = FALSE)
+```
+
+The first argument after the data frame specifies the new column name. The remaining column arguments identify variables to combine.
+
+Here, `remove = FALSE` preserves the source columns. Since conversion changed `"01"` to the number 1, the combined label is `"2025-1"`, not `"2025-01"`. If exact formatting matters, preserve the original strings or format the components explicitly.
+
+### Concatenating Values in Standard R
+
+[Package: base (standard R)]{.package}
+
+`paste()` joins character representations of values, using a space by default as the separator. `paste0()` joins them without a separator by default.
+
+```{r}
+paste("London", "Online", sep = "-")
+paste0("Store", 101)
+```
+
+These functions are vectorised. They can be used directly inside `mutate()`.
+
+```{r}
+separated %>%
+  mutate(year_month = paste(year, month, sep = "-"))
+```
+
+To preserve two-digit month formatting, use `sprintf()` (standard R).
+
+```{r}
+separated %>%
+  mutate(year_month = sprintf("%04d-%02d", year, month))
+```
+
+As discussed in Chapter 6, multiple columns can usually be used directly as join keys. Construct a combined text key only when it is useful, and ensure that its representation is consistent and unambiguous. Missing components should be investigated rather than accidentally converting them into ordinary text labels.
+
+## Reshaping Data
+
+[Essential (to apply independently)]{.essential}
+
+[Package: tidyr (tidyverse)]{.package}
+
+[Information sheet: p. 4 (gather() and spread())]{.exam-reference}
+
+Reshaping changes the way observations and variables are represented. It is particularly useful when a dataset records the different values of a variable (such as years) as separate columns rather than as observations.
+
+### Wide versus Long Format
+
+Consider a synthetic dataset containing GDP indices for two countries across three years.
+
+```{r}
+wide_data <- tibble(
+  country = c("UK", "Singapore"),
+  `2024` = c(100, 100),
+  `2025` = c(105, 108),
+  `2026` = c(110, 115)
+)
+wide_data
+```
+
+In the wide format, each row represents a country, while the year is encoded in the column names.
+
+In the long format, each row represents a country-year observation. Year becomes an explicit variable, and GDP values are collected into a single column.
+
+### Wide to Long with `pivot_longer()`
+
+```{r}
+long_data <- wide_data %>%
+  pivot_longer(
+    cols = -country,
+    names_to = "year",
+    values_to = "GDP"
+  ) %>%
+  mutate(year = as.integer(year))
+
+long_data
+```
+
+| Argument | Purpose |
+|---|---|
+| `cols` | Columns containing values to reshape |
+| `names_to` | Name of the new column containing the old column names |
+| `values_to` | Name of the new column containing the old values |
+
+Here, `country` is retained as an identifier. The three year columns produce three observations for each country, increasing the number of rows from two to six. The original year column names become values of the new `year` variable, initially as character strings.
+
+If additional non-year variables are present, select the columns explicitly rather than pivoting every column except the identifier.
+
+```r
+wide_data %>%
+  pivot_longer(cols = c(`2024`, `2025`, `2026`),
+               names_to = "year", values_to = "GDP")
+```
+
+Long-format data are particularly convenient for grouping by a variable such as year, and for constructing plots using `ggplot2`.
+
+### Long to Wide with `pivot_wider()`
+
+```{r}
+long_data %>%
+  pivot_wider(names_from = year, values_from = GDP)
+```
+
+| Argument | Purpose |
+|---|---|
+| `names_from` | Variable whose values become new column names |
+| `values_from` | Variable whose values fill the new columns |
+| `id_cols` | Variables identifying distinct output rows (inferred if omitted) |
+
+In this example, `country` is the identifier and the GDP values are spread across year columns. The result has two rows again.
+
+### Checking the Unit of Observation before Pivoting
+
+`pivot_wider()` generally expects each combination of the identifier columns and the `names_from` variables to correspond to a single value. If several observations occupy the same combination, it may produce list-columns unless a suitable aggregation is specified.
+
+For example, suppose there are multiple transactions for the same country and year:
+
+```{r}
+country_sales <- tibble(
+  country = c("UK", "UK", "UK", "Singapore"),
+  year = c(2025L, 2025L, 2026L, 2025L),
+  revenue = c(100, 150, 200, 180)
+)
+
+country_sales %>% count(country, year) %>% filter(n > 1)
+```
+
+If the intended output is total revenue for each country-year combination, aggregate first.
+
+```{r}
+country_sales %>%
+  group_by(country, year) %>%
+  summarise(total_revenue = sum(revenue), .groups = "drop") %>%
+  pivot_wider(names_from = year, values_from = total_revenue)
+```
+
+The country-year combination without an observation is represented by `NA`. `values_fill = 0` can be useful when an absent combination genuinely represents zero, but should not be used to turn unknown observations into zero indiscriminately.
+
+### Older Syntax: `gather()` and `spread()`
+
+The official information sheet uses `gather()` and `spread()`. These functions are superseded by `pivot_longer()` and `pivot_wider()`, but the older syntax remains useful to recognise and adapt during the examination.
+
+```{r}
+long_legacy <- wide_data %>% gather(year, GDP, -country)
+long_legacy
+```
+
+```{r}
+long_legacy %>% spread(year, GDP)
+```
+
+| Operation | Modern syntax | Older syntax |
+|---|---|---|
+| Wide to long | `pivot_longer(cols = -id, names_to = "key", values_to = "value")` | `gather(key, value, -id)` |
+| Long to wide | `pivot_wider(names_from = key, values_from = value)` | `spread(key, value)` |
+
+Focus on understanding which column contains variable names, which contains measured values, and which identifies each observation. The same reasoning applies to both syntax conventions.
+
+## Numerical Transformations
+
+[Important (to understand)]{.important}
+
+These transformations are common in data analysis and modelling. Their mathematical interpretation will be discussed more fully in later chapters.
+
+### Logarithmic Transformations
+
+```{r}
+x <- c(10, 20, 40, 80)
+log(x)
+log10(x)
+```
+
+Logarithms are only defined for positive real inputs. In R, `log(0)` returns negative infinity, and logarithms of negative real numbers produce `NaN` with a warning. Check the domain of a variable before transforming it.
+
+### Standardisation
+
+[Package: base (standard R)]{.package}
+
+Standardisation subtracts the mean and divides by the standard deviation. For a non-constant variable with no missing values:
+
+$$
+z_i = \frac{x_i - \bar{x}}{s}.
+$$
+
+```{r}
+standardised <- as.numeric(scale(x))
+standardised
+mean(standardised)
+sd(standardised)
+```
+
+`scale()` returns a matrix, even when its input is a numerical vector. `as.numeric(scale(x))` extracts the transformed values as an ordinary numerical vector, which is convenient when constructing a data frame column. The example uses the sample standard deviation.
+
+Standardisation will be especially relevant when performing dimensionality reduction, including principal component analysis, in Chapter 14.
+
+### Min-Max Normalisation
+
+A non-constant numerical variable can be rescaled to the interval from 0 to 1 by subtracting its minimum and dividing by its range.
+
+```{r}
+(x - min(x)) / (max(x) - min(x))
+```
+
+With missing values, use `na.rm = TRUE` in the appropriate summary functions if the desired minimum and maximum are based on known observations. For a constant variable, the denominator is zero, so this formula is not defined.
+
+When transformations are used for modelling, calculate any data-dependent centring, scaling or rescaling parameters using the training data and apply those same parameters to the test data.
+
+## Worked Example: Cleaning and Analysing Sales Data
+
+[Essential (to apply independently)]{.essential}
+
+Return to the `raw_sales` dataset introduced at the start of the chapter. Suppose we wish to analyse the revenue and profit of genuine transactions with known, non-negative selling prices and positive quantities.
+
+### Step 1: Inspect and Standardise
+
+```{r}
+sales_prepared <- raw_sales %>%
+  distinct() %>%
+  mutate(
+    region = str_to_title(str_squish(region)),
+    channel = str_to_lower(str_squish(channel)),
+    channel = na_if(channel, "n/a"),
+    sale_date = as.Date(date_text),
+    price = parse_number(price_text, na = c("", "NA", "N/A"))
+  )
+
+sales_prepared %>% select(id, region, channel, sale_date, price, quantity)
+```
+
+The exact duplicate has been removed. Region and channel labels have been made consistent, recognised missing placeholders have been converted to `NA`, and date and price variables have appropriate types.
+
+### Step 2: Identify Missing or Invalid Prices
+
+```{r}
+sales_prepared %>% filter(is.na(price)) %>% select(id, price_text, price)
+sales_prepared %>% filter(!is.na(price), price < 0) %>%
+  select(id, price_text, price)
+```
+
+For this synthetic dataset, negative prices are designated invalid rather than legitimate returns or refunds. We do not replace unknown prices with zero. Instead, for the stated revenue and profit analysis, we exclude observations without a valid selling price.
+
+### Step 3: Calculate Required Variables
+
+```{r}
+sales_clean <- sales_prepared %>%
+  filter(!is.na(price), price >= 0, quantity > 0) %>%
+  mutate(
+    revenue = price * quantity,
+    profit = revenue - unit_cost * quantity
+  ) %>%
+  select(id, sale_date, region, channel, price, quantity, revenue, profit) %>%
+  arrange(sale_date)
+
+sales_clean
+```
+
+The original `raw_sales` dataset is unchanged. The resulting data frame contains one observation per retained transaction.
+
+### Step 4: Verify and Analyse
+
+```{r}
+nrow(raw_sales)
+nrow(sales_prepared)
+nrow(sales_clean)
+colSums(is.na(sales_clean))
+anyDuplicated(sales_clean$id)
+str(sales_clean)
+```
+
+We can now use the cleaned dataset for an analysis of total and average revenue by region.
+
+```{r}
+sales_clean %>%
+  group_by(region) %>%
+  summarise(
+    n_transactions = n(),
+    total_revenue = sum(revenue),
+    mean_revenue = mean(revenue),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(total_revenue))
+```
+
+::: {.callout-tip}
+## Examination Technique
+
+Cleaning should be driven by the question. Do not remove all incomplete observations if an analysis only needs certain columns, or overwrite the original variables unnecessarily. Inspect the cleaned data and confirm that identifiers, dates, units and missing-value treatments are consistent before aggregating, joining or plotting.
+:::
+
+## Essential Syntax Summary
+
+Unless otherwise stated, external packages below can be loaded together with `library(tidyverse)`.
+
+### Essential (to Apply Independently)
+
+| Objective | Syntax | Package |
+|---|---|---|
+| Remove incomplete rows | `drop_na(df)` | tidyr |
+| Remove incomplete rows (standard R) | `na.omit(df)` | stats |
+| Remove rows missing selected variables | `drop_na(df, x, y)` | tidyr |
+| Convert placeholder to missing | `na_if(x, value)` | dplyr |
+| Replace missing values | `replace_na(x, value)` | tidyr |
+| Remove exact duplicate rows | `distinct(df)` | dplyr |
+| Detect a text pattern | `str_detect(x, pattern)` | stringr |
+| Retain matching strings | `str_subset(x, pattern)` | stringr |
+| Replace first match | `str_replace(x, pattern, replacement)` | stringr |
+| Replace all matches | `str_replace_all(x, pattern, replacement)` | stringr |
+| Match literal text | `fixed(pattern)` | stringr |
+| Trim whitespace | `str_trim(x)` | stringr |
+| Standardise lowercase text | `str_to_lower(x)` | stringr |
+| Standardise uppercase text | `str_to_upper(x)` | stringr |
+| Extract a formatted number | `parse_number(x)` | readr |
+| Convert to Date | `as.Date(x, format = "%d/%m/%Y")` | base |
+| Extract year | `year(date)` | lubridate |
+| Extract month | `month(date)` | lubridate |
+| Transform selected columns | `mutate(across(c(x, y), ~ f(.x)))` | dplyr |
+| Transform columns by type | `mutate(across(where(is.numeric), f))` | dplyr |
+| Summarise multiple columns | `summarise(across(where(is.numeric), ~ mean(.x, na.rm = TRUE)))` | dplyr |
+| Split one column | `separate(col, into = c("x", "y"), sep = "-")` | tidyr |
+| Combine columns | `unite(new, x, y, sep = "-")` | tidyr |
+| Concatenate strings | `paste(x, y, sep = "-")` | base |
+| Wide to long | `pivot_longer(cols = -id, names_to = "key", values_to = "value")` | tidyr |
+| Long to wide | `pivot_wider(names_from = key, values_from = value)` | tidyr |
+| Older wide-to-long syntax | `gather(key, value, -id)` | tidyr |
+| Older long-to-wide syntax | `spread(key, value)` | tidyr |
+
+### Important (to Understand)
+
+| Objective | Syntax | Package |
+|---|---|---|
+| Use backup values when missing | `coalesce(x, y)` | dplyr |
+| Identify complete observations | `complete.cases(df)` | stats |
+| Replace patterns using standard R | `gsub(pattern, replacement, x)` | base |
+| Extract matching substrings | `str_extract(x, pattern)` | stringr |
+| Collapse unnecessary whitespace | `str_squish(x)` | stringr |
+| Standardise title case | `str_to_title(x)` | stringr |
+| Split strings into a list | `str_split(x, pattern)` | stringr |
+| Parse dates by component order | `ymd(x)`, `dmy(x)`, `mdy(x)` | lubridate |
+| Format dates | `format(date, "%Y-%m")` | base |
+| Obtain beginning of month | `floor_date(date, "month")` | lubridate |
+| Concatenate without a separator | `paste0(x, y)` | base |
+| Standardise a numerical vector | `as.numeric(scale(x))` | base |
+
+The next part considers exploratory data analysis, beginning with descriptive statistics.

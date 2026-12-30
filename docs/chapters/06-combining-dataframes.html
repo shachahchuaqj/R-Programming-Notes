@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Combining Dataframes – IDS R Notes</title>
+<title>8&nbsp; Combining Data Frames – IDS R Notes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -77,6 +112,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -90,7 +154,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-data-manipulation.html">Data Wrangling</a></li><li class="breadcrumb-item"><a href="../chapters/06-combining-dataframes.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-data-manipulation.html">Data Wrangling</a></li><li class="breadcrumb-item"><a href="../chapters/06-combining-dataframes.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -180,13 +244,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-combining-dataframes.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-data-cleaning-transformation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practice/02-data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Practice Questions (Data Wrangling)</span></span></a>
   </div>
 </li>
       </ul>
@@ -203,19 +273,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-probability-simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-data-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -232,13 +302,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-regression-modelling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
   </div>
 </li>
       </ul>
@@ -255,13 +325,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-supervised-learning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-dimensionality-reduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
   </div>
 </li>
       </ul>
@@ -278,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/15-general-programming.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -311,15 +381,82 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#join-keys-and-matching-observations" id="toc-join-keys-and-matching-observations" class="nav-link active" data-scroll-target="#join-keys-and-matching-observations"><span class="header-section-number">8.1</span> Join Keys and Matching Observations</a>
+  <ul class="collapse">
+  <li><a href="#primary-and-foreign-keys" id="toc-primary-and-foreign-keys" class="nav-link" data-scroll-target="#primary-and-foreign-keys"><span class="header-section-number">8.1.1</span> Primary and Foreign Keys</a></li>
+  </ul></li>
+  <li><a href="#mutating-joins" id="toc-mutating-joins" class="nav-link" data-scroll-target="#mutating-joins"><span class="header-section-number">8.2</span> Mutating Joins</a>
+  <ul class="collapse">
+  <li><a href="#inner-join" id="toc-inner-join" class="nav-link" data-scroll-target="#inner-join"><span class="header-section-number">8.2.1</span> Inner Join</a></li>
+  <li><a href="#left-join" id="toc-left-join" class="nav-link" data-scroll-target="#left-join"><span class="header-section-number">8.2.2</span> Left Join</a></li>
+  <li><a href="#right-join" id="toc-right-join" class="nav-link" data-scroll-target="#right-join"><span class="header-section-number">8.2.3</span> Right Join</a></li>
+  <li><a href="#full-join" id="toc-full-join" class="nav-link" data-scroll-target="#full-join"><span class="header-section-number">8.2.4</span> Full Join</a></li>
+  </ul></li>
+  <li><a href="#filtering-joins" id="toc-filtering-joins" class="nav-link" data-scroll-target="#filtering-joins"><span class="header-section-number">8.3</span> Filtering Joins</a>
+  <ul class="collapse">
+  <li><a href="#semi-join" id="toc-semi-join" class="nav-link" data-scroll-target="#semi-join"><span class="header-section-number">8.3.1</span> Semi Join</a></li>
+  <li><a href="#anti-join" id="toc-anti-join" class="nav-link" data-scroll-target="#anti-join"><span class="header-section-number">8.3.2</span> Anti Join</a></li>
+  </ul></li>
+  <li><a href="#comparison-of-the-six-join-types" id="toc-comparison-of-the-six-join-types" class="nav-link" data-scroll-target="#comparison-of-the-six-join-types"><span class="header-section-number">8.4</span> Comparison of the Six Join Types</a></li>
+  <li><a href="#specifying-join-keys" id="toc-specifying-join-keys" class="nav-link" data-scroll-target="#specifying-join-keys"><span class="header-section-number">8.5</span> Specifying Join Keys</a>
+  <ul class="collapse">
+  <li><a href="#matching-columns-with-the-same-name" id="toc-matching-columns-with-the-same-name" class="nav-link" data-scroll-target="#matching-columns-with-the-same-name"><span class="header-section-number">8.5.1</span> Matching Columns with the Same Name</a></li>
+  <li><a href="#matching-columns-with-different-names" id="toc-matching-columns-with-different-names" class="nav-link" data-scroll-target="#matching-columns-with-different-names"><span class="header-section-number">8.5.2</span> Matching Columns with Different Names</a></li>
+  <li><a href="#matching-on-multiple-columns" id="toc-matching-on-multiple-columns" class="nav-link" data-scroll-target="#matching-on-multiple-columns"><span class="header-section-number">8.5.3</span> Matching on Multiple Columns</a></li>
+  <li><a href="#avoiding-implicit-join-keys" id="toc-avoiding-implicit-join-keys" class="nav-link" data-scroll-target="#avoiding-implicit-join-keys"><span class="header-section-number">8.5.4</span> Avoiding Implicit Join Keys</a></li>
+  </ul></li>
+  <li><a href="#duplicate-column-names" id="toc-duplicate-column-names" class="nav-link" data-scroll-target="#duplicate-column-names"><span class="header-section-number">8.6</span> Duplicate Column Names</a></li>
+  <li><a href="#join-relationships-and-row-multiplication" id="toc-join-relationships-and-row-multiplication" class="nav-link" data-scroll-target="#join-relationships-and-row-multiplication"><span class="header-section-number">8.7</span> Join Relationships and Row Multiplication</a>
+  <ul class="collapse">
+  <li><a href="#types-of-relationships" id="toc-types-of-relationships" class="nav-link" data-scroll-target="#types-of-relationships"><span class="header-section-number">8.7.1</span> Types of Relationships</a></li>
+  <li><a href="#one-to-many-and-many-to-one-joins" id="toc-one-to-many-and-many-to-one-joins" class="nav-link" data-scroll-target="#one-to-many-and-many-to-one-joins"><span class="header-section-number">8.7.2</span> One-to-Many and Many-to-One Joins</a></li>
+  <li><a href="#many-to-many-joins" id="toc-many-to-many-joins" class="nav-link" data-scroll-target="#many-to-many-joins"><span class="header-section-number">8.7.3</span> Many-to-Many Joins</a></li>
+  <li><a href="#correcting-the-unit-of-observation" id="toc-correcting-the-unit-of-observation" class="nav-link" data-scroll-target="#correcting-the-unit-of-observation"><span class="header-section-number">8.7.4</span> Correcting the Unit of Observation</a></li>
+  <li><a href="#explicitly-specifying-the-expected-relationship" id="toc-explicitly-specifying-the-expected-relationship" class="nav-link" data-scroll-target="#explicitly-specifying-the-expected-relationship"><span class="header-section-number">8.7.5</span> Explicitly Specifying the Expected Relationship</a></li>
+  </ul></li>
+  <li><a href="#missing-values-and-key-compatibility" id="toc-missing-values-and-key-compatibility" class="nav-link" data-scroll-target="#missing-values-and-key-compatibility"><span class="header-section-number">8.8</span> Missing Values and Key Compatibility</a>
+  <ul class="collapse">
+  <li><a href="#missing-join-keys" id="toc-missing-join-keys" class="nav-link" data-scroll-target="#missing-join-keys"><span class="header-section-number">8.8.1</span> Missing Join Keys</a></li>
+  <li><a href="#compatible-key-types-and-formats" id="toc-compatible-key-types-and-formats" class="nav-link" data-scroll-target="#compatible-key-types-and-formats"><span class="header-section-number">8.8.2</span> Compatible Key Types and Formats</a></li>
+  </ul></li>
+  <li><a href="#validating-joins" id="toc-validating-joins" class="nav-link" data-scroll-target="#validating-joins"><span class="header-section-number">8.9</span> Validating Joins</a>
+  <ul class="collapse">
+  <li><a href="#checking-key-uniqueness" id="toc-checking-key-uniqueness" class="nav-link" data-scroll-target="#checking-key-uniqueness"><span class="header-section-number">8.9.1</span> Checking Key Uniqueness</a></li>
+  <li><a href="#checking-unmatched-observations" id="toc-checking-unmatched-observations" class="nav-link" data-scroll-target="#checking-unmatched-observations"><span class="header-section-number">8.9.2</span> Checking Unmatched Observations</a></li>
+  <li><a href="#checking-the-result" id="toc-checking-the-result" class="nav-link" data-scroll-target="#checking-the-result"><span class="header-section-number">8.9.3</span> Checking the Result</a></li>
+  </ul></li>
+  <li><a href="#combining-rows-and-columns" id="toc-combining-rows-and-columns" class="nav-link" data-scroll-target="#combining-rows-and-columns"><span class="header-section-number">8.10</span> Combining Rows and Columns</a>
+  <ul class="collapse">
+  <li><a href="#combining-rows-with-bind_rows" id="toc-combining-rows-with-bind_rows" class="nav-link" data-scroll-target="#combining-rows-with-bind_rows"><span class="header-section-number">8.10.1</span> Combining Rows with <code>bind_rows()</code></a></li>
+  <li><a href="#combining-columns-with-bind_cols" id="toc-combining-columns-with-bind_cols" class="nav-link" data-scroll-target="#combining-columns-with-bind_cols"><span class="header-section-number">8.10.2</span> Combining Columns with <code>bind_cols()</code></a></li>
+  <li><a href="#standard-r-alternatives" id="toc-standard-r-alternatives" class="nav-link" data-scroll-target="#standard-r-alternatives"><span class="header-section-number">8.10.3</span> Standard R Alternatives</a></li>
+  </ul></li>
+  <li><a href="#base-r-joins" id="toc-base-r-joins" class="nav-link" data-scroll-target="#base-r-joins"><span class="header-section-number">8.11</span> Base R Joins</a></li>
+  <li><a href="#examination-style-worked-example-comparing-two-stocks" id="toc-examination-style-worked-example-comparing-two-stocks" class="nav-link" data-scroll-target="#examination-style-worked-example-comparing-two-stocks"><span class="header-section-number">8.12</span> Examination-Style Worked Example: Comparing Two Stocks</a>
+  <ul class="collapse">
+  <li><a href="#preparing-the-datasets" id="toc-preparing-the-datasets" class="nav-link" data-scroll-target="#preparing-the-datasets"><span class="header-section-number">8.12.1</span> Preparing the Datasets</a></li>
+  <li><a href="#joining-on-year-and-month" id="toc-joining-on-year-and-month" class="nav-link" data-scroll-target="#joining-on-year-and-month"><span class="header-section-number">8.12.2</span> Joining on Year and Month</a></li>
+  <li><a href="#checking-missing-periods" id="toc-checking-missing-periods" class="nav-link" data-scroll-target="#checking-missing-periods"><span class="header-section-number">8.12.3</span> Checking Missing Periods</a></li>
+  </ul></li>
+  <li><a href="#essential-syntax-summary" id="toc-essential-syntax-summary" class="nav-link" data-scroll-target="#essential-syntax-summary"><span class="header-section-number">8.13</span> Essential Syntax Summary</a>
+  <ul class="collapse">
+  <li><a href="#essential-to-apply-independently" id="toc-essential-to-apply-independently" class="nav-link" data-scroll-target="#essential-to-apply-independently"><span class="header-section-number">8.13.1</span> Essential (to Apply Independently)</a></li>
+  <li><a href="#important-to-understand" id="toc-important-to-understand" class="nav-link" data-scroll-target="#important-to-understand"><span class="header-section-number">8.13.2</span> Important (to Understand)</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-data-manipulation.html">Data Wrangling</a></li><li class="breadcrumb-item"><a href="../chapters/06-combining-dataframes.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-data-manipulation.html">Data Wrangling</a></li><li class="breadcrumb-item"><a href="../chapters/06-combining-dataframes.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></h1>
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></h1>
 </div>
 
 
@@ -336,8 +473,1381 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>In the previous chapters, we manipulated and aggregated individual data frames. In practice, relevant information is often distributed across several datasets. This chapter introduces ways of combining them, with particular emphasis on joins.</p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="join-keys-and-matching-observations" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="join-keys-and-matching-observations"><span class="header-section-number">8.1</span> Join Keys and Matching Observations</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>A <strong>join</strong> combines or filters observations from two data frames by matching the values of one or more variables. These variables are called <strong>join keys</strong>.</p>
+<p>For example, suppose that one data frame contains information about retail stores and another contains their recorded revenues. The store identifier connects observations in the two datasets.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stores <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L, <span class="dv">3</span>L),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Leeds"</span>, <span class="st">"Manchester"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">2</span>L, <span class="dv">3</span>L, <span class="dv">4</span>L),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">250</span>, <span class="dv">400</span>, <span class="dv">350</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>stores</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  store_id region    
+     &lt;int&gt; &lt;chr&gt;     
+1        1 London    
+2        2 Leeds     
+3        3 Manchester</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  store_id revenue
+     &lt;int&gt;   &lt;dbl&gt;
+1        2     250
+2        3     400
+3        4     350</code></pre>
+</div>
+</div>
+<p>Notice that the rows are not aligned by position: the first store has identifier 1, whereas the first revenue observation has identifier 2. A join matches observations using the <strong>identifier</strong>, not the row number.</p>
+<section id="primary-and-foreign-keys" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="primary-and-foreign-keys"><span class="header-section-number">8.1.1</span> Primary and Foreign Keys</h3>
+<p><span class="important">Important (to understand)</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Join key</td>
+<td>Column or combination of columns used for matching</td>
+</tr>
+<tr class="even">
+<td>Primary key</td>
+<td>Column or combination of columns that uniquely identifies each observation and has no missing values</td>
+</tr>
+<tr class="odd">
+<td>Foreign key</td>
+<td>Column or combination of columns that refers to a key in another dataset</td>
+</tr>
+<tr class="even">
+<td>Composite key</td>
+<td>Key consisting of more than one column, such as year and month</td>
+</tr>
+</tbody>
+</table>
+<p>A join key does not necessarily have to be unique. For example, a transaction dataset may contain several observations for the same customer, while the customer information dataset should contain only one record for each customer.</p>
+<p>Unlike a relational database with enforced key constraints, an ordinary R data frame does not automatically guarantee that these requirements hold. It is important to inspect the keys before joining.</p>
+</section>
+</section>
+<section id="mutating-joins" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="mutating-joins"><span class="header-section-number">8.2</span> Mutating Joins</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;4</span></p>
+<p>The four principal mutating joins combine columns from both data frames. They differ in which observations are retained when a matching key cannot be found.</p>
+<p>The general syntax is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">join_function</span>(x, y, <span class="at">by =</span> <span class="fu">join_by</span>(key))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, <code>x</code> is the left (first) data frame and <code>y</code> is the right (second) data frame. The <code>by</code> argument specifies how the observations should be matched.</p>
+<p>The older string-based syntax <code>by = "key"</code> is also valid. Both forms are discussed below.</p>
+<section id="inner-join" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="inner-join"><span class="header-section-number">8.2.1</span> Inner Join</h3>
+<p><code>inner_join()</code> retains observations whose keys occur in both data frames. Unmatched observations from either data frame are removed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(stores, sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        2 Leeds          250
+2        3 Manchester     400</code></pre>
+</div>
+</div>
+<p>Only stores 2 and 3 appear in both datasets. The result therefore contains these two observations, with both the region and recorded revenue.</p>
+<p><strong>Typical use:</strong> analyse only observations for which information is available in both datasets, such as dates on which two stocks have recorded prices.</p>
+</section>
+<section id="left-join" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="left-join"><span class="header-section-number">8.2.2</span> Left Join</h3>
+<p><code>left_join()</code> retains every row of the first data frame. For each row, it adds matching values from the second data frame. If no match exists, the new columns contain missing values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">left_join</span>(stores, sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        1 London          NA
+2        2 Leeds          250
+3        3 Manchester     400</code></pre>
+</div>
+</div>
+<p>Store 1 remains in the result, but its revenue is <code>NA</code> because it has no matching revenue observation. Store 4 is excluded because it is not in the first data frame.</p>
+<p><strong>Typical use:</strong> add information from a lookup table to an existing dataset without losing the original observations.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A left join retains every row of the first dataset, but it does not necessarily retain the same <em>number</em> of rows. If an observation matches several rows of the second dataset, it may appear more than once in the output. Join relationships are discussed later in this chapter.</p>
+</div>
+</div>
+</section>
+<section id="right-join" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="right-join"><span class="header-section-number">8.2.3</span> Right Join</h3>
+<p><code>right_join()</code> retains every row of the second data frame and adds matching information from the first data frame. Unmatched columns from the first dataset are filled with <code>NA</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">right_join</span>(stores, sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        2 Leeds          250
+2        3 Manchester     400
+3        4 &lt;NA&gt;           350</code></pre>
+</div>
+</div>
+<p>Store 4 is retained because it appears in <code>sales</code>, but its region is unknown. Store 1 is excluded.</p>
+<p>Swapping the order of the data frames converts a right join into an equivalent left join in terms of matched observations, although column names, column order and row order may differ.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">left_join</span>(sales, stores, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id revenue region    
+     &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;     
+1        2     250 Leeds     
+2        3     400 Manchester
+3        4     350 &lt;NA&gt;      </code></pre>
+</div>
+</div>
+<p><strong>Typical use:</strong> preserve the second dataset. In practice, it is often clearer to place the data frame whose observations should be retained first and use <code>left_join()</code> instead.</p>
+</section>
+<section id="full-join" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="full-join"><span class="header-section-number">8.2.4</span> Full Join</h3>
+<p><code>full_join()</code> retains every observation from both datasets, including unmatched observations. Columns without corresponding values are filled with <code>NA</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">full_join</span>(stores, sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        1 London          NA
+2        2 Leeds          250
+3        3 Manchester     400
+4        4 &lt;NA&gt;           350</code></pre>
+</div>
+</div>
+<p>The result includes stores 1, 2, 3 and 4. Store 1 has no observed revenue, while store 4 has no recorded region.</p>
+<p><strong>Typical use:</strong> examine the combined coverage of two datasets, including observations that appear in only one of them.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By default, equality joins generally retain a single copy of the join key, using matching key values from either data frame as appropriate. Non-key columns from both datasets are retained (subject to any selection before or after the join).</p>
+</div>
+</div>
+</section>
+</section>
+<section id="filtering-joins" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="filtering-joins"><span class="header-section-number">8.3</span> Filtering Joins</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;4</span></p>
+<p>Unlike mutating joins, filtering joins <strong>do not add columns from the second data frame</strong>. They determine which rows of the first data frame should be retained according to whether a matching key exists.</p>
+<section id="semi-join" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="semi-join"><span class="header-section-number">8.3.1</span> Semi Join</h3>
+<p><code>semi_join()</code> retains rows of the first dataset for which at least one matching key exists in the second dataset.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">semi_join</span>(stores, sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  store_id region    
+     &lt;int&gt; &lt;chr&gt;     
+1        2 Leeds     
+2        3 Manchester</code></pre>
+</div>
+</div>
+<p>Stores 2 and 3 are retained, but no revenue column is added.</p>
+<p>A semi join with a single key is similar to filtering using <code>%in%</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>stores <span class="sc">%&gt;%</span> <span class="fu">filter</span>(store_id <span class="sc">%in%</span> sales<span class="sc">$</span>store_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  store_id region    
+     &lt;int&gt; &lt;chr&gt;     
+1        2 Leeds     
+2        3 Manchester</code></pre>
+</div>
+</div>
+<p><strong>Typical use:</strong> retain observations belonging to a specified list of valid customers, countries or dates.</p>
+</section>
+<section id="anti-join" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="anti-join"><span class="header-section-number">8.3.2</span> Anti Join</h3>
+<p><code>anti_join()</code> retains rows of the first dataset for which <em>no</em> matching key exists in the second dataset.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(stores, sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id region
+     &lt;int&gt; &lt;chr&gt; 
+1        1 London</code></pre>
+</div>
+</div>
+<p>Only store 1 is returned. It appears in <code>stores</code> but has no matching observation in <code>sales</code>.</p>
+<p>The corresponding membership operation is:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>stores <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span>(store_id <span class="sc">%in%</span> sales<span class="sc">$</span>store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id region
+     &lt;int&gt; &lt;chr&gt; 
+1        1 London</code></pre>
+</div>
+</div>
+<p><strong>Typical use:</strong> identify unmatched keys, missing records or observations that should be excluded from an analysis.</p>
+<p>To identify revenue observations without a corresponding store record, reverse the order of the data frames.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(sales, stores, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id revenue
+     &lt;int&gt;   &lt;dbl&gt;
+1        4     350</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Filtering Joins Do Not Multiply Rows
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Semi and anti joins retain or exclude each row of the first dataset according to the existence of a match. Repeated keys in the second dataset do not duplicate rows of the first dataset.</p>
+<p>However, rows already repeated in the first dataset are not automatically deduplicated.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="comparison-of-the-six-join-types" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="comparison-of-the-six-join-types"><span class="header-section-number">8.4</span> Comparison of the Six Join Types</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Join</th>
+<th>Which rows are retained?</th>
+<th>Columns from <code>y</code> added?</th>
+<th>General purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>inner_join(x, y)</code></td>
+<td>Matching rows only</td>
+<td>Yes</td>
+<td>Analyse matched observations</td>
+</tr>
+<tr class="even">
+<td><code>left_join(x, y)</code></td>
+<td>All rows of <code>x</code></td>
+<td>Yes</td>
+<td>Enrich the first dataset</td>
+</tr>
+<tr class="odd">
+<td><code>right_join(x, y)</code></td>
+<td>All rows of <code>y</code></td>
+<td>Yes</td>
+<td>Enrich the second dataset</td>
+</tr>
+<tr class="even">
+<td><code>full_join(x, y)</code></td>
+<td>All rows of either dataset</td>
+<td>Yes</td>
+<td>Combine dataset coverage</td>
+</tr>
+<tr class="odd">
+<td><code>semi_join(x, y)</code></td>
+<td>Rows of <code>x</code> with a match</td>
+<td>No</td>
+<td>Retain observations with a match</td>
+</tr>
+<tr class="even">
+<td><code>anti_join(x, y)</code></td>
+<td>Rows of <code>x</code> without a match</td>
+<td>No</td>
+<td>Investigate or exclude unmatched observations</td>
+</tr>
+</tbody>
+</table>
+<p>For the simple <code>stores</code> and <code>sales</code> datasets above, the following table summarises the output.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Join</th>
+<th>Store identifiers retained</th>
+<th style="text-align: right;">Rows</th>
+<th style="text-align: right;">Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inner</td>
+<td>2, 3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Left</td>
+<td>1, 2, 3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>Right</td>
+<td>2, 3, 4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Full</td>
+<td>1, 2, 3, 4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>Semi</td>
+<td>2, 3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>Anti</td>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>These row counts assume the particular unique keys in the example. In general, mutating joins may produce multiple rows per key.</p>
+</section>
+<section id="specifying-join-keys" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="specifying-join-keys"><span class="header-section-number">8.5</span> Specifying Join Keys</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;4</span></p>
+<section id="matching-columns-with-the-same-name" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="matching-columns-with-the-same-name"><span class="header-section-number">8.5.1</span> Matching Columns with the Same Name</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>stores <span class="sc">%&gt;%</span> <span class="fu">left_join</span>(sales, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        1 London          NA
+2        2 Leeds          250
+3        3 Manchester     400</code></pre>
+</div>
+</div>
+</section>
+<section id="matching-columns-with-different-names" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="matching-columns-with-different-names"><span class="header-section-number">8.5.2</span> Matching Columns with Different Names</h3>
+<p>Suppose the identifier in the second dataset is instead named <code>location_id</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>renamed_sales <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">location_id =</span> store_id)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>renamed_sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  location_id revenue
+        &lt;int&gt;   &lt;dbl&gt;
+1           2     250
+2           3     400
+3           4     350</code></pre>
+</div>
+</div>
+<p>Use an explicit equality condition within <code>join_by()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>stores <span class="sc">%&gt;%</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(renamed_sales, <span class="at">by =</span> <span class="fu">join_by</span>(store_id <span class="sc">==</span> location_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        1 London          NA
+2        2 Leeds          250
+3        3 Manchester     400</code></pre>
+</div>
+</div>
+<p>Alternatively, use a named character vector.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>stores <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(renamed_sales, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"store_id"</span> <span class="ot">=</span> <span class="st">"location_id"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id region     revenue
+     &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1        1 London          NA
+2        2 Leeds          250
+3        3 Manchester     400</code></pre>
+</div>
+</div>
+<p>In both expressions, the left-hand name belongs to the <strong>first</strong> data frame and the right-hand name belongs to the <strong>second</strong> data frame.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not confuse the equality operator inside <code>join_by()</code> with the named-vector syntax. Use <code>==</code> in <code>join_by(x_key == y_key)</code> and <code>=</code> in <code>c("x_key" = "y_key")</code>.</p>
+</div>
+</div>
+</section>
+<section id="matching-on-multiple-columns" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="matching-on-multiple-columns"><span class="header-section-number">8.5.3</span> Matching on Multiple Columns</h3>
+<p>A single key may be insufficient to distinguish observations. For example, monthly stock prices from different years cannot be correctly matched using the month number alone.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(x, y, <span class="at">by =</span> <span class="fu">join_by</span>(year, month))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Equivalent character-vector syntax:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(x, y, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"year"</span>, <span class="st">"month"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To match rows, <strong>both</strong> the year and month must agree. Multiple keys act like an AND condition, rather than OR.</p>
+<p>For differently named composite keys:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(x, y,</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">by =</span> <span class="fu">join_by</span>(year <span class="sc">==</span> calendar_year,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>                        month <span class="sc">==</span> month_number))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(x, y,</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"year"</span> <span class="ot">=</span> <span class="st">"calendar_year"</span>,</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"month"</span> <span class="ot">=</span> <span class="st">"month_number"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="avoiding-implicit-join-keys" class="level3" data-number="8.5.4">
+<h3 data-number="8.5.4" class="anchored" data-anchor-id="avoiding-implicit-join-keys"><span class="header-section-number">8.5.4</span> Avoiding Implicit Join Keys</h3>
+<p>When <code>by</code> is omitted, <code>dplyr</code> normally attempts to join using all column names shared by the data frames. This can accidentally impose additional matching conditions if the two datasets contain other variables with identical names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>store_labels <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">2</span>L, <span class="dv">3</span>L),</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> <span class="fu">c</span>(<span class="st">"Leeds"</span>, <span class="st">"Manchester City"</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The two datasets share both <code>store_id</code> and <code>region</code>. With no explicit key, both columns must match. The following example is equivalent to specifying <code>by = join_by(store_id, region)</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(stores, store_labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id region
+     &lt;int&gt; &lt;chr&gt; 
+1        2 Leeds </code></pre>
+</div>
+</div>
+<p>If we intend to match only on the identifier, use:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(stores, store_labels, <span class="at">by =</span> <span class="fu">join_by</span>(store_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  store_id region.x   region.y       
+     &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;          
+1        2 Leeds      Leeds          
+2        3 Manchester Manchester City</code></pre>
+</div>
+</div>
+<p><strong>Specify the intended key explicitly</strong> in the exam, even when the column names appear to make the join unambiguous.</p>
+</section>
+</section>
+<section id="duplicate-column-names" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="duplicate-column-names"><span class="header-section-number">8.6</span> Duplicate Column Names</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p>When both data frames contain non-key columns with identical names, a mutating join typically distinguishes them by adding the suffixes <code>.x</code> and <code>.y</code>.</p>
+<p>For example, suppose two datasets record revenues for the same stores in different years.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>revenue_2025 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L, <span class="dv">3</span>L),</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">250</span>, <span class="dv">400</span>))</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>revenue_2026 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L, <span class="dv">3</span>L),</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">220</span>, <span class="dv">300</span>, <span class="dv">380</span>))</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(revenue_2025, revenue_2026, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id revenue.x revenue.y
+     &lt;int&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+1        1       200       220
+2        2       250       300
+3        3       400       380</code></pre>
+</div>
+</div>
+<p>Here, <code>revenue.x</code> originates from the first dataset and <code>revenue.y</code> from the second. The shared key is retained as a single <code>store_id</code> column by default.</p>
+<p>You can specify custom suffixes to make the result easier to interpret.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>revenue_2025 <span class="sc">%&gt;%</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(revenue_2026, <span class="at">by =</span> <span class="st">"store_id"</span>,</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">"_2025"</span>, <span class="st">"_2026"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_change =</span> (revenue_2026 <span class="sc">-</span> revenue_2025) <span class="sc">/</span> revenue_2025 <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  store_id revenue_2025 revenue_2026 pct_change
+     &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;
+1        1          200          220         10
+2        2          250          300         20
+3        3          400          380         -5</code></pre>
+</div>
+</div>
+<p>A useful alternative is to rename the relevant columns before joining.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>revenue_2025 <span class="sc">%&gt;%</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">revenue_2025 =</span> revenue) <span class="sc">%&gt;%</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(revenue_2026 <span class="sc">%&gt;%</span> <span class="fu">rename</span>(<span class="at">revenue_2026 =</span> revenue),</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id revenue_2025 revenue_2026
+     &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;
+1        1          200          220
+2        2          250          300
+3        3          400          380</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <code>.x</code> and <code>.y</code> suffixes in a joined data frame depend on the order in which the datasets were supplied to the join.</p>
+<p>Inspect the column names with <code>names()</code> before using them in later calculations or plots.</p>
+</div>
+</div>
+</section>
+<section id="join-relationships-and-row-multiplication" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="join-relationships-and-row-multiplication"><span class="header-section-number">8.7</span> Join Relationships and Row Multiplication</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The output of a mutating join depends not only on which keys appear in both datasets, but also on how many times each key appears.</p>
+<section id="types-of-relationships" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="types-of-relationships"><span class="header-section-number">8.7.1</span> Types of Relationships</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Relationship (from <code>x</code> to <code>y</code>)</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One-to-one</td>
+<td>Each matching row in either dataset matches at most one row in the other</td>
+<td>Country-level data for the same year</td>
+</tr>
+<tr class="even">
+<td>One-to-many</td>
+<td>A row in <code>x</code> can match several rows in <code>y</code>; each row in <code>y</code> matches at most one in <code>x</code></td>
+<td>Customer information joined to transactions</td>
+</tr>
+<tr class="odd">
+<td>Many-to-one</td>
+<td>Several rows in <code>x</code> can match one row in <code>y</code>; each row in <code>x</code> matches at most one in <code>y</code></td>
+<td>Transactions joined to customer information</td>
+</tr>
+<tr class="even">
+<td>Many-to-many</td>
+<td>Rows in both datasets can match several rows in the other</td>
+<td>Two datasets of transactions joined only by customer ID</td>
+</tr>
+</tbody>
+</table>
+<p>The ordering matters: a one-to-many relationship becomes many-to-one if the order of the datasets is reversed.</p>
+</section>
+<section id="one-to-many-and-many-to-one-joins" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="one-to-many-and-many-to-one-joins"><span class="header-section-number">8.7.2</span> One-to-Many and Many-to-One Joins</h3>
+<p>Consider several transactions, each associated with a particular store.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>transactions <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">transaction_id =</span> <span class="fu">c</span>(<span class="dv">101</span>L, <span class="dv">102</span>L, <span class="dv">103</span>L, <span class="dv">104</span>L),</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">2</span>L, <span class="dv">2</span>L, <span class="dv">3</span>L, <span class="dv">4</span>L),</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">400</span>, <span class="dv">350</span>)</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>transactions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  transaction_id store_id revenue
+           &lt;int&gt;    &lt;int&gt;   &lt;dbl&gt;
+1            101        2     100
+2            102        2     150
+3            103        3     400
+4            104        4     350</code></pre>
+</div>
+</div>
+<p>When the transactions are the first dataset, several transactions can match a single store record.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>transactions <span class="sc">%&gt;%</span> <span class="fu">left_join</span>(stores, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  transaction_id store_id revenue region    
+           &lt;int&gt;    &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;     
+1            101        2     100 Leeds     
+2            102        2     150 Leeds     
+3            103        3     400 Manchester
+4            104        4     350 &lt;NA&gt;      </code></pre>
+</div>
+</div>
+<p>This is a many-to-one join for the matched observations. Each original transaction is retained exactly once because the key is unique in <code>stores</code>.</p>
+<p>When the stores are the first dataset:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>stores <span class="sc">%&gt;%</span> <span class="fu">left_join</span>(transactions, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  store_id region     transaction_id revenue
+     &lt;int&gt; &lt;chr&gt;               &lt;int&gt;   &lt;dbl&gt;
+1        1 London                 NA      NA
+2        2 Leeds                 101     100
+3        2 Leeds                 102     150
+4        3 Manchester            103     400</code></pre>
+</div>
+</div>
+<p>Store 2 appears twice, once for each matching transaction. This is a one-to-many join. Even though the join is a left join, more rows are returned than the number of rows in <code>stores</code>.</p>
+</section>
+<section id="many-to-many-joins" class="level3" data-number="8.7.3">
+<h3 data-number="8.7.3" class="anchored" data-anchor-id="many-to-many-joins"><span class="header-section-number">8.7.3</span> Many-to-Many Joins</h3>
+<p>Suppose that the first dataset contains two sales records for a store and the second dataset contains three expense records for the same store.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>sales_records <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">2</span>L, <span class="dv">2</span>L),</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sale_id =</span> <span class="fu">c</span>(<span class="st">"S1"</span>, <span class="st">"S2"</span>),</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">150</span>)</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>expense_records <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">2</span>L, <span class="dv">2</span>L, <span class="dv">2</span>L),</span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">expense_id =</span> <span class="fu">c</span>(<span class="st">"E1"</span>, <span class="st">"E2"</span>, <span class="st">"E3"</span>),</span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">cost =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>)</span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>sales_records</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  store_id sale_id revenue
+     &lt;int&gt; &lt;chr&gt;     &lt;dbl&gt;
+1        2 S1          100
+2        2 S2          150</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>expense_records</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  store_id expense_id  cost
+     &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt;
+1        2 E1            20
+2        2 E2            30
+3        2 E3            40</code></pre>
+</div>
+</div>
+<p>Every sales row matches every expense row with the same store identifier.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>bad_join <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(sales_records, expense_records, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in inner_join(sales_records, expense_records, by = "store_id"): Detected an unexpected many-to-many relationship between `x` and `y`.
+ℹ Row 1 of `x` matches multiple rows in `y`.
+ℹ Row 1 of `y` matches multiple rows in `x`.
+ℹ If a many-to-many relationship is expected, set `relationship =
+  "many-to-many"` to silence this warning.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>bad_join</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  store_id sale_id revenue expense_id  cost
+     &lt;int&gt; &lt;chr&gt;     &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;
+1        2 S1          100 E1            20
+2        2 S1          100 E2            30
+3        2 S1          100 E3            40
+4        2 S2          150 E1            20
+5        2 S2          150 E2            30
+6        2 S2          150 E3            40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(bad_join)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+</div>
+<p>For a matched key appearing <span class="math inline">\(m\)</span> times in the first dataset and <span class="math inline">\(n\)</span> times in the second dataset, there are <span class="math inline">\(m \times n\)</span> matched row combinations in an ordinary equality mutating join. Here, the result contains <span class="math inline">\(2 \times 3 = 6\)</span> rows.</p>
+<p>Recent versions of <code>dplyr</code> issue a warning for an unexpected many-to-many equality join. The join may still run successfully despite the warning.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Row Multiplication Can Distort Statistics
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the example, the same revenue observations are repeated three times and the same expense observations are repeated twice. Summing the joined columns would therefore overstate the original totals.</p>
+<p>Do not simply remove duplicate rows using <code>distinct()</code> to fix this. First determine the correct unit of observation and the appropriate join key. A many-to-many relationship can be valid when every combination is required, but it is problematic when such multiplication was unintended.</p>
+</div>
+</div>
+</section>
+<section id="correcting-the-unit-of-observation" class="level3" data-number="8.7.4">
+<h3 data-number="8.7.4" class="anchored" data-anchor-id="correcting-the-unit-of-observation"><span class="header-section-number">8.7.4</span> Correcting the Unit of Observation</h3>
+<p>If the analytical objective is to compare total revenue and total cost for each store, aggregate each dataset to one row per store before joining.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>sales_totals <span class="ot">&lt;-</span> sales_records <span class="sc">%&gt;%</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(store_id) <span class="sc">%&gt;%</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_revenue =</span> <span class="fu">sum</span>(revenue), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>expense_totals <span class="ot">&lt;-</span> expense_records <span class="sc">%&gt;%</span></span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(store_id) <span class="sc">%&gt;%</span></span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">total_cost =</span> <span class="fu">sum</span>(cost), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a>sales_totals <span class="sc">%&gt;%</span></span>
+<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(expense_totals, <span class="at">by =</span> <span class="st">"store_id"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb66-11"><a href="#cb66-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">profit =</span> total_revenue <span class="sc">-</span> total_cost)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  store_id total_revenue total_cost profit
+     &lt;int&gt;         &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;
+1        2           250         90    160</code></pre>
+</div>
+</div>
+<p>The output now has the intended unit of observation: one row per store.</p>
+</section>
+<section id="explicitly-specifying-the-expected-relationship" class="level3" data-number="8.7.5">
+<h3 data-number="8.7.5" class="anchored" data-anchor-id="explicitly-specifying-the-expected-relationship"><span class="header-section-number">8.7.5</span> Explicitly Specifying the Expected Relationship</h3>
+<p><span class="important">Important (to understand)</span></p>
+<p><span class="package">Package: dplyr (version 1.1.1 or later)</span></p>
+<p>The optional <code>relationship</code> argument allows an expected relationship to be declared explicitly.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>transactions <span class="sc">%&gt;%</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(stores, <span class="at">by =</span> <span class="st">"store_id"</span>, <span class="at">relationship =</span> <span class="st">"many-to-one"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If a matching transaction corresponds to more than one store record, the join produces an error. This is useful when validating data against an expected relationship.</p>
+<p>Other accepted values include <code>"one-to-one"</code>, <code>"one-to-many"</code> and <code>"many-to-many"</code>. Explicitly permitting a many-to-many relationship acknowledges that the multiplication is expected; it does not prevent it.</p>
+</section>
+</section>
+<section id="missing-values-and-key-compatibility" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="missing-values-and-key-compatibility"><span class="header-section-number">8.8</span> Missing Values and Key Compatibility</h2>
+<p><span class="important">Important (to understand)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<section id="missing-join-keys" class="level3" data-number="8.8.1">
+<h3 data-number="8.8.1" class="anchored" data-anchor-id="missing-join-keys"><span class="header-section-number">8.8.1</span> Missing Join Keys</h3>
+<p>A missing key is different from an unmatched known key. In ordinary local <code>dplyr</code> equality joins, two missing key values match by default.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>x_missing <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="cn">NA_integer_</span>), <span class="at">x =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>))</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>y_missing <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="cn">NA_integer_</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"D"</span>))</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(x_missing, y_missing, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+     id x     y    
+  &lt;int&gt; &lt;chr&gt; &lt;chr&gt;
+1     1 A     C    
+2    NA B     D    </code></pre>
+</div>
+</div>
+<p>If missing identifiers should never be treated as matches, set <code>na_matches = "never"</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(x_missing, y_missing, <span class="at">by =</span> <span class="st">"id"</span>, <span class="at">na_matches =</span> <span class="st">"never"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+     id x     y    
+  &lt;int&gt; &lt;chr&gt; &lt;chr&gt;
+1     1 A     C    </code></pre>
+</div>
+</div>
+<p>Alternatively, remove observations with missing keys before joining if they are not relevant to the intended analysis.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A missing value in a non-key column does not necessarily mean that the row failed to match. The value may have been missing in the original dataset. Use <code>anti_join()</code> on the intended keys to identify genuinely unmatched observations.</p>
+</div>
+</div>
+</section>
+<section id="compatible-key-types-and-formats" class="level3" data-number="8.8.2">
+<h3 data-number="8.8.2" class="anchored" data-anchor-id="compatible-key-types-and-formats"><span class="header-section-number">8.8.2</span> Compatible Key Types and Formats</h3>
+<p>Before joining, inspect the class or type of the relevant key columns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(stores<span class="sc">$</span>store_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(sales<span class="sc">$</span>store_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+</div>
+<p>Two columns should represent the same kind of identifier and have compatible data types. For example, character identifiers and numeric identifiers may be incompatible. If both are intended to represent character identifiers, convert using <code>as.character()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> x <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">id =</span> <span class="fu">as.character</span>(id))</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> y <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">id =</span> <span class="fu">as.character</span>(id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Matching formatting also matters: differences in capitalisation, whitespace and leading zeros can cause apparently similar values to fail to match. Preserve meaningful leading zeros in identifiers and avoid treating identification codes as numerical quantities when it is inappropriate.</p>
+<p>String and date transformations will be discussed more fully in Chapter 7.</p>
+</section>
+</section>
+<section id="validating-joins" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="validating-joins"><span class="header-section-number">8.9</span> Validating Joins</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>Successful execution of a join does not guarantee that the result is correct. Before and after a join, inspect the keys, dimensions and missing observations.</p>
+<section id="checking-key-uniqueness" class="level3" data-number="8.9.1">
+<h3 data-number="8.9.1" class="anchored" data-anchor-id="checking-key-uniqueness"><span class="header-section-number">8.9.1</span> Checking Key Uniqueness</h3>
+<p>To check whether a column contains repeated values:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anyDuplicated</span>(stores<span class="sc">$</span>store_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>A result of zero indicates that no key value is repeated. This alone does not establish that a column is a valid primary key, because a single missing key may still be present.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anyDuplicated</span>(stores<span class="sc">$</span>store_id) <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> <span class="sc">!</span><span class="fu">anyNA</span>(stores<span class="sc">$</span>store_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>To identify duplicated key values using <code>dplyr</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>transactions <span class="sc">%&gt;%</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(store_id, <span class="at">name =</span> <span class="st">"n_matches"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n_matches <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id n_matches
+     &lt;int&gt;     &lt;int&gt;
+1        2         2</code></pre>
+</div>
+</div>
+<p>The same approach works with composite keys:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">count</span>(year, month) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A repeated identifier is not necessarily an error; it depends on what one observation represents.</p>
+</section>
+<section id="checking-unmatched-observations" class="level3" data-number="8.9.2">
+<h3 data-number="8.9.2" class="anchored" data-anchor-id="checking-unmatched-observations"><span class="header-section-number">8.9.2</span> Checking Unmatched Observations</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(stores, sales, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id region
+     &lt;int&gt; &lt;chr&gt; 
+1        1 London</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(sales, stores, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  store_id revenue
+     &lt;int&gt;   &lt;dbl&gt;
+1        4     350</code></pre>
+</div>
+</div>
+<p>The first identifies stores without revenue records, while the second identifies revenue records without store information.</p>
+<p>In practice, this is useful before deciding whether the appropriate join is an inner join, a left join or a full join.</p>
+</section>
+<section id="checking-the-result" class="level3" data-number="8.9.3">
+<h3 data-number="8.9.3" class="anchored" data-anchor-id="checking-the-result"><span class="header-section-number">8.9.3</span> Checking the Result</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>joined <span class="ot">&lt;-</span> transactions <span class="sc">%&gt;%</span> <span class="fu">left_join</span>(stores, <span class="at">by =</span> <span class="st">"store_id"</span>)</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(transactions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(joined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(joined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "transaction_id" "store_id"       "revenue"        "region"        </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(joined))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>transaction_id       store_id        revenue         region 
+             0              0              0              1 </code></pre>
+</div>
+</div>
+<p>For a many-to-one left join, the number of rows should ordinarily equal the number of rows in the first dataset. If it increases unexpectedly, investigate repeated keys in the second dataset. If the join is meant to match every row, inspect unmatched keys as well.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Join Validation Checklist
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Identify what one row in each dataset represents.</li>
+<li>Determine which variable or combination of variables forms the intended join key.</li>
+<li>Check whether expected unique keys are actually unique and non-missing.</li>
+<li>Check the compatibility and formatting of the keys.</li>
+<li>Select the join type according to which observations should remain.</li>
+<li>Inspect row counts, unmatched keys and resulting column names.</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="combining-rows-and-columns" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="combining-rows-and-columns"><span class="header-section-number">8.10</span> Combining Rows and Columns</h2>
+<p><span class="important">Important (to understand)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p>Unlike joins, the following operations do not match observations by key. They combine data frames by stacking rows or placing columns alongside one another.</p>
+<section id="combining-rows-with-bind_rows" class="level3" data-number="8.10.1">
+<h3 data-number="8.10.1" class="anchored" data-anchor-id="combining-rows-with-bind_rows"><span class="header-section-number">8.10.1</span> Combining Rows with <code>bind_rows()</code></h3>
+<p>Use <code>bind_rows()</code> when the datasets contain observations of the same kind and should be stacked vertically.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>january <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L), <span class="at">month =</span> <span class="dv">1</span>L, <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>))</span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>february <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L), <span class="at">month =</span> <span class="dv">2</span>L, <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">220</span>))</span>
+<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(january, february)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  store_id month revenue
+     &lt;int&gt; &lt;int&gt;   &lt;dbl&gt;
+1        1     1     100
+2        2     1     200
+3        1     2     120
+4        2     2     220</code></pre>
+</div>
+</div>
+<p>The output contains all four observations. Columns are matched by name rather than position. Columns absent from one dataset are filled with missing values, and common columns must have compatible types.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>march <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L), <span class="at">month =</span> <span class="dv">3</span>L,</span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">130</span>, <span class="dv">230</span>), <span class="at">units =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">18</span>))</span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(january, february, march)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  store_id month revenue units
+     &lt;int&gt; &lt;int&gt;   &lt;dbl&gt; &lt;dbl&gt;
+1        1     1     100    NA
+2        2     1     200    NA
+3        1     2     120    NA
+4        2     2     220    NA
+5        1     3     130    10
+6        2     3     230    18</code></pre>
+</div>
+</div>
+<p>To create a column identifying the original source dataset, use <code>.id</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="fu">list</span>(<span class="at">January =</span> january, <span class="at">February =</span> february), <span class="at">.id =</span> <span class="st">"source"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  source   store_id month revenue
+  &lt;chr&gt;       &lt;int&gt; &lt;int&gt;   &lt;dbl&gt;
+1 January         1     1     100
+2 January         2     1     200
+3 February        1     2     120
+4 February        2     2     220</code></pre>
+</div>
+</div>
+</section>
+<section id="combining-columns-with-bind_cols" class="level3" data-number="8.10.2">
+<h3 data-number="8.10.2" class="anchored" data-anchor-id="combining-columns-with-bind_cols"><span class="header-section-number">8.10.2</span> Combining Columns with <code>bind_cols()</code></h3>
+<p>Use <code>bind_cols()</code> when the rows of the data frames have already been aligned in the same order and additional variables should be placed side by side.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>store_ids <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">store_id =</span> <span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">2</span>L, <span class="dv">3</span>L))</span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>store_regions <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">region =</span> <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Leeds"</span>, <span class="st">"Manchester"</span>))</span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_cols</span>(store_ids, store_regions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  store_id region    
+     &lt;int&gt; &lt;chr&gt;     
+1        1 London    
+2        2 Leeds     
+3        3 Manchester</code></pre>
+</div>
+</div>
+<p>Generally, the data frames should have the same number of rows (single-row inputs can be recycled). Unlike an equality join, <code>bind_cols()</code> does not check whether identifiers correspond.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not use <code>bind_cols()</code> merely because two datasets have the same number of observations. For example, two tables of stock prices may cover identical dates in different row orders. Join them by date rather than assuming that their rows are correctly aligned.</p>
+</div>
+</div>
+</section>
+<section id="standard-r-alternatives" class="level3" data-number="8.10.3">
+<h3 data-number="8.10.3" class="anchored" data-anchor-id="standard-r-alternatives"><span class="header-section-number">8.10.3</span> Standard R Alternatives</h3>
+<p><code>rbind()</code> and <code>cbind()</code> belong to base R and do not require an additional package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(january, february)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  store_id month revenue
+     &lt;int&gt; &lt;int&gt;   &lt;dbl&gt;
+1        1     1     100
+2        2     1     200
+3        1     2     120
+4        2     2     220</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(store_ids, store_regions)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  store_id     region
+1        1     London
+2        2      Leeds
+3        3 Manchester</code></pre>
+</div>
+</div>
+<p>For data frames, <code>rbind()</code> typically requires matching column names and compatible types. <code>bind_rows()</code> is more convenient when some columns are absent from individual datasets.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Recommended function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stack observations from several datasets</td>
+<td><code>bind_rows()</code></td>
+</tr>
+<tr class="even">
+<td>Add columns to already aligned observations</td>
+<td><code>bind_cols()</code></td>
+</tr>
+<tr class="odd">
+<td>Match observations using identifiers</td>
+<td>A join such as <code>left_join()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="base-r-joins" class="level2" data-number="8.11">
+<h2 data-number="8.11" class="anchored" data-anchor-id="base-r-joins"><span class="header-section-number">8.11</span> Base R Joins</h2>
+<p><span class="supplementary">Supplementary</span></p>
+<p><span class="package">Package: base (standard R)</span></p>
+<p>The <code>merge()</code> function provides equality joins in standard R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">merge</span>(stores, sales, <span class="at">by =</span> <span class="st">"store_id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  store_id     region revenue
+1        2      Leeds     250
+2        3 Manchester     400</code></pre>
+</div>
+</div>
+<p>By default, <code>merge()</code> performs an inner join. Use the arguments <code>all.x</code>, <code>all.y</code> or <code>all</code> to retain unmatched rows.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Join</th>
+<th>Standard R syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inner</td>
+<td><code>merge(x, y, by = "id")</code></td>
+</tr>
+<tr class="even">
+<td>Left</td>
+<td><code>merge(x, y, by = "id", all.x = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Right</td>
+<td><code>merge(x, y, by = "id", all.y = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>Full</td>
+<td><code>merge(x, y, by = "id", all = TRUE)</code></td>
+</tr>
+</tbody>
+</table>
+<p>For differently named keys:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="fu">merge</span>(x, y, <span class="at">by.x =</span> <span class="st">"id_x"</span>, <span class="at">by.y =</span> <span class="st">"id_y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The ordering of rows and some details of the output can differ from <code>dplyr</code>. For this module, prioritise the six <code>dplyr</code> join functions provided in the information sheet.</p>
+</section>
+<section id="examination-style-worked-example-comparing-two-stocks" class="level2" data-number="8.12">
+<h2 data-number="8.12" class="anchored" data-anchor-id="examination-style-worked-example-comparing-two-stocks"><span class="header-section-number">8.12</span> Examination-Style Worked Example: Comparing Two Stocks</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The following synthetic example is based on the data-processing workflow in the official mock examination. The objective is to compare average monthly opening prices for two companies, retaining only year-month periods for which both companies have observations.</p>
+<section id="preparing-the-datasets" class="level3" data-number="8.12.1">
+<h3 data-number="8.12.1" class="anchored" data-anchor-id="preparing-the-datasets"><span class="header-section-number">8.12.1</span> Preparing the Datasets</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>stock_a <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2025-01-02"</span>, <span class="st">"2025-01-03"</span>, <span class="st">"2025-02-03"</span>, <span class="st">"2026-01-02"</span>)),</span>
+<span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">open =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">104</span>, <span class="dv">110</span>, <span class="dv">120</span>)</span>
+<span id="cb112-4"><a href="#cb112-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb112-5"><a href="#cb112-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb112-6"><a href="#cb112-6" aria-hidden="true" tabindex="-1"></a>stock_b <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb112-7"><a href="#cb112-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2025-01-02"</span>, <span class="st">"2025-01-03"</span>, <span class="st">"2025-03-03"</span>, <span class="st">"2026-01-02"</span>)),</span>
+<span id="cb112-8"><a href="#cb112-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">open =</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">210</span>, <span class="dv">220</span>, <span class="dv">240</span>)</span>
+<span id="cb112-9"><a href="#cb112-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The daily observations must first be aggregated to year-month periods, consistently with the desired unit of observation. The <code>year()</code> and <code>month()</code> functions belong to <code>lubridate</code>.</p>
+<p><span class="package">Package: lubridate (tidyverse)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>monthly_a <span class="ot">&lt;-</span> stock_a <span class="sc">%&gt;%</span></span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> lubridate<span class="sc">::</span><span class="fu">year</span>(date),</span>
+<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">month =</span> lubridate<span class="sc">::</span><span class="fu">month</span>(date)) <span class="sc">%&gt;%</span></span>
+<span id="cb113-4"><a href="#cb113-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, month) <span class="sc">%&gt;%</span></span>
+<span id="cb113-5"><a href="#cb113-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">avg_open =</span> <span class="fu">mean</span>(open, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb113-6"><a href="#cb113-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-7"><a href="#cb113-7" aria-hidden="true" tabindex="-1"></a>monthly_b <span class="ot">&lt;-</span> stock_b <span class="sc">%&gt;%</span></span>
+<span id="cb113-8"><a href="#cb113-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> lubridate<span class="sc">::</span><span class="fu">year</span>(date),</span>
+<span id="cb113-9"><a href="#cb113-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">month =</span> lubridate<span class="sc">::</span><span class="fu">month</span>(date)) <span class="sc">%&gt;%</span></span>
+<span id="cb113-10"><a href="#cb113-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, month) <span class="sc">%&gt;%</span></span>
+<span id="cb113-11"><a href="#cb113-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">avg_open =</span> <span class="fu">mean</span>(open, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb113-12"><a href="#cb113-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-13"><a href="#cb113-13" aria-hidden="true" tabindex="-1"></a>monthly_a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+   year month avg_open
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1  2025     1      102
+2  2025     2      110
+3  2026     1      120</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a>monthly_b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+   year month avg_open
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1  2025     1      205
+2  2025     3      220
+3  2026     1      240</code></pre>
+</div>
+</div>
+</section>
+<section id="joining-on-year-and-month" class="level3" data-number="8.12.2">
+<h3 data-number="8.12.2" class="anchored" data-anchor-id="joining-on-year-and-month"><span class="header-section-number">8.12.2</span> Joining on Year and Month</h3>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a>monthly_joined <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(monthly_a, monthly_b,</span>
+<span id="cb117-2"><a href="#cb117-2" aria-hidden="true" tabindex="-1"></a>                             <span class="at">by =</span> <span class="fu">join_by</span>(year, month),</span>
+<span id="cb117-3"><a href="#cb117-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">suffix =</span> <span class="fu">c</span>(<span class="st">"_a"</span>, <span class="st">"_b"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb117-4"><a href="#cb117-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(year, month)</span>
+<span id="cb117-5"><a href="#cb117-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb117-6"><a href="#cb117-6" aria-hidden="true" tabindex="-1"></a>monthly_joined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+   year month avg_open_a avg_open_b
+  &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
+1  2025     1        102        205
+2  2026     1        120        240</code></pre>
+</div>
+</div>
+<p>Only January 2025 and January 2026 occur in both datasets. Both year and month are required to avoid creating incorrect matches across years.</p>
+<p>The mock examination solutions instead create a single combined year-month identifier using <code>paste()</code>. This is also a valid approach for well-defined, complete year and month values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a>monthly_a_key <span class="ot">&lt;-</span> monthly_a <span class="sc">%&gt;%</span></span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year_and_month =</span> <span class="fu">paste</span>(month, year, <span class="at">sep =</span> <span class="st">"/"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year_and_month, avg_open)</span>
+<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a>monthly_b_key <span class="ot">&lt;-</span> monthly_b <span class="sc">%&gt;%</span></span>
+<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year_and_month =</span> <span class="fu">paste</span>(month, year, <span class="at">sep =</span> <span class="st">"/"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year_and_month, avg_open)</span>
+<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb119-9"><a href="#cb119-9" aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(monthly_a_key, monthly_b_key, <span class="at">by =</span> <span class="st">"year_and_month"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  year_and_month avg_open.x avg_open.y
+  &lt;chr&gt;               &lt;dbl&gt;      &lt;dbl&gt;
+1 1/2025                102        205
+2 1/2026                120        240</code></pre>
+</div>
+</div>
+<p>The resulting <code>avg_open.x</code> and <code>avg_open.y</code> columns could subsequently be used for a scatter plot. Directly specifying the two key columns is generally clearer and avoids constructing a combined text key unnecessarily. If using a combined text key, ensure it uniquely represents the intended combination and that the same formatting is used in both datasets.</p>
+</section>
+<section id="checking-missing-periods" class="level3" data-number="8.12.3">
+<h3 data-number="8.12.3" class="anchored" data-anchor-id="checking-missing-periods"><span class="header-section-number">8.12.3</span> Checking Missing Periods</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(monthly_a, monthly_b, <span class="at">by =</span> <span class="fu">join_by</span>(year, month))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+   year month avg_open
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1  2025     2      110</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(monthly_b, monthly_a, <span class="at">by =</span> <span class="fu">join_by</span>(year, month))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+   year month avg_open
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1  2025     3      220</code></pre>
+</div>
+</div>
+<p>These checks identify the periods present in each dataset but not the other. If the analysis required retaining unmatched periods, a <code>full_join()</code> would be more appropriate than an inner join.</p>
+</section>
+</section>
+<section id="essential-syntax-summary" class="level2" data-number="8.13">
+<h2 data-number="8.13" class="anchored" data-anchor-id="essential-syntax-summary"><span class="header-section-number">8.13</span> Essential Syntax Summary</h2>
+<p>Unless specified otherwise, the join and binding functions below belong to <code>dplyr</code> and require <code>library(dplyr)</code> or <code>library(tidyverse)</code>.</p>
+<section id="essential-to-apply-independently" class="level3" data-number="8.13.1">
+<h3 data-number="8.13.1" class="anchored" data-anchor-id="essential-to-apply-independently"><span class="header-section-number">8.13.1</span> Essential (to Apply Independently)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Keep only matching observations</td>
+<td><code>inner_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="even">
+<td>Keep all observations in the first dataset</td>
+<td><code>left_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="odd">
+<td>Keep all observations in the second dataset</td>
+<td><code>right_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="even">
+<td>Keep observations from both datasets</td>
+<td><code>full_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="odd">
+<td>Filter first dataset to matching rows</td>
+<td><code>semi_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="even">
+<td>Filter first dataset to unmatched rows</td>
+<td><code>anti_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="odd">
+<td>Specify same-named key using <code>join_by()</code></td>
+<td><code>left_join(x, y, by = join_by(id))</code></td>
+</tr>
+<tr class="even">
+<td>Specify differently named keys</td>
+<td><code>left_join(x, y, by = join_by(id_x == id_y))</code></td>
+</tr>
+<tr class="odd">
+<td>Alternative syntax for different names</td>
+<td><code>left_join(x, y, by = c("id_x" = "id_y"))</code></td>
+</tr>
+<tr class="even">
+<td>Specify multiple keys</td>
+<td><code>inner_join(x, y, by = c("year", "month"))</code></td>
+</tr>
+<tr class="odd">
+<td>Specify custom output suffixes</td>
+<td><code>inner_join(x, y, by = "id", suffix = c("_a", "_b"))</code></td>
+</tr>
+<tr class="even">
+<td>Inspect duplicate key values</td>
+<td><code>df %&gt;% count(id) %&gt;% filter(n &gt; 1)</code></td>
+</tr>
+<tr class="odd">
+<td>Inspect repeated composite keys</td>
+<td><code>df %&gt;% count(year, month) %&gt;% filter(n &gt; 1)</code></td>
+</tr>
+<tr class="even">
+<td>Check unmatched keys</td>
+<td><code>anti_join(x, y, by = "id")</code></td>
+</tr>
+<tr class="odd">
+<td>Check dimensions and names</td>
+<td><code>dim(joined)</code> and <code>names(joined)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="important-to-understand" class="level3" data-number="8.13.2">
+<h3 data-number="8.13.2" class="anchored" data-anchor-id="important-to-understand"><span class="header-section-number">8.13.2</span> Important (to Understand)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prevent missing keys from matching</td>
+<td><code>left_join(x, y, by = "id", na_matches = "never")</code></td>
+</tr>
+<tr class="even">
+<td>Assert expected many-to-one relationship</td>
+<td><code>left_join(x, y, by = "id", relationship = "many-to-one")</code></td>
+</tr>
+<tr class="odd">
+<td>Stack observations</td>
+<td><code>bind_rows(x, y)</code></td>
+</tr>
+<tr class="even">
+<td>Stack observations and identify source</td>
+<td><code>bind_rows(list(A = x, B = y), .id = "source")</code></td>
+</tr>
+<tr class="odd">
+<td>Combine aligned columns</td>
+<td><code>bind_cols(x, y)</code></td>
+</tr>
+<tr class="even">
+<td>Standard R row binding</td>
+<td><code>rbind(x, y)</code></td>
+</tr>
+<tr class="odd">
+<td>Standard R column binding</td>
+<td><code>cbind(x, y)</code></td>
+</tr>
+<tr class="even">
+<td>Construct a composite text key</td>
+<td><code>paste(year, month, sep = "-")</code> (base R)</td>
+</tr>
+</tbody>
+</table>
+<p>The next chapter discusses cleaning and transforming datasets, including handling missing values, formatting strings, and reshaping data between wide and long formats.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

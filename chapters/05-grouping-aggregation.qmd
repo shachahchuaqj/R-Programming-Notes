@@ -1,1 +1,649 @@
 # Grouping and Aggregation
+
+The previous chapter introduced operations for manipulating an entire data frame. In this chapter, we extend these operations to subsets of observations defined by one or more grouping variables.
+
+Grouping and aggregation are particularly useful when comparing categories, calculating summary statistics, analysing frequencies and transforming time-series data.
+
+[Package: dplyr (tidyverse)]{.package}
+
+```{r}
+library(tidyverse)
+```
+
+## Introduction to Grouping
+
+[Essential (to apply independently)]{.essential}
+
+Many data analysis tasks follow a **split-apply-combine** approach:
+
+1. **Split:** Partition observations into groups according to one or more variables.
+2. **Apply:** Perform a calculation separately on each group.
+3. **Combine:** Assemble the results into a single data frame.
+
+For example, rather than calculating average transaction revenue across all transactions, we might calculate average revenue separately for each region.
+
+### Example Dataset
+
+```{r}
+sales <- tibble(
+  id = 101:108,
+  region = c("London", "Manchester", "Leeds", "London",
+             "Manchester", "Leeds", "London", "London"),
+  channel = c("Online", "Store", "Online", "Store",
+              "Online", NA, "Online", "Online"),
+  price = c(120, 75, 40, 250, 100, 90, NA, 150),
+  quantity = c(3, 2, 5, 1, 4, 2, 3, 2),
+  unit_cost = c(80, 50, 25, 180, 60, 55, 75, 100)
+) %>%
+  mutate(revenue = price * quantity,
+         profit = revenue - unit_cost * quantity)
+
+sales
+```
+
+## Creating Groups with `group_by()`
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 2]{.exam-reference}
+
+`group_by()` instructs subsequent operations to work separately within each group. It does not, by itself, calculate statistics, remove rows or reorder the observations.
+
+```r
+df %>% group_by(variable)
+```
+
+```{r}
+grouped_sales <- sales %>% group_by(region)
+grouped_sales
+```
+
+The output is a grouped tibble. Its dimensions remain unchanged. **By itself, `group_by()` does not visually appear to do anything to the data frame.** It should be piped with another function, such as `summarise()` as explained below.
+
+```{r}
+dim(sales)
+dim(grouped_sales)
+```
+
+### Grouping by Multiple Variables
+
+```{r}
+sales %>% group_by(region, channel)
+```
+
+Each group is now defined by a distinct combination of `region` and `channel`, rather than by region alone. For example, online sales in London and store sales in London belong to different groups.
+
+A missing grouping value is normally treated as a separate group. It is not automatically discarded by `group_by()`.
+
+::: {.callout-note}
+A later call to `group_by()` replaces the existing grouping variables by default. Therefore, `group_by(region, channel)` is not equivalent to `group_by(region) %>% group_by(channel)`.
+
+To add grouping variables without replacing the existing ones, use `group_by(channel, .add = TRUE)`, although specifying all required variables in one call is usually clearer.
+:::
+
+## Aggregating Observations with `summarise()`
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 2]{.exam-reference}
+
+`summarise()` reduces observations to summary statistics. When each summary expression returns a single value, the result contains one row for each group. Without grouping, it returns a single summary row for the entire dataset.
+
+The spellings `summarise()` and `summarize()` are equivalent.
+
+### Aggregation without Grouping
+
+```{r}
+sales %>%
+  summarise(mean_revenue = mean(revenue, na.rm = TRUE))
+```
+
+The result is a one-row tibble, **not a numerical vector**. To extract the numerical value:
+
+```{r}
+sales %>%
+  summarise(mean_revenue = mean(revenue, na.rm = TRUE)) %>%
+  pull(mean_revenue)
+```
+
+### Aggregation by Group
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  summarise(mean_revenue = mean(revenue, na.rm = TRUE),
+            .groups = "drop")
+```
+
+The same mean is now calculated independently for each region. The grouping variable is retained as a column in the result.
+
+### Calculating Multiple Summary Statistics
+
+Multiple summary statistics can be defined within a single call.
+
+```{r}
+region_summary <- sales %>%
+  group_by(region) %>%
+  summarise(
+    n_transactions = n(),
+    total_revenue = sum(revenue, na.rm = TRUE),
+    mean_revenue = mean(revenue, na.rm = TRUE),
+    median_revenue = median(revenue, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+region_summary
+```
+
+Notice that each summary statistic is assigned a descriptive column name. Columns that are neither grouping variables nor included in a summary expression are generally not retained.
+
+### Aggregation by Multiple Variables
+
+```{r}
+sales %>%
+  group_by(region, channel) %>%
+  summarise(
+    n_transactions = n(),
+    mean_price = mean(price, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+The result contains one row for each observed region-channel combination.
+
+### Common Aggregation Functions
+
+All functions below are available in a standard R session, except `n()` and `n_distinct()`, which belong to `dplyr`.
+
+| Function | Purpose | Package |
+|---|---|---|
+| `sum(x, na.rm = TRUE)` | Total | base |
+| `mean(x, na.rm = TRUE)` | Arithmetic mean | base |
+| `median(x, na.rm = TRUE)` | Median | stats |
+| `min(x, na.rm = TRUE)` | Minimum | base |
+| `max(x, na.rm = TRUE)` | Maximum | base |
+| `sd(x, na.rm = TRUE)` | Sample standard deviation | stats |
+| `var(x, na.rm = TRUE)` | Sample variance | stats |
+| `quantile(x, probs = 0.25, na.rm = TRUE)` | A specified quantile | stats |
+| `n()` | Number of rows in the current group | **dplyr** |
+| `n_distinct(x, na.rm = TRUE)` | Number of distinct non-missing values | **dplyr** |
+
+The `stats` package is normally attached automatically. The statistical interpretation of these measures will be discussed in Chapter 8.
+
+::: {.callout-warning}
+## Missing Values in Aggregations
+
+Most numerical summary functions return a missing result if their input contains `NA`, unless missing values are explicitly excluded using `na.rm = TRUE`.
+
+However, an entirely missing group requires special attention. For example:
+
+```{r}
+x <- c(NA_real_, NA_real_)
+sum(x, na.rm = TRUE)
+mean(x, na.rm = TRUE)
+```
+
+A sum of zero here does not mean that zero revenue was observed. The group contained no known values. A mean with no remaining observations returns `NaN`. Check the number of valid observations when these cases are possible.
+:::
+
+### Sorting Aggregated Results
+
+Use `arrange()` after aggregation to sort the resulting group-level statistics.
+
+```{r}
+region_summary %>% arrange(desc(total_revenue))
+```
+
+To extract the region with the highest total revenue:
+
+```{r}
+region_summary %>%
+  arrange(desc(total_revenue)) %>%
+  slice_head(n = 1) %>%
+  pull(region)
+```
+
+## Counting and Conditional Aggregation
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 2 (n())]{.exam-reference}
+
+Counting is one of the most common applications of grouping. It is important to distinguish row counts, distinct-value counts and counts of non-missing observations.
+
+### Counting Rows with `n()`
+
+`n()` returns the size of the current group when used inside data-masking verbs such as `summarise()` and `mutate()`.
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  summarise(n_transactions = n(), .groups = "drop")
+```
+
+This counts every observation, including those whose selling price is missing.
+
+Outside these verbs, use `nrow(df)` to obtain the number of rows of a data frame.
+
+### Counting Distinct Values
+
+`n_distinct()` counts unique values, rather than observations. **Unlike `length(unique(x))`, it can directly exclude missing values with `na.rm = TRUE`.**
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  summarise(n_channels = n_distinct(channel, na.rm = TRUE),
+            .groups = "drop")
+```
+
+Without `na.rm = TRUE`, a missing value counts as a distinct value.
+
+::: {.callout-tip collapse="true"}
+### Frequency Tables with `count()`
+
+`count()` is a convenient shorthand for grouping and counting rows. Start with an ungrouped data frame when constructing a simple frequency table.
+
+```{r}
+sales %>% count(region)
+```
+
+This is equivalent, in this example, to:
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  summarise(n = n(), .groups = "drop")
+```
+
+To count combinations and sort frequencies in descending order:
+
+```{r}
+sales %>% count(region, channel, sort = TRUE)
+```
+
+By default, the count column is named `n` (or another available name if needed). Use `name` to supply a different name.
+
+```{r}
+sales %>% count(channel, name = "n_transactions", sort = TRUE)
+```
+
+Notice that missing channels are included as a separate category. If the question requires only known channels, filter them first.
+:::
+
+### Conditional Counts, Proportions and Percentages
+
+Suppose we want to determine the number and percentage of transactions with known revenue that generated at least 300, separately for each region.
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  summarise(
+    n_known = sum(!is.na(revenue)),
+    n_high = sum(revenue >= 300, na.rm = TRUE),
+    pct_high = mean(revenue >= 300, na.rm = TRUE) * 100,
+    .groups = "drop"
+  )
+```
+
+As in Chapter 2, logical `TRUE` and `FALSE` are treated as 1 and 0 when used in these calculations.
+
+| Objective | Expression inside `summarise()` |
+|---|---|
+| Count all rows | `n()` |
+| Count known values | `sum(!is.na(x))` |
+| Count missing values | `sum(is.na(x))` |
+| Count distinct non-missing values | `n_distinct(x, na.rm = TRUE)` |
+| Count satisfying a condition | `sum(condition, na.rm = TRUE)` |
+| Proportion of known conditions that are true | `mean(condition, na.rm = TRUE)` |
+| Percentage of known conditions that are true | `mean(condition, na.rm = TRUE) * 100` |
+
+::: {.callout-important}
+## Choosing the Correct Denominator
+
+`mean(condition, na.rm = TRUE)` excludes missing conditions from the denominator, whereas `sum(condition, na.rm = TRUE) / n()` includes all observations in the denominator.
+
+For example, the percentage of **known** sales channels that are online is not necessarily the same as the percentage of **all** transactions known to be online.
+
+```{r}
+sales %>%
+  summarise(
+    pct_of_known = mean(channel == "Online", na.rm = TRUE) * 100,
+    pct_of_all = sum(channel == "Online", na.rm = TRUE) / n() * 100
+  )
+```
+
+If no relevant observations are known, the first percentage is undefined.
+:::
+
+## Managing Groups
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 2 (ungroup())]{.exam-reference}
+
+Grouping changes the behaviour of subsequent operations, so it is important to know whether a data frame remains grouped after an operation.
+
+### Inspecting and Removing Grouping
+
+`group_vars()` returns the names of the active grouping variables. `ungroup()` removes grouping information without changing the observations.
+
+```{r}
+group_vars(grouped_sales)
+```
+
+```{r}
+ordinary_sales <- grouped_sales %>% ungroup()
+group_vars(ordinary_sales)
+```
+
+### The `.groups` Argument in `summarise()`
+
+When calculating one summary row per group, the usual default behaviour of `summarise()` is to remove the last grouping level. If multiple grouping variables were specified, earlier grouping levels may remain active.
+
+```{r}
+region_channel_summary <- sales %>%
+  group_by(region, channel) %>%
+  summarise(n_transactions = n())
+
+group_vars(region_channel_summary)
+```
+
+To explicitly remove all grouping levels, specify `.groups = "drop"`.
+
+```{r}
+region_channel_summary <- sales %>%
+  group_by(region, channel) %>%
+  summarise(n_transactions = n(), .groups = "drop")
+
+group_vars(region_channel_summary)
+```
+
+| Argument | Behaviour |
+|---|---|
+| `.groups = "drop"` | Remove all grouping levels |
+| `.groups = "drop_last"` | Remove the last grouping level |
+| `.groups = "keep"` | Retain all grouping levels |
+
+::: {.callout-tip}
+For most standalone examination summaries, `.groups = "drop"` is a safe and explicit choice. Use `ungroup()` if you have finished working with grouped data and want later operations to act on the entire data frame.
+:::
+
+## Grouped Transformations
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+`group_by()` also affects functions such as `mutate()`, `filter()` and `slice_max()`. These operations can use information about the group without necessarily reducing each group to a single row.
+
+### Grouped `mutate()` versus Grouped `summarise()`
+
+Grouped `summarise()` returns one row per group when calculating scalar statistics.
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  summarise(mean_revenue = mean(revenue, na.rm = TRUE),
+            .groups = "drop")
+```
+
+Grouped `mutate()` calculates the mean separately for each group and assigns the corresponding group mean to every row of that group.
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  mutate(
+    region_mean = mean(revenue, na.rm = TRUE),
+    deviation = revenue - region_mean
+  ) %>%
+  ungroup() %>%
+  select(id, region, revenue, region_mean, deviation)
+```
+
+| Operation | Result |
+|---|---|
+| `group_by(g) %>% summarise(m = mean(x))` | One summary row per group |
+| `group_by(g) %>% mutate(m = mean(x))` | All original rows, with a group-specific mean |
+| `mutate(m = mean(x))` on ungrouped data | All original rows, with the overall mean |
+
+### Grouped `filter()`
+
+Suppose that we want to retain transactions with revenue exceeding the average revenue of their own region.
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  filter(revenue > mean(revenue, na.rm = TRUE)) %>%
+  ungroup() %>%
+  select(id, region, revenue)
+```
+
+Without `group_by(region)`, the comparison would instead be made with the mean of the entire dataset. Observations whose revenue is unknown do not satisfy the filter.
+
+### Selecting the Highest-Ranking Observations within Groups
+
+[Important (to understand)]{.important}
+
+To select the highest-revenue transaction in each region:
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  slice_max(order_by = revenue, n = 1,
+            with_ties = FALSE, na_rm = TRUE) %>%
+  ungroup() %>%
+  select(id, region, revenue)
+```
+
+By default, `slice_max()` and `slice_min()` may return additional observations when values are tied. Setting `with_ties = FALSE` returns at most the specified number of observations per group; here, `na_rm = TRUE` also excludes missing revenues.
+
+To add a rank instead of removing rows:
+
+```{r}
+sales %>%
+  group_by(region) %>%
+  mutate(revenue_rank = min_rank(desc(revenue))) %>%
+  ungroup() %>%
+  select(id, region, revenue, revenue_rank)
+```
+
+`min_rank()` assigns the same rank to tied values and leaves gaps after ties. `row_number(desc(revenue))` assigns different ranks to tied known values according to their original order. Missing values receive missing ranks.
+
+## Grouped Time-Series Operations
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+### Aggregating by Month and Year
+
+Consider a synthetic dataset of daily observations of a company's stock opening price, containing observations from two different years.
+
+```{r}
+stock <- tibble(
+  date = as.Date(c("2025-01-02", "2025-01-03", "2025-02-03", "2025-02-04",
+                   "2026-01-02", "2026-01-05", "2026-02-02", "2026-02-03")),
+  open = c(100, 104, 110, 112, 120, 124, 130, 134)
+)
+```
+
+Extract the calendar year and month number from the date. These functions are provided by the `lubridate` package, and their use will be discussed more fully in Chapter 7.
+
+[Package: lubridate (tidyverse)]{.package}
+
+```{r}
+stock <- stock %>%
+  mutate(year = lubridate::year(date),
+         month = lubridate::month(date))
+stock
+```
+
+If we group only by month number, observations from the same month in different years are combined.
+
+```{r}
+stock %>%
+  group_by(month) %>%
+  summarise(avg_open = mean(open, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(avg_open))
+```
+
+If we instead want the average opening price for every distinct year-month period, we must group by both variables.
+
+```{r}
+monthly_open <- stock %>%
+  group_by(year, month) %>%
+  summarise(avg_open = mean(open, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(avg_open))
+
+monthly_open
+```
+
+::: {.callout-important}
+## Grouping by Calendar Periods
+
+**`group_by(month)` answers a different question from `group_by(year, month)` when observations span multiple years.** This distinction is really important!
+:::
+
+### Calculating Changes within Groups
+
+Consider monthly revenues for two companies, where the observations are not initially in chronological order.
+
+```{r}
+monthly <- tibble(
+  company = c("A", "B", "A", "B", "A", "B"),
+  month = c(2, 1, 1, 3, 3, 2),
+  revenue = c(110, 200, 100, 220, 120, 210)
+)
+monthly
+```
+
+We wish to calculate the percentage change relative to the preceding month for each company independently.
+
+```{r}
+monthly %>%
+  arrange(company, month) %>%
+  group_by(company) %>%
+  mutate(
+    previous_revenue = lag(revenue),
+    pct_change = (revenue - previous_revenue) / previous_revenue * 100
+  ) %>%
+  ungroup()
+```
+
+The first observation of each company has an `NA` value for the lag because there is no preceding observation within that company. The calculation does not incorrectly use the last observation of one company as the previous observation of another.
+
+::: {.callout-warning}
+## Grouping Does Not Sort Observations
+
+`group_by(company)` does not automatically arrange observations chronologically. Use `arrange(company, date)` or the relevant chronological variables before calculating changes.
+
+For grouped data, `arrange(date, .by_group = TRUE)` explicitly sorts by the grouping variables first, then by date. Ordinary `arrange(date)` generally ignores grouping when determining the ordering.
+
+Remember that `lag()` accesses the previous observed row, not necessarily the previous calendar period. Check that periods are consecutive where the calculation requires this. A percentage change also requires a non-zero previous value.
+:::
+
+## Combining Grouped and Ungrouped Operations
+
+[Essential (to apply independently)]{.essential}
+
+### Worked Example: Regional Online Sales
+
+Suppose we want to identify the regions with at least two online transactions whose revenue is known, calculate their total and average revenue, and rank the remaining regions by average revenue.
+
+```{r}
+result <- sales %>%
+  filter(channel == "Online", !is.na(revenue)) %>%
+  group_by(region) %>%
+  summarise(
+    n_transactions = n(),
+    total_revenue = sum(revenue),
+    mean_revenue = mean(revenue),
+    .groups = "drop"
+  ) %>%
+  filter(n_transactions >= 2) %>%
+  arrange(desc(mean_revenue))
+
+result
+```
+
+The first `filter()` operates on individual transactions. The second `filter()` operates on region-level summaries. The two filters answer different questions and must occur at the appropriate stages of the pipeline.
+
+### A Note on the Logical Order of Operations
+
+A typical group-level analysis follows the pattern:
+
+```r
+result <- df %>%
+  filter(row_condition) %>%
+  mutate(new_variable = expression) %>%
+  group_by(group_variable) %>%
+  summarise(
+    n = n(),
+    statistic = mean(new_variable, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  filter(group_condition) %>%
+  arrange(desc(statistic))
+```
+
+Not all questions require every operation. In particular, do not remove missing observations before aggregation unless doing so is necessary for the requested denominator or calculations.
+
+::: {.callout-tip}
+## Examination Technique
+
+Before constructing a grouped pipeline, ask:
+
+1. What does one row represent before the operation?
+2. What defines a group?
+3. Do I need one summary row per group, or should the original observations remain?
+4. How should missing observations affect the counts and statistics?
+5. Do any subsequent calculations require ungrouping or chronological sorting?
+
+Inspect the output and check that its number of rows, columns and grouping variables satisfy the question.
+:::
+
+## Essential Syntax Summary
+
+Unless otherwise stated, the functions below belong to `dplyr` and require `library(dplyr)` or `library(tidyverse)`.
+
+### Essential (to Apply Independently)
+
+| Objective | Syntax |
+|---|---|
+| Group by one variable | `df %>% group_by(g)` |
+| Group by multiple variables | `df %>% group_by(g1, g2)` |
+| Aggregate the entire data frame | `df %>% summarise(avg = mean(x, na.rm = TRUE))` |
+| Aggregate separately within groups | `df %>% group_by(g) %>% summarise(avg = mean(x, na.rm = TRUE), .groups = "drop")` |
+| Calculate several summaries | `summarise(avg = mean(x), total = sum(x), n = n())` |
+| Count rows in each group | `df %>% group_by(g) %>% summarise(n = n())` |
+| Frequency table | `df %>% count(g, sort = TRUE)` |
+| Count distinct values | `n_distinct(x, na.rm = TRUE)` |
+| Count known values | `sum(!is.na(x))` |
+| Count matching observations | `sum(condition, na.rm = TRUE)` |
+| Percentage of known conditions that are true | `mean(condition, na.rm = TRUE) * 100` |
+| Remove grouping after summarising | `.groups = "drop"` |
+| Remove existing grouping | `df %>% ungroup()` |
+| Construct a group-specific variable | `df %>% group_by(g) %>% mutate(avg = mean(x, na.rm = TRUE)) %>% ungroup()` |
+| Filter using a group-specific statistic | `df %>% group_by(g) %>% filter(x > mean(x, na.rm = TRUE)) %>% ungroup()` |
+| Calculate a lag within each group | `df %>% arrange(g, date) %>% group_by(g) %>% mutate(previous = lag(x)) %>% ungroup()` |
+
+### Important (to Understand)
+
+| Objective | Syntax |
+|---|---|
+| Inspect current grouping | `group_vars(df)` |
+| Obtain relative frequencies | `df %>% count(g) %>% mutate(pct = n / sum(n) * 100)` |
+| Select largest value in each group | `df %>% group_by(g) %>% slice_max(x, n = 1, with_ties = FALSE, na_rm = TRUE) %>% ungroup()` |
+| Assign ranks within groups | `mutate(rank = min_rank(desc(x)))` on grouped data |
+| Sort by group, then date | `arrange(date, .by_group = TRUE)` on grouped data |
+| Calculate weighted mean | `weighted.mean(x, w = weights, na.rm = TRUE)` (stats) |
+
+The next chapter discusses combining multiple data frames by matching observations across datasets using joins.

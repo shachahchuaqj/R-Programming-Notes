@@ -259,6 +259,16 @@ To test for non-membership, negate the condition.
 ```
 :::
 
+Interestingly, `%in%` never returns anything other than a boolean, whereas `==` may return `NA`.
+
+```{r}
+x <- c("UK", "Japan", NA)
+
+x == "UK"
+
+x %in% "UK"
+```
+
 ## Data types
 
 [Essential (to apply independently)]{.essential}

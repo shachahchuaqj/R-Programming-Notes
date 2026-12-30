@@ -1,1 +1,822 @@
-# Combining Dataframes
+# Combining Data Frames
+
+In the previous chapters, we manipulated and aggregated individual data frames. In practice, relevant information is often distributed across several datasets. This chapter introduces ways of combining them, with particular emphasis on joins.
+
+[Package: dplyr (tidyverse)]{.package}
+
+```{r}
+library(tidyverse)
+```
+
+## Join Keys and Matching Observations
+
+[Essential (to apply independently)]{.essential}
+
+A **join** combines or filters observations from two data frames by matching the values of one or more variables. These variables are called **join keys**.
+
+For example, suppose that one data frame contains information about retail stores and another contains their recorded revenues. The store identifier connects observations in the two datasets.
+
+```{r}
+stores <- tibble(
+  store_id = c(1L, 2L, 3L),
+  region = c("London", "Leeds", "Manchester")
+)
+
+sales <- tibble(
+  store_id = c(2L, 3L, 4L),
+  revenue = c(250, 400, 350)
+)
+
+stores
+sales
+```
+
+Notice that the rows are not aligned by position: the first store has identifier 1, whereas the first revenue observation has identifier 2. A join matches observations using the **identifier**, not the row number.
+
+### Primary and Foreign Keys
+
+[Important (to understand)]{.important}
+
+| Term | Meaning |
+|---|---|
+| Join key | Column or combination of columns used for matching |
+| Primary key | Column or combination of columns that uniquely identifies each observation and has no missing values |
+| Foreign key | Column or combination of columns that refers to a key in another dataset |
+| Composite key | Key consisting of more than one column, such as year and month |
+
+A join key does not necessarily have to be unique. For example, a transaction dataset may contain several observations for the same customer, while the customer information dataset should contain only one record for each customer.
+
+Unlike a relational database with enforced key constraints, an ordinary R data frame does not automatically guarantee that these requirements hold. It is important to inspect the keys before joining.
+
+## Mutating Joins
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+The four principal mutating joins combine columns from both data frames. They differ in which observations are retained when a matching key cannot be found.
+
+The general syntax is:
+
+```r
+join_function(x, y, by = join_by(key))
+```
+
+Here, `x` is the left (first) data frame and `y` is the right (second) data frame. The `by` argument specifies how the observations should be matched.
+
+The older string-based syntax `by = "key"` is also valid. Both forms are discussed below.
+
+### Inner Join
+
+`inner_join()` retains observations whose keys occur in both data frames. Unmatched observations from either data frame are removed.
+
+```{r}
+inner_join(stores, sales, by = join_by(store_id))
+```
+
+Only stores 2 and 3 appear in both datasets. The result therefore contains these two observations, with both the region and recorded revenue.
+
+**Typical use:** analyse only observations for which information is available in both datasets, such as dates on which two stocks have recorded prices.
+
+### Left Join
+
+`left_join()` retains every row of the first data frame. For each row, it adds matching values from the second data frame. If no match exists, the new columns contain missing values.
+
+```{r}
+left_join(stores, sales, by = join_by(store_id))
+```
+
+Store 1 remains in the result, but its revenue is `NA` because it has no matching revenue observation. Store 4 is excluded because it is not in the first data frame.
+
+**Typical use:** add information from a lookup table to an existing dataset without losing the original observations.
+
+::: {.callout-warning}
+A left join retains every row of the first dataset, but it does not necessarily retain the same *number* of rows. If an observation matches several rows of the second dataset, it may appear more than once in the output. Join relationships are discussed later in this chapter.
+:::
+
+### Right Join
+
+`right_join()` retains every row of the second data frame and adds matching information from the first data frame. Unmatched columns from the first dataset are filled with `NA`.
+
+```{r}
+right_join(stores, sales, by = join_by(store_id))
+```
+
+Store 4 is retained because it appears in `sales`, but its region is unknown. Store 1 is excluded.
+
+Swapping the order of the data frames converts a right join into an equivalent left join in terms of matched observations, although column names, column order and row order may differ.
+
+```{r}
+left_join(sales, stores, by = join_by(store_id))
+```
+
+**Typical use:** preserve the second dataset. In practice, it is often clearer to place the data frame whose observations should be retained first and use `left_join()` instead.
+
+### Full Join
+
+`full_join()` retains every observation from both datasets, including unmatched observations. Columns without corresponding values are filled with `NA`.
+
+```{r}
+full_join(stores, sales, by = join_by(store_id))
+```
+
+The result includes stores 1, 2, 3 and 4. Store 1 has no observed revenue, while store 4 has no recorded region.
+
+**Typical use:** examine the combined coverage of two datasets, including observations that appear in only one of them.
+
+::: {.callout-note}
+By default, equality joins generally retain a single copy of the join key, using matching key values from either data frame as appropriate. Non-key columns from both datasets are retained (subject to any selection before or after the join).
+:::
+
+## Filtering Joins
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+Unlike mutating joins, filtering joins **do not add columns from the second data frame**. They determine which rows of the first data frame should be retained according to whether a matching key exists.
+
+### Semi Join
+
+`semi_join()` retains rows of the first dataset for which at least one matching key exists in the second dataset.
+
+```{r}
+semi_join(stores, sales, by = join_by(store_id))
+```
+
+Stores 2 and 3 are retained, but no revenue column is added.
+
+A semi join with a single key is similar to filtering using `%in%`:
+
+```{r}
+stores %>% filter(store_id %in% sales$store_id)
+```
+
+**Typical use:** retain observations belonging to a specified list of valid customers, countries or dates.
+
+### Anti Join
+
+`anti_join()` retains rows of the first dataset for which *no* matching key exists in the second dataset.
+
+```{r}
+anti_join(stores, sales, by = join_by(store_id))
+```
+
+Only store 1 is returned. It appears in `stores` but has no matching observation in `sales`.
+
+The corresponding membership operation is:
+
+```{r}
+stores %>% filter(!(store_id %in% sales$store_id))
+```
+
+**Typical use:** identify unmatched keys, missing records or observations that should be excluded from an analysis.
+
+To identify revenue observations without a corresponding store record, reverse the order of the data frames.
+
+```{r}
+anti_join(sales, stores, by = join_by(store_id))
+```
+
+::: {.callout-important}
+## Filtering Joins Do Not Multiply Rows
+
+Semi and anti joins retain or exclude each row of the first dataset according to the existence of a match. Repeated keys in the second dataset do not duplicate rows of the first dataset.
+
+However, rows already repeated in the first dataset are not automatically deduplicated.
+:::
+
+## Comparison of the Six Join Types
+
+[Essential (to apply independently)]{.essential}
+
+| Join | Which rows are retained? | Columns from `y` added? | General purpose |
+|---|---|---|---|
+| `inner_join(x, y)` | Matching rows only | Yes | Analyse matched observations |
+| `left_join(x, y)` | All rows of `x` | Yes | Enrich the first dataset |
+| `right_join(x, y)` | All rows of `y` | Yes | Enrich the second dataset |
+| `full_join(x, y)` | All rows of either dataset | Yes | Combine dataset coverage |
+| `semi_join(x, y)` | Rows of `x` with a match | No | Retain observations with a match |
+| `anti_join(x, y)` | Rows of `x` without a match | No | Investigate or exclude unmatched observations |
+
+For the simple `stores` and `sales` datasets above, the following table summarises the output.
+
+| Join | Store identifiers retained | Rows | Columns |
+|---|---|---:|---:|
+| Inner | 2, 3 | 2 | 3 |
+| Left | 1, 2, 3 | 3 | 3 |
+| Right | 2, 3, 4 | 3 | 3 |
+| Full | 1, 2, 3, 4 | 4 | 3 |
+| Semi | 2, 3 | 2 | 2 |
+| Anti | 1 | 1 | 2 |
+
+These row counts assume the particular unique keys in the example. In general, mutating joins may produce multiple rows per key.
+
+## Specifying Join Keys
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 4]{.exam-reference}
+
+### Matching Columns with the Same Name
+
+```{r}
+stores %>% left_join(sales, by = "store_id")
+```
+
+### Matching Columns with Different Names
+
+Suppose the identifier in the second dataset is instead named `location_id`.
+
+```{r}
+renamed_sales <- sales %>% rename(location_id = store_id)
+renamed_sales
+```
+
+Use an explicit equality condition within `join_by()`.
+
+```{r}
+stores %>%
+  left_join(renamed_sales, by = join_by(store_id == location_id))
+```
+
+Alternatively, use a named character vector.
+
+```{r}
+stores %>%
+  left_join(renamed_sales, by = c("store_id" = "location_id"))
+```
+
+In both expressions, the left-hand name belongs to the **first** data frame and the right-hand name belongs to the **second** data frame.
+
+::: {.callout-warning}
+Do not confuse the equality operator inside `join_by()` with the named-vector syntax. Use `==` in `join_by(x_key == y_key)` and `=` in `c("x_key" = "y_key")`.
+:::
+
+### Matching on Multiple Columns
+
+A single key may be insufficient to distinguish observations. For example, monthly stock prices from different years cannot be correctly matched using the month number alone.
+
+```r
+inner_join(x, y, by = join_by(year, month))
+```
+
+Equivalent character-vector syntax:
+
+```r
+inner_join(x, y, by = c("year", "month"))
+```
+
+To match rows, **both** the year and month must agree. Multiple keys act like an AND condition, rather than OR.
+
+For differently named composite keys:
+
+```r
+inner_join(x, y,
+           by = join_by(year == calendar_year,
+                        month == month_number))
+```
+
+```r
+inner_join(x, y,
+           by = c("year" = "calendar_year",
+                  "month" = "month_number"))
+```
+
+### Avoiding Implicit Join Keys
+
+When `by` is omitted, `dplyr` normally attempts to join using all column names shared by the data frames. This can accidentally impose additional matching conditions if the two datasets contain other variables with identical names.
+
+```{r}
+store_labels <- tibble(
+  store_id = c(2L, 3L),
+  region = c("Leeds", "Manchester City")
+)
+```
+
+The two datasets share both `store_id` and `region`. With no explicit key, both columns must match. The following example is equivalent to specifying `by = join_by(store_id, region)`.
+
+```{r}
+inner_join(stores, store_labels)
+```
+
+If we intend to match only on the identifier, use:
+
+```{r}
+inner_join(stores, store_labels, by = join_by(store_id))
+```
+
+**Specify the intended key explicitly** in the exam, even when the column names appear to make the join unambiguous.
+
+## Duplicate Column Names
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+When both data frames contain non-key columns with identical names, a mutating join typically distinguishes them by adding the suffixes `.x` and `.y`.
+
+For example, suppose two datasets record revenues for the same stores in different years.
+
+```{r}
+revenue_2025 <- tibble(store_id = c(1L, 2L, 3L),
+                       revenue = c(200, 250, 400))
+revenue_2026 <- tibble(store_id = c(1L, 2L, 3L),
+                       revenue = c(220, 300, 380))
+
+inner_join(revenue_2025, revenue_2026, by = "store_id")
+```
+
+Here, `revenue.x` originates from the first dataset and `revenue.y` from the second. The shared key is retained as a single `store_id` column by default.
+
+You can specify custom suffixes to make the result easier to interpret.
+
+```{r}
+revenue_2025 %>%
+  inner_join(revenue_2026, by = "store_id",
+             suffix = c("_2025", "_2026")) %>%
+  mutate(pct_change = (revenue_2026 - revenue_2025) / revenue_2025 * 100)
+```
+
+A useful alternative is to rename the relevant columns before joining.
+
+```{r}
+revenue_2025 %>%
+  rename(revenue_2025 = revenue) %>%
+  inner_join(revenue_2026 %>% rename(revenue_2026 = revenue),
+             by = "store_id")
+```
+
+::: {.callout-tip}
+The `.x` and `.y` suffixes in a joined data frame depend on the order in which the datasets were supplied to the join.
+
+Inspect the column names with `names()` before using them in later calculations or plots.
+:::
+
+## Join Relationships and Row Multiplication
+
+[Essential (to apply independently)]{.essential}
+
+The output of a mutating join depends not only on which keys appear in both datasets, but also on how many times each key appears.
+
+### Types of Relationships
+
+| Relationship (from `x` to `y`) | Description | Example |
+|---|---|---|
+| One-to-one | Each matching row in either dataset matches at most one row in the other | Country-level data for the same year |
+| One-to-many | A row in `x` can match several rows in `y`; each row in `y` matches at most one in `x` | Customer information joined to transactions |
+| Many-to-one | Several rows in `x` can match one row in `y`; each row in `x` matches at most one in `y` | Transactions joined to customer information |
+| Many-to-many | Rows in both datasets can match several rows in the other | Two datasets of transactions joined only by customer ID |
+
+The ordering matters: a one-to-many relationship becomes many-to-one if the order of the datasets is reversed.
+
+### One-to-Many and Many-to-One Joins
+
+Consider several transactions, each associated with a particular store.
+
+```{r}
+transactions <- tibble(
+  transaction_id = c(101L, 102L, 103L, 104L),
+  store_id = c(2L, 2L, 3L, 4L),
+  revenue = c(100, 150, 400, 350)
+)
+transactions
+```
+
+When the transactions are the first dataset, several transactions can match a single store record.
+
+```{r}
+transactions %>% left_join(stores, by = "store_id")
+```
+
+This is a many-to-one join for the matched observations. Each original transaction is retained exactly once because the key is unique in `stores`.
+
+When the stores are the first dataset:
+
+```{r}
+stores %>% left_join(transactions, by = "store_id")
+```
+
+Store 2 appears twice, once for each matching transaction. This is a one-to-many join. Even though the join is a left join, more rows are returned than the number of rows in `stores`.
+
+### Many-to-Many Joins
+
+Suppose that the first dataset contains two sales records for a store and the second dataset contains three expense records for the same store.
+
+```{r}
+sales_records <- tibble(
+  store_id = c(2L, 2L),
+  sale_id = c("S1", "S2"),
+  revenue = c(100, 150)
+)
+
+expense_records <- tibble(
+  store_id = c(2L, 2L, 2L),
+  expense_id = c("E1", "E2", "E3"),
+  cost = c(20, 30, 40)
+)
+
+sales_records
+expense_records
+```
+
+Every sales row matches every expense row with the same store identifier.
+
+```{r}
+#| warning: true
+bad_join <- inner_join(sales_records, expense_records, by = "store_id")
+bad_join
+nrow(bad_join)
+```
+
+For a matched key appearing $m$ times in the first dataset and $n$ times in the second dataset, there are $m \times n$ matched row combinations in an ordinary equality mutating join. Here, the result contains $2 \times 3 = 6$ rows.
+
+Recent versions of `dplyr` issue a warning for an unexpected many-to-many equality join. The join may still run successfully despite the warning.
+
+::: {.callout-warning}
+## Row Multiplication Can Distort Statistics
+
+In the example, the same revenue observations are repeated three times and the same expense observations are repeated twice. Summing the joined columns would therefore overstate the original totals.
+
+Do not simply remove duplicate rows using `distinct()` to fix this. First determine the correct unit of observation and the appropriate join key. A many-to-many relationship can be valid when every combination is required, but it is problematic when such multiplication was unintended.
+:::
+
+### Correcting the Unit of Observation
+
+If the analytical objective is to compare total revenue and total cost for each store, aggregate each dataset to one row per store before joining.
+
+```{r}
+sales_totals <- sales_records %>%
+  group_by(store_id) %>%
+  summarise(total_revenue = sum(revenue), .groups = "drop")
+
+expense_totals <- expense_records %>%
+  group_by(store_id) %>%
+  summarise(total_cost = sum(cost), .groups = "drop")
+
+sales_totals %>%
+  inner_join(expense_totals, by = "store_id") %>%
+  mutate(profit = total_revenue - total_cost)
+```
+
+The output now has the intended unit of observation: one row per store.
+
+### Explicitly Specifying the Expected Relationship
+
+[Important (to understand)]{.important}
+
+[Package: dplyr (version 1.1.1 or later)]{.package}
+
+The optional `relationship` argument allows an expected relationship to be declared explicitly.
+
+```r
+transactions %>%
+  left_join(stores, by = "store_id", relationship = "many-to-one")
+```
+
+If a matching transaction corresponds to more than one store record, the join produces an error. This is useful when validating data against an expected relationship.
+
+Other accepted values include `"one-to-one"`, `"one-to-many"` and `"many-to-many"`. Explicitly permitting a many-to-many relationship acknowledges that the multiplication is expected; it does not prevent it.
+
+## Missing Values and Key Compatibility
+
+[Important (to understand)]{.important}
+
+[Package: dplyr (tidyverse)]{.package}
+
+### Missing Join Keys
+
+A missing key is different from an unmatched known key. In ordinary local `dplyr` equality joins, two missing key values match by default.
+
+```{r}
+x_missing <- tibble(id = c(1L, NA_integer_), x = c("A", "B"))
+y_missing <- tibble(id = c(1L, NA_integer_), y = c("C", "D"))
+
+inner_join(x_missing, y_missing, by = "id")
+```
+
+If missing identifiers should never be treated as matches, set `na_matches = "never"`.
+
+```{r}
+inner_join(x_missing, y_missing, by = "id", na_matches = "never")
+```
+
+Alternatively, remove observations with missing keys before joining if they are not relevant to the intended analysis.
+
+::: {.callout-note}
+A missing value in a non-key column does not necessarily mean that the row failed to match. The value may have been missing in the original dataset. Use `anti_join()` on the intended keys to identify genuinely unmatched observations.
+:::
+
+### Compatible Key Types and Formats
+
+Before joining, inspect the class or type of the relevant key columns.
+
+```{r}
+class(stores$store_id)
+class(sales$store_id)
+```
+
+Two columns should represent the same kind of identifier and have compatible data types. For example, character identifiers and numeric identifiers may be incompatible. If both are intended to represent character identifiers, convert using `as.character()`.
+
+```r
+x <- x %>% mutate(id = as.character(id))
+y <- y %>% mutate(id = as.character(id))
+```
+
+Matching formatting also matters: differences in capitalisation, whitespace and leading zeros can cause apparently similar values to fail to match. Preserve meaningful leading zeros in identifiers and avoid treating identification codes as numerical quantities when it is inappropriate.
+
+String and date transformations will be discussed more fully in Chapter 7.
+
+## Validating Joins
+
+[Essential (to apply independently)]{.essential}
+
+Successful execution of a join does not guarantee that the result is correct. Before and after a join, inspect the keys, dimensions and missing observations.
+
+### Checking Key Uniqueness
+
+To check whether a column contains repeated values:
+
+```{r}
+anyDuplicated(stores$store_id)
+```
+
+A result of zero indicates that no key value is repeated. This alone does not establish that a column is a valid primary key, because a single missing key may still be present.
+
+```{r}
+anyDuplicated(stores$store_id) == 0 && !anyNA(stores$store_id)
+```
+
+To identify duplicated key values using `dplyr`:
+
+```{r}
+transactions %>%
+  count(store_id, name = "n_matches") %>%
+  filter(n_matches > 1)
+```
+
+The same approach works with composite keys:
+
+```r
+df %>% count(year, month) %>% filter(n > 1)
+```
+
+A repeated identifier is not necessarily an error; it depends on what one observation represents.
+
+### Checking Unmatched Observations
+
+```{r}
+anti_join(stores, sales, by = "store_id")
+anti_join(sales, stores, by = "store_id")
+```
+
+The first identifies stores without revenue records, while the second identifies revenue records without store information.
+
+In practice, this is useful before deciding whether the appropriate join is an inner join, a left join or a full join.
+
+### Checking the Result
+
+```{r}
+joined <- transactions %>% left_join(stores, by = "store_id")
+
+nrow(transactions)
+nrow(joined)
+names(joined)
+colSums(is.na(joined))
+```
+
+For a many-to-one left join, the number of rows should ordinarily equal the number of rows in the first dataset. If it increases unexpectedly, investigate repeated keys in the second dataset. If the join is meant to match every row, inspect unmatched keys as well.
+
+::: {.callout-tip}
+## Join Validation Checklist
+
+1. Identify what one row in each dataset represents.
+2. Determine which variable or combination of variables forms the intended join key.
+3. Check whether expected unique keys are actually unique and non-missing.
+4. Check the compatibility and formatting of the keys.
+5. Select the join type according to which observations should remain.
+6. Inspect row counts, unmatched keys and resulting column names.
+:::
+
+## Combining Rows and Columns
+
+[Important (to understand)]{.important}
+
+[Package: dplyr (tidyverse)]{.package}
+
+Unlike joins, the following operations do not match observations by key. They combine data frames by stacking rows or placing columns alongside one another.
+
+### Combining Rows with `bind_rows()`
+
+Use `bind_rows()` when the datasets contain observations of the same kind and should be stacked vertically.
+
+```{r}
+january <- tibble(store_id = c(1L, 2L), month = 1L, revenue = c(100, 200))
+february <- tibble(store_id = c(1L, 2L), month = 2L, revenue = c(120, 220))
+
+bind_rows(january, february)
+```
+
+The output contains all four observations. Columns are matched by name rather than position. Columns absent from one dataset are filled with missing values, and common columns must have compatible types.
+
+```{r}
+march <- tibble(store_id = c(1L, 2L), month = 3L,
+                revenue = c(130, 230), units = c(10, 18))
+
+bind_rows(january, february, march)
+```
+
+To create a column identifying the original source dataset, use `.id`.
+
+```{r}
+bind_rows(list(January = january, February = february), .id = "source")
+```
+
+### Combining Columns with `bind_cols()`
+
+Use `bind_cols()` when the rows of the data frames have already been aligned in the same order and additional variables should be placed side by side.
+
+```{r}
+store_ids <- tibble(store_id = c(1L, 2L, 3L))
+store_regions <- tibble(region = c("London", "Leeds", "Manchester"))
+
+bind_cols(store_ids, store_regions)
+```
+
+Generally, the data frames should have the same number of rows (single-row inputs can be recycled). Unlike an equality join, `bind_cols()` does not check whether identifiers correspond.
+
+::: {.callout-warning}
+Do not use `bind_cols()` merely because two datasets have the same number of observations. For example, two tables of stock prices may cover identical dates in different row orders. Join them by date rather than assuming that their rows are correctly aligned.
+:::
+
+### Standard R Alternatives
+
+`rbind()` and `cbind()` belong to base R and do not require an additional package.
+
+```{r}
+rbind(january, february)
+cbind(store_ids, store_regions)
+```
+
+For data frames, `rbind()` typically requires matching column names and compatible types. `bind_rows()` is more convenient when some columns are absent from individual datasets.
+
+| Objective | Recommended function |
+|---|---|
+| Stack observations from several datasets | `bind_rows()` |
+| Add columns to already aligned observations | `bind_cols()` |
+| Match observations using identifiers | A join such as `left_join()` |
+
+## Base R Joins
+
+[Supplementary]{.supplementary}
+
+[Package: base (standard R)]{.package}
+
+The `merge()` function provides equality joins in standard R.
+
+```{r}
+merge(stores, sales, by = "store_id")
+```
+
+By default, `merge()` performs an inner join. Use the arguments `all.x`, `all.y` or `all` to retain unmatched rows.
+
+| Join | Standard R syntax |
+|---|---|
+| Inner | `merge(x, y, by = "id")` |
+| Left | `merge(x, y, by = "id", all.x = TRUE)` |
+| Right | `merge(x, y, by = "id", all.y = TRUE)` |
+| Full | `merge(x, y, by = "id", all = TRUE)` |
+
+For differently named keys:
+
+```r
+merge(x, y, by.x = "id_x", by.y = "id_y")
+```
+
+The ordering of rows and some details of the output can differ from `dplyr`. For this module, prioritise the six `dplyr` join functions provided in the information sheet.
+
+## Examination-Style Worked Example: Comparing Two Stocks
+
+[Essential (to apply independently)]{.essential}
+
+The following synthetic example is based on the data-processing workflow in the official mock examination. The objective is to compare average monthly opening prices for two companies, retaining only year-month periods for which both companies have observations.
+
+### Preparing the Datasets
+
+```{r}
+stock_a <- tibble(
+  date = as.Date(c("2025-01-02", "2025-01-03", "2025-02-03", "2026-01-02")),
+  open = c(100, 104, 110, 120)
+)
+
+stock_b <- tibble(
+  date = as.Date(c("2025-01-02", "2025-01-03", "2025-03-03", "2026-01-02")),
+  open = c(200, 210, 220, 240)
+)
+```
+
+The daily observations must first be aggregated to year-month periods, consistently with the desired unit of observation. The `year()` and `month()` functions belong to `lubridate`.
+
+[Package: lubridate (tidyverse)]{.package}
+
+```{r}
+monthly_a <- stock_a %>%
+  mutate(year = lubridate::year(date),
+         month = lubridate::month(date)) %>%
+  group_by(year, month) %>%
+  summarise(avg_open = mean(open, na.rm = TRUE), .groups = "drop")
+
+monthly_b <- stock_b %>%
+  mutate(year = lubridate::year(date),
+         month = lubridate::month(date)) %>%
+  group_by(year, month) %>%
+  summarise(avg_open = mean(open, na.rm = TRUE), .groups = "drop")
+
+monthly_a
+monthly_b
+```
+
+### Joining on Year and Month
+
+[Package: dplyr (tidyverse)]{.package}
+
+```{r}
+monthly_joined <- inner_join(monthly_a, monthly_b,
+                             by = join_by(year, month),
+                             suffix = c("_a", "_b")) %>%
+  arrange(year, month)
+
+monthly_joined
+```
+
+Only January 2025 and January 2026 occur in both datasets. Both year and month are required to avoid creating incorrect matches across years.
+
+The mock examination solutions instead create a single combined year-month identifier using `paste()`. This is also a valid approach for well-defined, complete year and month values.
+
+```{r}
+monthly_a_key <- monthly_a %>%
+  mutate(year_and_month = paste(month, year, sep = "/")) %>%
+  select(year_and_month, avg_open)
+
+monthly_b_key <- monthly_b %>%
+  mutate(year_and_month = paste(month, year, sep = "/")) %>%
+  select(year_and_month, avg_open)
+
+inner_join(monthly_a_key, monthly_b_key, by = "year_and_month")
+```
+
+The resulting `avg_open.x` and `avg_open.y` columns could subsequently be used for a scatter plot. Directly specifying the two key columns is generally clearer and avoids constructing a combined text key unnecessarily. If using a combined text key, ensure it uniquely represents the intended combination and that the same formatting is used in both datasets.
+
+### Checking Missing Periods
+
+```{r}
+anti_join(monthly_a, monthly_b, by = join_by(year, month))
+anti_join(monthly_b, monthly_a, by = join_by(year, month))
+```
+
+These checks identify the periods present in each dataset but not the other. If the analysis required retaining unmatched periods, a `full_join()` would be more appropriate than an inner join.
+
+## Essential Syntax Summary
+
+Unless specified otherwise, the join and binding functions below belong to `dplyr` and require `library(dplyr)` or `library(tidyverse)`.
+
+### Essential (to Apply Independently)
+
+| Objective | Syntax |
+|---|---|
+| Keep only matching observations | `inner_join(x, y, by = "id")` |
+| Keep all observations in the first dataset | `left_join(x, y, by = "id")` |
+| Keep all observations in the second dataset | `right_join(x, y, by = "id")` |
+| Keep observations from both datasets | `full_join(x, y, by = "id")` |
+| Filter first dataset to matching rows | `semi_join(x, y, by = "id")` |
+| Filter first dataset to unmatched rows | `anti_join(x, y, by = "id")` |
+| Specify same-named key using `join_by()` | `left_join(x, y, by = join_by(id))` |
+| Specify differently named keys | `left_join(x, y, by = join_by(id_x == id_y))` |
+| Alternative syntax for different names | `left_join(x, y, by = c("id_x" = "id_y"))` |
+| Specify multiple keys | `inner_join(x, y, by = c("year", "month"))` |
+| Specify custom output suffixes | `inner_join(x, y, by = "id", suffix = c("_a", "_b"))` |
+| Inspect duplicate key values | `df %>% count(id) %>% filter(n > 1)` |
+| Inspect repeated composite keys | `df %>% count(year, month) %>% filter(n > 1)` |
+| Check unmatched keys | `anti_join(x, y, by = "id")` |
+| Check dimensions and names | `dim(joined)` and `names(joined)` |
+
+### Important (to Understand)
+
+| Objective | Syntax |
+|---|---|
+| Prevent missing keys from matching | `left_join(x, y, by = "id", na_matches = "never")` |
+| Assert expected many-to-one relationship | `left_join(x, y, by = "id", relationship = "many-to-one")` |
+| Stack observations | `bind_rows(x, y)` |
+| Stack observations and identify source | `bind_rows(list(A = x, B = y), .id = "source")` |
+| Combine aligned columns | `bind_cols(x, y)` |
+| Standard R row binding | `rbind(x, y)` |
+| Standard R column binding | `cbind(x, y)` |
+| Construct a composite text key | `paste(year, month, sep = "-")` (base R) |
+
+The next chapter discusses cleaning and transforming datasets, including handling missing values, formatting strings, and reshaping data between wide and long formats.

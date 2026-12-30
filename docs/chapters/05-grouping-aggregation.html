@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -180,13 +215,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-combining-dataframes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-data-cleaning-transformation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practice/02-data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Practice Questions (Data Wrangling)</span></span></a>
   </div>
 </li>
       </ul>
@@ -203,19 +244,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-probability-simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-data-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -232,13 +273,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-regression-modelling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
   </div>
 </li>
       </ul>
@@ -255,13 +296,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-supervised-learning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-dimensionality-reduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
   </div>
 </li>
       </ul>
@@ -278,7 +319,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/15-general-programming.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -311,8 +352,62 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction-to-grouping" id="toc-introduction-to-grouping" class="nav-link active" data-scroll-target="#introduction-to-grouping"><span class="header-section-number">7.1</span> Introduction to Grouping</a>
+  <ul class="collapse">
+  <li><a href="#example-dataset" id="toc-example-dataset" class="nav-link" data-scroll-target="#example-dataset"><span class="header-section-number">7.1.1</span> Example Dataset</a></li>
+  </ul></li>
+  <li><a href="#creating-groups-with-group_by" id="toc-creating-groups-with-group_by" class="nav-link" data-scroll-target="#creating-groups-with-group_by"><span class="header-section-number">7.2</span> Creating Groups with <code>group_by()</code></a>
+  <ul class="collapse">
+  <li><a href="#grouping-by-multiple-variables" id="toc-grouping-by-multiple-variables" class="nav-link" data-scroll-target="#grouping-by-multiple-variables"><span class="header-section-number">7.2.1</span> Grouping by Multiple Variables</a></li>
+  </ul></li>
+  <li><a href="#aggregating-observations-with-summarise" id="toc-aggregating-observations-with-summarise" class="nav-link" data-scroll-target="#aggregating-observations-with-summarise"><span class="header-section-number">7.3</span> Aggregating Observations with <code>summarise()</code></a>
+  <ul class="collapse">
+  <li><a href="#aggregation-without-grouping" id="toc-aggregation-without-grouping" class="nav-link" data-scroll-target="#aggregation-without-grouping"><span class="header-section-number">7.3.1</span> Aggregation without Grouping</a></li>
+  <li><a href="#aggregation-by-group" id="toc-aggregation-by-group" class="nav-link" data-scroll-target="#aggregation-by-group"><span class="header-section-number">7.3.2</span> Aggregation by Group</a></li>
+  <li><a href="#calculating-multiple-summary-statistics" id="toc-calculating-multiple-summary-statistics" class="nav-link" data-scroll-target="#calculating-multiple-summary-statistics"><span class="header-section-number">7.3.3</span> Calculating Multiple Summary Statistics</a></li>
+  <li><a href="#aggregation-by-multiple-variables" id="toc-aggregation-by-multiple-variables" class="nav-link" data-scroll-target="#aggregation-by-multiple-variables"><span class="header-section-number">7.3.4</span> Aggregation by Multiple Variables</a></li>
+  <li><a href="#common-aggregation-functions" id="toc-common-aggregation-functions" class="nav-link" data-scroll-target="#common-aggregation-functions"><span class="header-section-number">7.3.5</span> Common Aggregation Functions</a></li>
+  <li><a href="#sorting-aggregated-results" id="toc-sorting-aggregated-results" class="nav-link" data-scroll-target="#sorting-aggregated-results"><span class="header-section-number">7.3.6</span> Sorting Aggregated Results</a></li>
+  </ul></li>
+  <li><a href="#counting-and-conditional-aggregation" id="toc-counting-and-conditional-aggregation" class="nav-link" data-scroll-target="#counting-and-conditional-aggregation"><span class="header-section-number">7.4</span> Counting and Conditional Aggregation</a>
+  <ul class="collapse">
+  <li><a href="#counting-rows-with-n" id="toc-counting-rows-with-n" class="nav-link" data-scroll-target="#counting-rows-with-n"><span class="header-section-number">7.4.1</span> Counting Rows with <code>n()</code></a></li>
+  <li><a href="#counting-distinct-values" id="toc-counting-distinct-values" class="nav-link" data-scroll-target="#counting-distinct-values"><span class="header-section-number">7.4.2</span> Counting Distinct Values</a></li>
+  <li><a href="#conditional-counts-proportions-and-percentages" id="toc-conditional-counts-proportions-and-percentages" class="nav-link" data-scroll-target="#conditional-counts-proportions-and-percentages"><span class="header-section-number">7.4.3</span> Conditional Counts, Proportions and Percentages</a></li>
+  </ul></li>
+  <li><a href="#managing-groups" id="toc-managing-groups" class="nav-link" data-scroll-target="#managing-groups"><span class="header-section-number">7.5</span> Managing Groups</a>
+  <ul class="collapse">
+  <li><a href="#inspecting-and-removing-grouping" id="toc-inspecting-and-removing-grouping" class="nav-link" data-scroll-target="#inspecting-and-removing-grouping"><span class="header-section-number">7.5.1</span> Inspecting and Removing Grouping</a></li>
+  <li><a href="#the-.groups-argument-in-summarise" id="toc-the-.groups-argument-in-summarise" class="nav-link" data-scroll-target="#the-.groups-argument-in-summarise"><span class="header-section-number">7.5.2</span> The <code>.groups</code> Argument in <code>summarise()</code></a></li>
+  </ul></li>
+  <li><a href="#grouped-transformations" id="toc-grouped-transformations" class="nav-link" data-scroll-target="#grouped-transformations"><span class="header-section-number">7.6</span> Grouped Transformations</a>
+  <ul class="collapse">
+  <li><a href="#grouped-mutate-versus-grouped-summarise" id="toc-grouped-mutate-versus-grouped-summarise" class="nav-link" data-scroll-target="#grouped-mutate-versus-grouped-summarise"><span class="header-section-number">7.6.1</span> Grouped <code>mutate()</code> versus Grouped <code>summarise()</code></a></li>
+  <li><a href="#grouped-filter" id="toc-grouped-filter" class="nav-link" data-scroll-target="#grouped-filter"><span class="header-section-number">7.6.2</span> Grouped <code>filter()</code></a></li>
+  <li><a href="#selecting-the-highest-ranking-observations-within-groups" id="toc-selecting-the-highest-ranking-observations-within-groups" class="nav-link" data-scroll-target="#selecting-the-highest-ranking-observations-within-groups"><span class="header-section-number">7.6.3</span> Selecting the Highest-Ranking Observations within Groups</a></li>
+  </ul></li>
+  <li><a href="#grouped-time-series-operations" id="toc-grouped-time-series-operations" class="nav-link" data-scroll-target="#grouped-time-series-operations"><span class="header-section-number">7.7</span> Grouped Time-Series Operations</a>
+  <ul class="collapse">
+  <li><a href="#aggregating-by-month-and-year" id="toc-aggregating-by-month-and-year" class="nav-link" data-scroll-target="#aggregating-by-month-and-year"><span class="header-section-number">7.7.1</span> Aggregating by Month and Year</a></li>
+  <li><a href="#calculating-changes-within-groups" id="toc-calculating-changes-within-groups" class="nav-link" data-scroll-target="#calculating-changes-within-groups"><span class="header-section-number">7.7.2</span> Calculating Changes within Groups</a></li>
+  </ul></li>
+  <li><a href="#combining-grouped-and-ungrouped-operations" id="toc-combining-grouped-and-ungrouped-operations" class="nav-link" data-scroll-target="#combining-grouped-and-ungrouped-operations"><span class="header-section-number">7.8</span> Combining Grouped and Ungrouped Operations</a>
+  <ul class="collapse">
+  <li><a href="#worked-example-regional-online-sales" id="toc-worked-example-regional-online-sales" class="nav-link" data-scroll-target="#worked-example-regional-online-sales"><span class="header-section-number">7.8.1</span> Worked Example: Regional Online Sales</a></li>
+  <li><a href="#a-note-on-the-logical-order-of-operations" id="toc-a-note-on-the-logical-order-of-operations" class="nav-link" data-scroll-target="#a-note-on-the-logical-order-of-operations"><span class="header-section-number">7.8.2</span> A Note on the Logical Order of Operations</a></li>
+  </ul></li>
+  <li><a href="#essential-syntax-summary" id="toc-essential-syntax-summary" class="nav-link" data-scroll-target="#essential-syntax-summary"><span class="header-section-number">7.9</span> Essential Syntax Summary</a>
+  <ul class="collapse">
+  <li><a href="#essential-to-apply-independently" id="toc-essential-to-apply-independently" class="nav-link" data-scroll-target="#essential-to-apply-independently"><span class="header-section-number">7.9.1</span> Essential (to Apply Independently)</a></li>
+  <li><a href="#important-to-understand" id="toc-important-to-understand" class="nav-link" data-scroll-target="#important-to-understand"><span class="header-section-number">7.9.2</span> Important (to Understand)</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -336,8 +431,1116 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>The previous chapter introduced operations for manipulating an entire data frame. In this chapter, we extend these operations to subsets of observations defined by one or more grouping variables.</p>
+<p>Grouping and aggregation are particularly useful when comparing categories, calculating summary statistics, analysing frequencies and transforming time-series data.</p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="introduction-to-grouping" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="introduction-to-grouping"><span class="header-section-number">7.1</span> Introduction to Grouping</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>Many data analysis tasks follow a <strong>split-apply-combine</strong> approach:</p>
+<ol type="1">
+<li><strong>Split:</strong> Partition observations into groups according to one or more variables.</li>
+<li><strong>Apply:</strong> Perform a calculation separately on each group.</li>
+<li><strong>Combine:</strong> Assemble the results into a single data frame.</li>
+</ol>
+<p>For example, rather than calculating average transaction revenue across all transactions, we might calculate average revenue separately for each region.</p>
+<section id="example-dataset" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="example-dataset"><span class="header-section-number">7.1.1</span> Example Dataset</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">101</span><span class="sc">:</span><span class="dv">108</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> <span class="fu">c</span>(<span class="st">"London"</span>, <span class="st">"Manchester"</span>, <span class="st">"Leeds"</span>, <span class="st">"London"</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Manchester"</span>, <span class="st">"Leeds"</span>, <span class="st">"London"</span>, <span class="st">"London"</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">channel =</span> <span class="fu">c</span>(<span class="st">"Online"</span>, <span class="st">"Store"</span>, <span class="st">"Online"</span>, <span class="st">"Store"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Online"</span>, <span class="cn">NA</span>, <span class="st">"Online"</span>, <span class="st">"Online"</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">price =</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">75</span>, <span class="dv">40</span>, <span class="dv">250</span>, <span class="dv">100</span>, <span class="dv">90</span>, <span class="cn">NA</span>, <span class="dv">150</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">quantity =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">unit_cost =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">50</span>, <span class="dv">25</span>, <span class="dv">180</span>, <span class="dv">60</span>, <span class="dv">55</span>, <span class="dv">75</span>, <span class="dv">100</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">revenue =</span> price <span class="sc">*</span> quantity,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">profit =</span> revenue <span class="sc">-</span> unit_cost <span class="sc">*</span> quantity)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 8
+     id region     channel price quantity unit_cost revenue profit
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+1   101 London     Online    120        3        80     360    120
+2   102 Manchester Store      75        2        50     150     50
+3   103 Leeds      Online     40        5        25     200     75
+4   104 London     Store     250        1       180     250     70
+5   105 Manchester Online    100        4        60     400    160
+6   106 Leeds      &lt;NA&gt;       90        2        55     180     70
+7   107 London     Online     NA        3        75      NA     NA
+8   108 London     Online    150        2       100     300    100</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="creating-groups-with-group_by" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="creating-groups-with-group_by"><span class="header-section-number">7.2</span> Creating Groups with <code>group_by()</code></h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p><code>group_by()</code> instructs subsequent operations to work separately within each group. It does not, by itself, calculate statistics, remove rows or reorder the observations.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(variable)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>grouped_sales <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(region)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>grouped_sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 8
+# Groups:   region [3]
+     id region     channel price quantity unit_cost revenue profit
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+1   101 London     Online    120        3        80     360    120
+2   102 Manchester Store      75        2        50     150     50
+3   103 Leeds      Online     40        5        25     200     75
+4   104 London     Store     250        1       180     250     70
+5   105 Manchester Online    100        4        60     400    160
+6   106 Leeds      &lt;NA&gt;       90        2        55     180     70
+7   107 London     Online     NA        3        75      NA     NA
+8   108 London     Online    150        2       100     300    100</code></pre>
+</div>
+</div>
+<p>The output is a grouped tibble. Its dimensions remain unchanged. <strong>By itself, <code>group_by()</code> does not visually appear to do anything to the data frame.</strong> It should be piped with another function, such as <code>summarise()</code> as explained below.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8 8</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(grouped_sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8 8</code></pre>
+</div>
+</div>
+<section id="grouping-by-multiple-variables" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="grouping-by-multiple-variables"><span class="header-section-number">7.2.1</span> Grouping by Multiple Variables</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(region, channel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 8
+# Groups:   region, channel [6]
+     id region     channel price quantity unit_cost revenue profit
+  &lt;int&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+1   101 London     Online    120        3        80     360    120
+2   102 Manchester Store      75        2        50     150     50
+3   103 Leeds      Online     40        5        25     200     75
+4   104 London     Store     250        1       180     250     70
+5   105 Manchester Online    100        4        60     400    160
+6   106 Leeds      &lt;NA&gt;       90        2        55     180     70
+7   107 London     Online     NA        3        75      NA     NA
+8   108 London     Online    150        2       100     300    100</code></pre>
+</div>
+</div>
+<p>Each group is now defined by a distinct combination of <code>region</code> and <code>channel</code>, rather than by region alone. For example, online sales in London and store sales in London belong to different groups.</p>
+<p>A missing grouping value is normally treated as a separate group. It is not automatically discarded by <code>group_by()</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A later call to <code>group_by()</code> replaces the existing grouping variables by default. Therefore, <code>group_by(region, channel)</code> is not equivalent to <code>group_by(region) %&gt;% group_by(channel)</code>.</p>
+<p>To add grouping variables without replacing the existing ones, use <code>group_by(channel, .add = TRUE)</code>, although specifying all required variables in one call is usually clearer.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="aggregating-observations-with-summarise" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="aggregating-observations-with-summarise"><span class="header-section-number">7.3</span> Aggregating Observations with <code>summarise()</code></h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2</span></p>
+<p><code>summarise()</code> reduces observations to summary statistics. When each summary expression returns a single value, the result contains one row for each group. Without grouping, it returns a single summary row for the entire dataset.</p>
+<p>The spellings <code>summarise()</code> and <code>summarize()</code> are equivalent.</p>
+<section id="aggregation-without-grouping" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="aggregation-without-grouping"><span class="header-section-number">7.3.1</span> Aggregation without Grouping</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_revenue =</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  mean_revenue
+         &lt;dbl&gt;
+1         263.</code></pre>
+</div>
+</div>
+<p>The result is a one-row tibble, <strong>not a numerical vector</strong>. To extract the numerical value:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_revenue =</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(mean_revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 262.8571</code></pre>
+</div>
+</div>
+</section>
+<section id="aggregation-by-group" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="aggregation-by-group"><span class="header-section-number">7.3.2</span> Aggregation by Group</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_revenue =</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  region     mean_revenue
+  &lt;chr&gt;             &lt;dbl&gt;
+1 Leeds              190 
+2 London             303.
+3 Manchester         275 </code></pre>
+</div>
+</div>
+<p>The same mean is now calculated independently for each region. The grouping variable is retained as a column in the result.</p>
+</section>
+<section id="calculating-multiple-summary-statistics" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="calculating-multiple-summary-statistics"><span class="header-section-number">7.3.3</span> Calculating Multiple Summary Statistics</h3>
+<p>Multiple summary statistics can be defined within a single call.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>region_summary <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_transactions =</span> <span class="fu">n</span>(),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_revenue =</span> <span class="fu">sum</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_revenue =</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_revenue =</span> <span class="fu">median</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>region_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  region     n_transactions total_revenue mean_revenue median_revenue
+  &lt;chr&gt;               &lt;int&gt;         &lt;dbl&gt;        &lt;dbl&gt;          &lt;dbl&gt;
+1 Leeds                   2           380         190             190
+2 London                  4           910         303.            300
+3 Manchester              2           550         275             275</code></pre>
+</div>
+</div>
+<p>Notice that each summary statistic is assigned a descriptive column name. Columns that are neither grouping variables nor included in a summary expression are generally not retained.</p>
+</section>
+<section id="aggregation-by-multiple-variables" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="aggregation-by-multiple-variables"><span class="header-section-number">7.3.4</span> Aggregation by Multiple Variables</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region, channel) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_transactions =</span> <span class="fu">n</span>(),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_price =</span> <span class="fu">mean</span>(price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  region     channel n_transactions mean_price
+  &lt;chr&gt;      &lt;chr&gt;            &lt;int&gt;      &lt;dbl&gt;
+1 Leeds      Online               1         40
+2 Leeds      &lt;NA&gt;                 1         90
+3 London     Online               3        135
+4 London     Store                1        250
+5 Manchester Online               1        100
+6 Manchester Store                1         75</code></pre>
+</div>
+</div>
+<p>The result contains one row for each observed region-channel combination.</p>
+</section>
+<section id="common-aggregation-functions" class="level3" data-number="7.3.5">
+<h3 data-number="7.3.5" class="anchored" data-anchor-id="common-aggregation-functions"><span class="header-section-number">7.3.5</span> Common Aggregation Functions</h3>
+<p>All functions below are available in a standard R session, except <code>n()</code> and <code>n_distinct()</code>, which belong to <code>dplyr</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sum(x, na.rm = TRUE)</code></td>
+<td>Total</td>
+<td>base</td>
+</tr>
+<tr class="even">
+<td><code>mean(x, na.rm = TRUE)</code></td>
+<td>Arithmetic mean</td>
+<td>base</td>
+</tr>
+<tr class="odd">
+<td><code>median(x, na.rm = TRUE)</code></td>
+<td>Median</td>
+<td>stats</td>
+</tr>
+<tr class="even">
+<td><code>min(x, na.rm = TRUE)</code></td>
+<td>Minimum</td>
+<td>base</td>
+</tr>
+<tr class="odd">
+<td><code>max(x, na.rm = TRUE)</code></td>
+<td>Maximum</td>
+<td>base</td>
+</tr>
+<tr class="even">
+<td><code>sd(x, na.rm = TRUE)</code></td>
+<td>Sample standard deviation</td>
+<td>stats</td>
+</tr>
+<tr class="odd">
+<td><code>var(x, na.rm = TRUE)</code></td>
+<td>Sample variance</td>
+<td>stats</td>
+</tr>
+<tr class="even">
+<td><code>quantile(x, probs = 0.25, na.rm = TRUE)</code></td>
+<td>A specified quantile</td>
+<td>stats</td>
+</tr>
+<tr class="odd">
+<td><code>n()</code></td>
+<td>Number of rows in the current group</td>
+<td><strong>dplyr</strong></td>
+</tr>
+<tr class="even">
+<td><code>n_distinct(x, na.rm = TRUE)</code></td>
+<td>Number of distinct non-missing values</td>
+<td><strong>dplyr</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>stats</code> package is normally attached automatically. The statistical interpretation of these measures will be discussed in Chapter 8.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Missing Values in Aggregations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Most numerical summary functions return a missing result if their input contains <code>NA</code>, unless missing values are explicitly excluded using <code>na.rm = TRUE</code>.</p>
+<p>However, an entirely missing group requires special attention. For example:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NaN</code></pre>
+</div>
+</div>
+<p>A sum of zero here does not mean that zero revenue was observed. The group contained no known values. A mean with no remaining observations returns <code>NaN</code>. Check the number of valid observations when these cases are possible.</p>
+</div>
+</div>
+</section>
+<section id="sorting-aggregated-results" class="level3" data-number="7.3.6">
+<h3 data-number="7.3.6" class="anchored" data-anchor-id="sorting-aggregated-results"><span class="header-section-number">7.3.6</span> Sorting Aggregated Results</h3>
+<p>Use <code>arrange()</code> after aggregation to sort the resulting group-level statistics.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>region_summary <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(total_revenue))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 5
+  region     n_transactions total_revenue mean_revenue median_revenue
+  &lt;chr&gt;               &lt;int&gt;         &lt;dbl&gt;        &lt;dbl&gt;          &lt;dbl&gt;
+1 London                  4           910         303.            300
+2 Manchester              2           550         275             275
+3 Leeds                   2           380         190             190</code></pre>
+</div>
+</div>
+<p>To extract the region with the highest total revenue:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>region_summary <span class="sc">%&gt;%</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(total_revenue)) <span class="sc">%&gt;%</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">1</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "London"</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="counting-and-conditional-aggregation" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="counting-and-conditional-aggregation"><span class="header-section-number">7.4</span> Counting and Conditional Aggregation</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2 (n())</span></p>
+<p>Counting is one of the most common applications of grouping. It is important to distinguish row counts, distinct-value counts and counts of non-missing observations.</p>
+<section id="counting-rows-with-n" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="counting-rows-with-n"><span class="header-section-number">7.4.1</span> Counting Rows with <code>n()</code></h3>
+<p><code>n()</code> returns the size of the current group when used inside data-masking verbs such as <code>summarise()</code> and <code>mutate()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_transactions =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  region     n_transactions
+  &lt;chr&gt;               &lt;int&gt;
+1 Leeds                   2
+2 London                  4
+3 Manchester              2</code></pre>
+</div>
+</div>
+<p>This counts every observation, including those whose selling price is missing.</p>
+<p>Outside these verbs, use <code>nrow(df)</code> to obtain the number of rows of a data frame.</p>
+</section>
+<section id="counting-distinct-values" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="counting-distinct-values"><span class="header-section-number">7.4.2</span> Counting Distinct Values</h3>
+<p><code>n_distinct()</code> counts unique values, rather than observations. <strong>Unlike <code>length(unique(x))</code>, it can directly exclude missing values with <code>na.rm = TRUE</code>.</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_channels =</span> <span class="fu">n_distinct</span>(channel, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  region     n_channels
+  &lt;chr&gt;           &lt;int&gt;
+1 Leeds               1
+2 London              2
+3 Manchester          2</code></pre>
+</div>
+</div>
+<p>Without <code>na.rm = TRUE</code>, a missing value counts as a distinct value.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Frequency Tables with <code>count()</code>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>count()</code> is a convenient shorthand for grouping and counting rows. Start with an ungrouped data frame when constructing a simple frequency table.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">count</span>(region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  region         n
+  &lt;chr&gt;      &lt;int&gt;
+1 Leeds          2
+2 London         4
+3 Manchester     2</code></pre>
+</div>
+</div>
+<p>This is equivalent, in this example, to:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  region         n
+  &lt;chr&gt;      &lt;int&gt;
+1 Leeds          2
+2 London         4
+3 Manchester     2</code></pre>
+</div>
+</div>
+<p>To count combinations and sort frequencies in descending order:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">count</span>(region, channel, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  region     channel     n
+  &lt;chr&gt;      &lt;chr&gt;   &lt;int&gt;
+1 London     Online      3
+2 Leeds      Online      1
+3 Leeds      &lt;NA&gt;        1
+4 London     Store       1
+5 Manchester Online      1
+6 Manchester Store       1</code></pre>
+</div>
+</div>
+<p>By default, the count column is named <code>n</code> (or another available name if needed). Use <code>name</code> to supply a different name.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span> <span class="fu">count</span>(channel, <span class="at">name =</span> <span class="st">"n_transactions"</span>, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  channel n_transactions
+  &lt;chr&gt;            &lt;int&gt;
+1 Online               5
+2 Store                2
+3 &lt;NA&gt;                 1</code></pre>
+</div>
+</div>
+<p>Notice that missing channels are included as a separate category. If the question requires only known channels, filter them first.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="conditional-counts-proportions-and-percentages" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="conditional-counts-proportions-and-percentages"><span class="header-section-number">7.4.3</span> Conditional Counts, Proportions and Percentages</h3>
+<p>Suppose we want to determine the number and percentage of transactions with known revenue that generated at least 300, separately for each region.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_known =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(revenue)),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_high =</span> <span class="fu">sum</span>(revenue <span class="sc">&gt;=</span> <span class="dv">300</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_high =</span> <span class="fu">mean</span>(revenue <span class="sc">&gt;=</span> <span class="dv">300</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  region     n_known n_high pct_high
+  &lt;chr&gt;        &lt;int&gt;  &lt;int&gt;    &lt;dbl&gt;
+1 Leeds            2      0      0  
+2 London           3      2     66.7
+3 Manchester       2      1     50  </code></pre>
+</div>
+</div>
+<p>As in Chapter 2, logical <code>TRUE</code> and <code>FALSE</code> are treated as 1 and 0 when used in these calculations.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Expression inside <code>summarise()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Count all rows</td>
+<td><code>n()</code></td>
+</tr>
+<tr class="even">
+<td>Count known values</td>
+<td><code>sum(!is.na(x))</code></td>
+</tr>
+<tr class="odd">
+<td>Count missing values</td>
+<td><code>sum(is.na(x))</code></td>
+</tr>
+<tr class="even">
+<td>Count distinct non-missing values</td>
+<td><code>n_distinct(x, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Count satisfying a condition</td>
+<td><code>sum(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>Proportion of known conditions that are true</td>
+<td><code>mean(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Percentage of known conditions that are true</td>
+<td><code>mean(condition, na.rm = TRUE) * 100</code></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Choosing the Correct Denominator
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>mean(condition, na.rm = TRUE)</code> excludes missing conditions from the denominator, whereas <code>sum(condition, na.rm = TRUE) / n()</code> includes all observations in the denominator.</p>
+<p>For example, the percentage of <strong>known</strong> sales channels that are online is not necessarily the same as the percentage of <strong>all</strong> transactions known to be online.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_of_known =</span> <span class="fu">mean</span>(channel <span class="sc">==</span> <span class="st">"Online"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_of_all =</span> <span class="fu">sum</span>(channel <span class="sc">==</span> <span class="st">"Online"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">n</span>() <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  pct_of_known pct_of_all
+         &lt;dbl&gt;      &lt;dbl&gt;
+1         71.4       62.5</code></pre>
+</div>
+</div>
+<p>If no relevant observations are known, the first percentage is undefined.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="managing-groups" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="managing-groups"><span class="header-section-number">7.5</span> Managing Groups</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;2 (ungroup())</span></p>
+<p>Grouping changes the behaviour of subsequent operations, so it is important to know whether a data frame remains grouped after an operation.</p>
+<section id="inspecting-and-removing-grouping" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="inspecting-and-removing-grouping"><span class="header-section-number">7.5.1</span> Inspecting and Removing Grouping</h3>
+<p><code>group_vars()</code> returns the names of the active grouping variables. <code>ungroup()</code> removes grouping information without changing the observations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">group_vars</span>(grouped_sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "region"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>ordinary_sales <span class="ot">&lt;-</span> grouped_sales <span class="sc">%&gt;%</span> <span class="fu">ungroup</span>()</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">group_vars</span>(ordinary_sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>character(0)</code></pre>
+</div>
+</div>
+</section>
+<section id="the-.groups-argument-in-summarise" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="the-.groups-argument-in-summarise"><span class="header-section-number">7.5.2</span> The <code>.groups</code> Argument in <code>summarise()</code></h3>
+<p>When calculating one summary row per group, the usual default behaviour of <code>summarise()</code> is to remove the last grouping level. If multiple grouping variables were specified, earlier grouping levels may remain active.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>region_channel_summary <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region, channel) <span class="sc">%&gt;%</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_transactions =</span> <span class="fu">n</span>())</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="fu">group_vars</span>(region_channel_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "region"</code></pre>
+</div>
+</div>
+<p>To explicitly remove all grouping levels, specify <code>.groups = "drop"</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>region_channel_summary <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region, channel) <span class="sc">%&gt;%</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n_transactions =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="fu">group_vars</span>(region_channel_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>character(0)</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.groups = "drop"</code></td>
+<td>Remove all grouping levels</td>
+</tr>
+<tr class="even">
+<td><code>.groups = "drop_last"</code></td>
+<td>Remove the last grouping level</td>
+</tr>
+<tr class="odd">
+<td><code>.groups = "keep"</code></td>
+<td>Retain all grouping levels</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For most standalone examination summaries, <code>.groups = "drop"</code> is a safe and explicit choice. Use <code>ungroup()</code> if you have finished working with grouped data and want later operations to act on the entire data frame.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="grouped-transformations" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="grouped-transformations"><span class="header-section-number">7.6</span> Grouped Transformations</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><code>group_by()</code> also affects functions such as <code>mutate()</code>, <code>filter()</code> and <code>slice_max()</code>. These operations can use information about the group without necessarily reducing each group to a single row.</p>
+<section id="grouped-mutate-versus-grouped-summarise" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="grouped-mutate-versus-grouped-summarise"><span class="header-section-number">7.6.1</span> Grouped <code>mutate()</code> versus Grouped <code>summarise()</code></h3>
+<p>Grouped <code>summarise()</code> returns one row per group when calculating scalar statistics.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_revenue =</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  region     mean_revenue
+  &lt;chr&gt;             &lt;dbl&gt;
+1 Leeds              190 
+2 London             303.
+3 Manchester         275 </code></pre>
+</div>
+</div>
+<p>Grouped <code>mutate()</code> calculates the mean separately for each group and assigns the corresponding group mean to every row of that group.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">region_mean =</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">deviation =</span> revenue <span class="sc">-</span> region_mean</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue, region_mean, deviation)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 5
+     id region     revenue region_mean deviation
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;
+1   101 London         360        303.     56.7 
+2   102 Manchester     150        275    -125   
+3   103 Leeds          200        190      10   
+4   104 London         250        303.    -53.3 
+5   105 Manchester     400        275     125   
+6   106 Leeds          180        190     -10   
+7   107 London          NA        303.     NA   
+8   108 London         300        303.     -3.33</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>group_by(g) %&gt;% summarise(m = mean(x))</code></td>
+<td>One summary row per group</td>
+</tr>
+<tr class="even">
+<td><code>group_by(g) %&gt;% mutate(m = mean(x))</code></td>
+<td>All original rows, with a group-specific mean</td>
+</tr>
+<tr class="odd">
+<td><code>mutate(m = mean(x))</code> on ungrouped data</td>
+<td>All original rows, with the overall mean</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="grouped-filter" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="grouped-filter"><span class="header-section-number">7.6.2</span> Grouped <code>filter()</code></h3>
+<p>Suppose that we want to retain transactions with revenue exceeding the average revenue of their own region.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(revenue <span class="sc">&gt;</span> <span class="fu">mean</span>(revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+     id region     revenue
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1   101 London         360
+2   103 Leeds          200
+3   105 Manchester     400</code></pre>
+</div>
+</div>
+<p>Without <code>group_by(region)</code>, the comparison would instead be made with the mean of the entire dataset. Observations whose revenue is unknown do not satisfy the filter.</p>
+</section>
+<section id="selecting-the-highest-ranking-observations-within-groups" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="selecting-the-highest-ranking-observations-within-groups"><span class="header-section-number">7.6.3</span> Selecting the Highest-Ranking Observations within Groups</h3>
+<p><span class="important">Important (to understand)</span></p>
+<p>To select the highest-revenue transaction in each region:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(<span class="at">order_by =</span> revenue, <span class="at">n =</span> <span class="dv">1</span>,</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">with_ties =</span> <span class="cn">FALSE</span>, <span class="at">na_rm =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+     id region     revenue
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1   103 Leeds          200
+2   101 London         360
+3   105 Manchester     400</code></pre>
+</div>
+</div>
+<p>By default, <code>slice_max()</code> and <code>slice_min()</code> may return additional observations when values are tied. Setting <code>with_ties = FALSE</code> returns at most the specified number of observations per group; here, <code>na_rm = TRUE</code> also excludes missing revenues.</p>
+<p>To add a rank instead of removing rows:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>sales <span class="sc">%&gt;%</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">revenue_rank =</span> <span class="fu">min_rank</span>(<span class="fu">desc</span>(revenue))) <span class="sc">%&gt;%</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, region, revenue, revenue_rank)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+     id region     revenue revenue_rank
+  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;        &lt;int&gt;
+1   101 London         360            1
+2   102 Manchester     150            2
+3   103 Leeds          200            1
+4   104 London         250            3
+5   105 Manchester     400            1
+6   106 Leeds          180            2
+7   107 London          NA           NA
+8   108 London         300            2</code></pre>
+</div>
+</div>
+<p><code>min_rank()</code> assigns the same rank to tied values and leaves gaps after ties. <code>row_number(desc(revenue))</code> assigns different ranks to tied known values according to their original order. Missing values receive missing ranks.</p>
+</section>
+</section>
+<section id="grouped-time-series-operations" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="grouped-time-series-operations"><span class="header-section-number">7.7</span> Grouped Time-Series Operations</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<section id="aggregating-by-month-and-year" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="aggregating-by-month-and-year"><span class="header-section-number">7.7.1</span> Aggregating by Month and Year</h3>
+<p>Consider a synthetic dataset of daily observations of a company’s stock opening price, containing observations from two different years.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>stock <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">"2025-01-02"</span>, <span class="st">"2025-01-03"</span>, <span class="st">"2025-02-03"</span>, <span class="st">"2025-02-04"</span>,</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"2026-01-02"</span>, <span class="st">"2026-01-05"</span>, <span class="st">"2026-02-02"</span>, <span class="st">"2026-02-03"</span>)),</span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">open =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">104</span>, <span class="dv">110</span>, <span class="dv">112</span>, <span class="dv">120</span>, <span class="dv">124</span>, <span class="dv">130</span>, <span class="dv">134</span>)</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Extract the calendar year and month number from the date. These functions are provided by the <code>lubridate</code> package, and their use will be discussed more fully in Chapter 7.</p>
+<p><span class="package">Package: lubridate (tidyverse)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>stock <span class="ot">&lt;-</span> stock <span class="sc">%&gt;%</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> lubridate<span class="sc">::</span><span class="fu">year</span>(date),</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">month =</span> lubridate<span class="sc">::</span><span class="fu">month</span>(date))</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>stock</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+  date        open  year month
+  &lt;date&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 2025-01-02   100  2025     1
+2 2025-01-03   104  2025     1
+3 2025-02-03   110  2025     2
+4 2025-02-04   112  2025     2
+5 2026-01-02   120  2026     1
+6 2026-01-05   124  2026     1
+7 2026-02-02   130  2026     2
+8 2026-02-03   134  2026     2</code></pre>
+</div>
+</div>
+<p>If we group only by month number, observations from the same month in different years are combined.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>stock <span class="sc">%&gt;%</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(month) <span class="sc">%&gt;%</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">avg_open =</span> <span class="fu">mean</span>(open, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_open))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  month avg_open
+  &lt;dbl&gt;    &lt;dbl&gt;
+1     2     122.
+2     1     112 </code></pre>
+</div>
+</div>
+<p>If we instead want the average opening price for every distinct year-month period, we must group by both variables.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>monthly_open <span class="ot">&lt;-</span> stock <span class="sc">%&gt;%</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, month) <span class="sc">%&gt;%</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">avg_open =</span> <span class="fu">mean</span>(open, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_open))</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>monthly_open</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+   year month avg_open
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
+1  2026     2      132
+2  2026     1      122
+3  2025     2      111
+4  2025     1      102</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Grouping by Calendar Periods
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong><code>group_by(month)</code> answers a different question from <code>group_by(year, month)</code> when observations span multiple years.</strong> This distinction is really important!</p>
+</div>
+</div>
+</section>
+<section id="calculating-changes-within-groups" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="calculating-changes-within-groups"><span class="header-section-number">7.7.2</span> Calculating Changes within Groups</h3>
+<p>Consider monthly revenues for two companies, where the observations are not initially in chronological order.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>monthly <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">company =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>),</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">month =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>),</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">revenue =</span> <span class="fu">c</span>(<span class="dv">110</span>, <span class="dv">200</span>, <span class="dv">100</span>, <span class="dv">220</span>, <span class="dv">120</span>, <span class="dv">210</span>)</span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>monthly</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  company month revenue
+  &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 A           2     110
+2 B           1     200
+3 A           1     100
+4 B           3     220
+5 A           3     120
+6 B           2     210</code></pre>
+</div>
+</div>
+<p>We wish to calculate the percentage change relative to the preceding month for each company independently.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>monthly <span class="sc">%&gt;%</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(company, month) <span class="sc">%&gt;%</span></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(company) <span class="sc">%&gt;%</span></span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">previous_revenue =</span> <span class="fu">lag</span>(revenue),</span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_change =</span> (revenue <span class="sc">-</span> previous_revenue) <span class="sc">/</span> previous_revenue <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  company month revenue previous_revenue pct_change
+  &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;            &lt;dbl&gt;      &lt;dbl&gt;
+1 A           1     100               NA      NA   
+2 A           2     110              100      10   
+3 A           3     120              110       9.09
+4 B           1     200               NA      NA   
+5 B           2     210              200       5   
+6 B           3     220              210       4.76</code></pre>
+</div>
+</div>
+<p>The first observation of each company has an <code>NA</code> value for the lag because there is no preceding observation within that company. The calculation does not incorrectly use the last observation of one company as the previous observation of another.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Grouping Does Not Sort Observations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>group_by(company)</code> does not automatically arrange observations chronologically. Use <code>arrange(company, date)</code> or the relevant chronological variables before calculating changes.</p>
+<p>For grouped data, <code>arrange(date, .by_group = TRUE)</code> explicitly sorts by the grouping variables first, then by date. Ordinary <code>arrange(date)</code> generally ignores grouping when determining the ordering.</p>
+<p>Remember that <code>lag()</code> accesses the previous observed row, not necessarily the previous calendar period. Check that periods are consecutive where the calculation requires this. A percentage change also requires a non-zero previous value.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="combining-grouped-and-ungrouped-operations" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="combining-grouped-and-ungrouped-operations"><span class="header-section-number">7.8</span> Combining Grouped and Ungrouped Operations</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<section id="worked-example-regional-online-sales" class="level3" data-number="7.8.1">
+<h3 data-number="7.8.1" class="anchored" data-anchor-id="worked-example-regional-online-sales"><span class="header-section-number">7.8.1</span> Worked Example: Regional Online Sales</h3>
+<p>Suppose we want to identify the regions with at least two online transactions whose revenue is known, calculate their total and average revenue, and rank the remaining regions by average revenue.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> sales <span class="sc">%&gt;%</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(channel <span class="sc">==</span> <span class="st">"Online"</span>, <span class="sc">!</span><span class="fu">is.na</span>(revenue)) <span class="sc">%&gt;%</span></span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(region) <span class="sc">%&gt;%</span></span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_transactions =</span> <span class="fu">n</span>(),</span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_revenue =</span> <span class="fu">sum</span>(revenue),</span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_revenue =</span> <span class="fu">mean</span>(revenue),</span>
+<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb76-9"><a href="#cb76-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb76-10"><a href="#cb76-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n_transactions <span class="sc">&gt;=</span> <span class="dv">2</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb76-11"><a href="#cb76-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_revenue))</span>
+<span id="cb76-12"><a href="#cb76-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb76-13"><a href="#cb76-13" aria-hidden="true" tabindex="-1"></a>result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  region n_transactions total_revenue mean_revenue
+  &lt;chr&gt;           &lt;int&gt;         &lt;dbl&gt;        &lt;dbl&gt;
+1 London              2           660          330</code></pre>
+</div>
+</div>
+<p>The first <code>filter()</code> operates on individual transactions. The second <code>filter()</code> operates on region-level summaries. The two filters answer different questions and must occur at the appropriate stages of the pipeline.</p>
+</section>
+<section id="a-note-on-the-logical-order-of-operations" class="level3" data-number="7.8.2">
+<h3 data-number="7.8.2" class="anchored" data-anchor-id="a-note-on-the-logical-order-of-operations"><span class="header-section-number">7.8.2</span> A Note on the Logical Order of Operations</h3>
+<p>A typical group-level analysis follows the pattern:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(row_condition) <span class="sc">%&gt;%</span></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">new_variable =</span> expression) <span class="sc">%&gt;%</span></span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group_variable) <span class="sc">%&gt;%</span></span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="fu">mean</span>(new_variable, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(group_condition) <span class="sc">%&gt;%</span></span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(statistic))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Not all questions require every operation. In particular, do not remove missing observations before aggregation unless doing so is necessary for the requested denominator or calculations.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Examination Technique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Before constructing a grouped pipeline, ask:</p>
+<ol type="1">
+<li>What does one row represent before the operation?</li>
+<li>What defines a group?</li>
+<li>Do I need one summary row per group, or should the original observations remain?</li>
+<li>How should missing observations affect the counts and statistics?</li>
+<li>Do any subsequent calculations require ungrouping or chronological sorting?</li>
+</ol>
+<p>Inspect the output and check that its number of rows, columns and grouping variables satisfy the question.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="essential-syntax-summary" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="essential-syntax-summary"><span class="header-section-number">7.9</span> Essential Syntax Summary</h2>
+<p>Unless otherwise stated, the functions below belong to <code>dplyr</code> and require <code>library(dplyr)</code> or <code>library(tidyverse)</code>.</p>
+<section id="essential-to-apply-independently" class="level3" data-number="7.9.1">
+<h3 data-number="7.9.1" class="anchored" data-anchor-id="essential-to-apply-independently"><span class="header-section-number">7.9.1</span> Essential (to Apply Independently)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Group by one variable</td>
+<td><code>df %&gt;% group_by(g)</code></td>
+</tr>
+<tr class="even">
+<td>Group by multiple variables</td>
+<td><code>df %&gt;% group_by(g1, g2)</code></td>
+</tr>
+<tr class="odd">
+<td>Aggregate the entire data frame</td>
+<td><code>df %&gt;% summarise(avg = mean(x, na.rm = TRUE))</code></td>
+</tr>
+<tr class="even">
+<td>Aggregate separately within groups</td>
+<td><code>df %&gt;% group_by(g) %&gt;% summarise(avg = mean(x, na.rm = TRUE), .groups = "drop")</code></td>
+</tr>
+<tr class="odd">
+<td>Calculate several summaries</td>
+<td><code>summarise(avg = mean(x), total = sum(x), n = n())</code></td>
+</tr>
+<tr class="even">
+<td>Count rows in each group</td>
+<td><code>df %&gt;% group_by(g) %&gt;% summarise(n = n())</code></td>
+</tr>
+<tr class="odd">
+<td>Frequency table</td>
+<td><code>df %&gt;% count(g, sort = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>Count distinct values</td>
+<td><code>n_distinct(x, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Count known values</td>
+<td><code>sum(!is.na(x))</code></td>
+</tr>
+<tr class="even">
+<td>Count matching observations</td>
+<td><code>sum(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Percentage of known conditions that are true</td>
+<td><code>mean(condition, na.rm = TRUE) * 100</code></td>
+</tr>
+<tr class="even">
+<td>Remove grouping after summarising</td>
+<td><code>.groups = "drop"</code></td>
+</tr>
+<tr class="odd">
+<td>Remove existing grouping</td>
+<td><code>df %&gt;% ungroup()</code></td>
+</tr>
+<tr class="even">
+<td>Construct a group-specific variable</td>
+<td><code>df %&gt;% group_by(g) %&gt;% mutate(avg = mean(x, na.rm = TRUE)) %&gt;% ungroup()</code></td>
+</tr>
+<tr class="odd">
+<td>Filter using a group-specific statistic</td>
+<td><code>df %&gt;% group_by(g) %&gt;% filter(x &gt; mean(x, na.rm = TRUE)) %&gt;% ungroup()</code></td>
+</tr>
+<tr class="even">
+<td>Calculate a lag within each group</td>
+<td><code>df %&gt;% arrange(g, date) %&gt;% group_by(g) %&gt;% mutate(previous = lag(x)) %&gt;% ungroup()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="important-to-understand" class="level3" data-number="7.9.2">
+<h3 data-number="7.9.2" class="anchored" data-anchor-id="important-to-understand"><span class="header-section-number">7.9.2</span> Important (to Understand)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inspect current grouping</td>
+<td><code>group_vars(df)</code></td>
+</tr>
+<tr class="even">
+<td>Obtain relative frequencies</td>
+<td><code>df %&gt;% count(g) %&gt;% mutate(pct = n / sum(n) * 100)</code></td>
+</tr>
+<tr class="odd">
+<td>Select largest value in each group</td>
+<td><code>df %&gt;% group_by(g) %&gt;% slice_max(x, n = 1, with_ties = FALSE, na_rm = TRUE) %&gt;% ungroup()</code></td>
+</tr>
+<tr class="even">
+<td>Assign ranks within groups</td>
+<td><code>mutate(rank = min_rank(desc(x)))</code> on grouped data</td>
+</tr>
+<tr class="odd">
+<td>Sort by group, then date</td>
+<td><code>arrange(date, .by_group = TRUE)</code> on grouped data</td>
+</tr>
+<tr class="even">
+<td>Calculate weighted mean</td>
+<td><code>weighted.mean(x, w = weights, na.rm = TRUE)</code> (stats)</td>
+</tr>
+</tbody>
+</table>
+<p>The next chapter discusses combining multiple data frames by matching observations across datasets using joins.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -747,8 +1950,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/06-combining-dataframes.html" class="pagination-link" aria-label="Combining Dataframes">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/06-combining-dataframes.html" class="pagination-link" aria-label="Combining Data Frames">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Data Frames</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -267,6 +267,18 @@ A single index, such as `A[2]`, selects an element in column-major order rather 
 
 Unlike data frames, `length(A)` returns the total number of matrix elements.
 
+### Row-wise and Column-wise Operations
+
+[Essential (to apply independently)]{.essential}
+
+The following operations can also be used on data frames. They also accept the argument `na.rm = TRUE`.
+```{r}
+rowSums(A)
+colSums(A)
+rowMeans(A)
+colMeans(A)
+```
+
 ::: {.callout-note collapse="true" icon=false}
 ## Matrix Operations (Supplementary)
 
@@ -438,6 +450,15 @@ all(condition)
 | All non-missing conditions are TRUE | `all(condition, na.rm = TRUE)` |
 
 The first expression assumes that the condition contains no NA values or that they have been dealt with. When calculating a proportion, consider whether missing observations should be excluded from the denominator.
+
+The `which()` function is also particularly useful for returning integer positions of matching elements, rather than a logical vector.
+```{r}
+x <- c(10, 20, 30, NA, 40)
+
+x > 15
+
+which(x > 15)
+```
 
 ### Adding and Modifying Columns
 

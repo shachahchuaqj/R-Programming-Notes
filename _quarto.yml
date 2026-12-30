@@ -23,6 +23,7 @@ book:
         - chapters/05-grouping-aggregation.qmd
         - chapters/06-combining-dataframes.qmd
         - chapters/07-data-cleaning-transformation.qmd
+        - practice/02-data-wrangling.qmd
 
     - part: "Exploratory Data Analysis"
       chapters:

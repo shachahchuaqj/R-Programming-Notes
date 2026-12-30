@@ -1,1 +1,792 @@
 # Data Manipulation
+
+This chapter introduces the principal `dplyr` operations for manipulating a single data frame. These operations provide a convenient alternative to the standard R indexing and vectorised operations introduced in Part I.
+
+The emphasis is on selecting, filtering, sorting and transforming data, and combining these operations into reproducible pipelines.
+
+## Introduction to the Tidyverse
+
+[Important (to understand)]{.important}
+
+The tidyverse is a collection of R packages designed for data analysis. The package most relevant to this chapter is `dplyr`, which provides functions for manipulating data frames and tibbles.
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 1]{.exam-reference}
+
+```r
+# Install once using console, if necessary
+install.packages("tidyverse")
+```
+
+```{r}
+library(tidyverse)
+```
+
+Alternatively, `library(dplyr)` is sufficient for the core data manipulation functions in this chapter, including `%>%`.
+
+### Tidy Data
+
+[Information sheet: p. 2]{.exam-reference}
+
+A tidy dataset has the following characteristics:
+
+- Each row represents one observation.
+- Each column represents one variable.
+- Each cell contains one value.
+
+The definition of an observation depends on the dataset. For example, a row of retail data might represent a transaction, whereas a row of stock market data might represent one trading day.
+
+Reshaping data into tidy format will be discussed in the chapter on data cleaning and transformation.
+
+### Example Dataset
+
+Consider the following synthetic dataset of sales transactions, which will be used throughout this chapter.
+
+```{r}
+sales <- tibble(
+  id = 101:108,
+  region = c("London", "Manchester", "Leeds", "London",
+             "Manchester", "Leeds", "London", "London"),
+  channel = c("Online", "Store", "Online", "Store",
+              "Online", NA, "Online", "Online"),
+  price = c(120, 75, 40, 250, 100, 90, NA, 150),
+  quantity = c(3, 2, 5, 1, 4, 2, 3, 2),
+  unit_cost = c(80, 50, 25, 180, 60, 55, 75, 100)
+)
+sales
+```
+
+## Pipe Operators
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr or tidyverse (`%>%`)]{.package}
+
+[Information sheet: p. 2]{.exam-reference}
+
+The pipe operator `%>%` **passes the result of the expression on its left into the function on its right**, generally as the first argument.
+
+```r
+x %>% f()
+# Equivalent to:
+f(x)
+
+x %>% f(y)
+# Equivalent to:
+f(x, y)
+```
+
+For example:
+
+```{r}
+sales %>% nrow()
+```
+
+Pipes are particularly useful when several operations need to be performed sequentially.
+
+```{r}
+sales %>%
+  select(region, price) %>%
+  filter(price >= 100) %>%
+  arrange(desc(price))
+```
+
+Without pipes, the equivalent code is:
+
+```{r}
+arrange(
+  filter(select(sales, region, price), price >= 100),
+  desc(price)
+)
+```
+
+The piped expression is read from top to bottom, whereas the nested expression is evaluated from the innermost function outwards.
+
+::: {.callout-important}
+## Storing the Result of a Pipeline
+
+Displaying the result of a pipeline does not automatically modify the original data frame.
+
+```r
+sales %>% filter(region == "London")
+```
+
+To retain the result, use assignment.
+
+```r
+london_sales <- sales %>% filter(region == "London")
+```
+
+This creates a new object while preserving `sales`. To overwrite the original object, assign the result back to `sales` explicitly.
+:::
+
+### Native R Pipe
+
+[Important (to understand)]{.important}
+
+Modern versions of R (R 4.1 or later) provide the native pipe operator `|>`, which does not require a package.
+
+```{r}
+sales |>
+  filter(region == "London") |>
+  select(id, price)
+```
+
+For ordinary data manipulation pipelines, the two pipe operators can usually be used interchangeably. 
+
+### The Dot Placeholder
+
+[Important (to understand)]{.important}
+
+[Information sheet: p. 2]{.exam-reference}
+
+With `%>%`, the dot `.` can specify where the piped object should appear in the next function call. This is useful when it is not the first argument.
+
+```{r}
+c("London", "Leeds") %>% paste("Region:", .)
+```
+
+This is equivalent to:
+
+```{r}
+paste("Region:", c("London", "Leeds"))
+```
+
+The dot placeholder is a feature of `%>%`, not the native `|>` pipe.
+
+## Selecting and Extracting Columns
+
+[Package: dplyr (tidyverse)]{.package}
+
+### Selecting Columns with `select()`
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 1]{.exam-reference}
+
+`select()` chooses columns and returns a data frame or tibble. It does not filter rows.
+
+```r
+select(df, col1, col2)
+# Or:
+df %>% select(col1, col2)
+```
+
+```{r}
+sales %>% select(id, region, price)
+```
+
+The columns appear in the order specified.
+
+To exclude columns, use the minus sign.
+
+```{r}
+sales %>% select(-channel, -unit_cost)
+```
+
+To select a consecutive range of columns in their existing order, use `:`.
+
+```{r}
+sales %>% select(region:quantity)
+```
+
+::: {.callout-note}
+## Column Names
+
+Within most `dplyr` verbs, **column names are written directly**, without quotation marks or the `$` operator. For a non-syntactic name containing spaces, use backticks, such as ``select(df, `Unit Price`)``.
+:::
+
+::: {.callout-tip collapse="true"}
+### Selection Helpers
+
+[Important (to understand)]{.important}
+
+The following helpers allow columns to be selected according to their names or data types.
+
+| Syntax | Purpose |
+|---|---|
+| `starts_with("prefix")` | Names starting with a prefix |
+| `ends_with("suffix")` | Names ending with a suffix |
+| `contains("text")` | Names containing text |
+| `where(is.numeric)` | All numeric columns |
+| `everything()` | All columns (useful for retaining the remaining columns after reordering) |
+| `all_of(cols)` | Columns specified by an external character vector |
+
+```{r}
+sales %>% select(where(is.numeric))
+```
+
+```{r}
+cols <- c("region", "channel", "price")
+sales %>% select(all_of(cols))
+```
+
+Use `all_of()` when the column names are stored in a character vector rather than written directly in the command. It gives an error if any requested name is absent; `any_of(cols)` instead ignores absent names.
+:::
+::: {.callout-note collapse="true"}
+### Relocating Columns
+
+[Supplementary]{.supplementary}
+
+`relocate()` changes column order without removing columns or changing their values.
+
+```{r}
+sales %>% relocate(price, .after = id)
+```
+
+Use `.before` or `.after` to specify the desired position.
+:::
+
+### Renaming Columns
+
+[Essential (to apply independently)]{.essential}
+
+The syntax of `rename()` is `new_name = old_name`.
+
+```{r}
+sales %>% rename(transaction_id = id, unit_price = price)
+```
+
+All other columns are retained. Renaming can also be performed within `select()`, but only the selected columns are retained.
+
+```{r}
+sales %>% select(transaction_id = id, unit_price = price)
+```
+
+### Extracting a Vector with `pull()`
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 2]{.exam-reference}
+
+`pull()` extracts a column as a vector, making it particularly useful at the end of a pipeline.
+
+```{r}
+sales %>% pull(price)
+```
+
+```{r}
+sales %>%
+  filter(region == "London") %>%
+  pull(price) %>%
+  mean(na.rm = TRUE)
+```
+
+The distinction between selecting and extracting a column is important, as discussed in Chapter 2.
+
+| Expression | Return type |
+|---|---|
+| `df %>% select(price)` | One-column data frame or tibble |
+| `df %>% pull(price)` | Vector |
+| `df$price` | Vector |
+| `df[["price"]]` | Vector |
+
+::: {.callout-warning}
+A one-column data frame should **not** be passed directly into `mean()` to obtain the mean of the column. Use `pull()` or an equivalent extraction operation first.
+:::
+
+## Filtering Rows
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: pp. 1-2]{.exam-reference}
+
+`filter()` retains rows for which a logical condition evaluates to `TRUE`. Columns are retained unless a separate selection operation is performed.
+
+```r
+df %>% filter(condition)
+```
+
+```{r}
+sales %>% filter(region == "London")
+```
+
+This corresponds to logical row indexing in standard R. Within `filter()`, however, the **column names can be written directly**.
+
+### Multiple Conditions
+
+```{r}
+sales %>% filter(region == "London", price >= 100)
+```
+
+Multiple conditions separated by commas can be combined using AND. The above expression is equivalent to:
+
+```{r}
+sales %>% filter(region == "London" & price >= 100)
+```
+
+For OR conditions, use the elementwise operator `|`.
+
+```{r}
+sales %>% filter(region == "London" | region == "Manchester")
+```
+
+For membership in a set, `%in%` is usually more concise.
+
+```{r}
+sales %>% filter(region %in% c("London", "Manchester"))
+```
+
+| Objective | Syntax |
+|---|---|
+| Equal to a value | `filter(x == value)` |
+| Both conditions | `filter(a & b)` or `filter(a, b)` |
+| At least one condition | <code>filter(a &#124; b)</code> |
+| Membership | `filter(x %in% c(a, b))` |
+
+::: {.callout-tip collapse="true"}
+### Filtering within an Interval
+
+[Information sheet: p. 2]{.exam-reference}
+
+`between(x, lower, upper)` checks whether values lie within an inclusive interval.
+
+```{r}
+sales %>% filter(between(price, 75, 150))
+```
+
+This is equivalent to `filter(price >= 75 & price <= 150)`. In particular, both boundary values are included.
+:::
+
+### Missing Values in Conditions
+
+Unlike ordinary logical subsetting with `[`, `filter()` **drops observations for which the condition is `NA` as well as `FALSE`**.
+
+```{r}
+sales %>% filter(price >= 100)
+```
+
+To explicitly select missing or non-missing values:
+
+```{r}
+sales %>% filter(is.na(price))
+```
+
+```{r}
+sales %>% filter(!is.na(price), !is.na(channel))
+```
+
+::: {.callout-warning}
+Do not use `x == NA` or `x != NA`. These comparisons do not test missingness correctly. Use `is.na(x)` or `!is.na(x)`.
+:::
+
+## Sorting Observations
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 2]{.exam-reference}
+
+`arrange()` changes the order of the rows without removing observations.
+
+```{r}
+sales %>% arrange(price)
+```
+
+By default, sorting is ascending. **Use `desc()` for descending order.**
+
+```{r}
+sales %>% arrange(desc(price))
+```
+
+For ordinary local data frames and tibbles, missing values are placed last even when sorting in descending order.
+
+### Sorting by Multiple Variables
+
+```{r}
+sales %>% arrange(region, desc(price))
+```
+
+One neat thing about `arrange()` is that the observations **can be sorted by multiple variables** and by some priority order of those variables.
+In this example, the observations are first sorted alphabetically by region. Within observations sharing the same region, they are sorted by price in descending order.
+
+### Comparison with Standard R
+
+| Purpose | Standard R | dplyr |
+|---|---|---|
+| Sort a vector | `sort(x)` | Not required |
+| Obtain sorting indices | `order(x)` | Not required |
+| Sort data frame rows | `df[order(df$x), ]` | `df %>% arrange(x)` |
+| Sort rows in descending order | `df[order(df$x, decreasing = TRUE), ]` | `df %>% arrange(desc(x))` |
+
+`sort()` returns sorted values, whereas `order()` returns the positions required to sort them. `arrange()` returns the entire reordered data frame.
+
+## Constructing and Modifying Columns
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: pp. 1-2]{.exam-reference}
+
+`mutate()` has two important uses: **creating new columns**, and **modifying existing columns in-place** while preserving the number of observations. It is the tidyverse equivalent of assigning vectorised expressions to data frame columns.
+
+```r
+df %>% mutate(new_column = expression)
+```
+
+```{r}
+sales %>% mutate(revenue = price * quantity)
+```
+
+### Constructing Multiple Columns
+
+Multiple new columns can be defined in the same call. A newly constructed column can be used in subsequent expressions within that call.
+
+```{r}
+sales_revenue <- sales %>%
+  mutate(
+    revenue = price * quantity,
+    total_cost = unit_cost * quantity,
+    profit = revenue - total_cost,
+    profit_margin = profit / revenue * 100
+  )
+sales_revenue
+```
+
+Here, the example assumes that known revenues are non-zero. Missing prices naturally produce missing revenues and profits.
+
+### Modifying and Removing Existing Columns
+
+If the new column name already exists, `mutate()` replaces the value of that column in the returned data frame.
+
+```{r}
+sales %>% mutate(price = price * 0.9)
+```
+
+To preserve the original variable, use a different name instead.
+
+```{r}
+sales %>% mutate(discounted_price = price * 0.9)
+```
+
+As with matrices and other data frame operations, setting a column equal to `NULL` removes it.
+
+```{r}
+sales_revenue %>% mutate(total_cost = NULL)
+```
+
+An equivalent way to remove the column is `select(-total_cost)`.
+
+::: {.callout-note}
+## Mutation versus Presentation
+
+If a question asks for a rounded value to be displayed while retaining its original precision, do not overwrite the original column using `mutate()` or assignment. *Instead, round the extracted value when displaying it*.
+
+```r
+sales_revenue %>% pull(profit_margin) %>% round(2)
+```
+:::
+
+### Conditional Transformations: `if_else()`
+
+[Essential (to apply independently)]{.essential}
+
+`if_else()` performs a vectorised conditional operation. It is useful when there are two possible outcomes for each observation.
+
+```r
+if_else(condition, true, false)
+```
+
+```{r}
+sales_revenue %>%
+  mutate(order_size = if_else(revenue >= 300, "Large", "Small")) %>%
+  select(id, revenue, order_size)
+```
+
+::: {.callout-tip collapse="true"}
+A missing condition normally produces a missing result. To explicitly assign a value for missing conditions, use the `missing` argument.
+
+```{r}
+sales_revenue %>%
+  mutate(order_size = if_else(
+    revenue >= 300, "Large", "Small", missing = "Unknown"
+  )) %>%
+  select(id, revenue, order_size)
+```
+:::
+
+The alternatives should have compatible types. Base R also provides `ifelse(condition, yes, no)`, which does not require `dplyr`, but its type coercion behaviour differs.
+
+Unlike the ordinary `if` statement, these functions can evaluate a different condition for each element of a vector.
+
+### Conditional Transformations: `case_when()`
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 2]{.exam-reference}
+
+`case_when()` is useful when observations may **fall into more than two categories**.
+
+```r
+case_when(
+  condition1 ~ result1,
+  condition2 ~ result2,
+  TRUE ~ default_result
+)
+```
+
+```{r}
+sales_revenue %>%
+  mutate(order_size = case_when(
+    is.na(revenue) ~ "Unknown",
+    revenue >= 400 ~ "High",
+    revenue >= 250 ~ "Medium",
+    TRUE ~ "Low"
+  )) %>%
+  select(id, revenue, order_size)
+```
+
+The conditions are considered in order. The result corresponding to the first matching condition is used for each observation. `TRUE ~` is a convenient default case for any remaining observations.
+
+::: {.callout-warning}
+## Ordering Conditions
+
+A revenue of 500 satisfies both `revenue >= 400` and `revenue >= 250`. The higher threshold must appear first if it is to receive the label `"High"`.
+
+Conditions that evaluate to `NA` do not match. If missing values should receive their own category rather than the default category, explicitly test `is.na()` before the default case.
+:::
+
+## Lagged and Leading Values
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+[Information sheet: p. 2 (lagged percentage change)]{.exam-reference}
+
+`lag()` and `lead()` **shift a vector relative to its current position**. They are particularly useful for time-series calculations, such as changes in stock prices, GDP growth and inflation.
+
+```{r}
+x <- c(100, 110, 105, 120)
+lag(x)
+lead(x)
+```
+
+| Function | Meaning |
+|---|---|
+| `lag(x)` | Value from the preceding observation |
+| `lag(x, n = 2)` | Value two observations earlier |
+| `lead(x)` | Value from the following observation |
+| `lead(x, n = 2)` | Value two observations later |
+
+Prioritise learning `lag()` and the percentage-change pattern. `lead()` is important to understand as the corresponding forward-looking operation.
+
+The result has the same length as the original vector. Values without a corresponding previous or next observation are padded with `NA` by default.
+
+### Calculating Percentage Changes
+
+Suppose that the following observations represent monthly revenue.
+
+```{r}
+monthly_sales <- tibble(
+  month = c(3, 1, 4, 2),
+  revenue = c(105, 100, 120, 110)
+)
+monthly_sales
+```
+
+The absolute change is $x_t-x_{t-1}$ and the percentage change is
+
+$$
+\frac{x_t - x_{t-1}}{x_{t-1}} \times 100.
+$$
+
+```{r}
+monthly_sales %>%
+  arrange(month) %>%
+  mutate(
+    previous_revenue = lag(revenue),
+    change = revenue - previous_revenue,
+    pct_change = change / previous_revenue * 100
+  )
+```
+
+::: {.callout-important}
+## Ordering and Lagged Values
+
+`lag()` refers to the previous position in the current row order, not necessarily the previous date. Sort observations chronologically before calculating time-series changes.
+
+The percentage-change formula also requires a non-zero previous value. If observations represent multiple companies or countries, calculate lags separately within each group rather than across the entire dataset. Grouped transformations are discussed in Chapter 5.
+:::
+
+## Selecting Rows by Position or Rank
+
+[Important (to understand)]{.important}
+
+[Package: dplyr (tidyverse)]{.package}
+
+Unlike `filter()`, which selects according to values, `slice()` selects observations according to their row positions.
+
+```{r}
+sales %>% slice(1:3)
+```
+
+| Function | Purpose |
+|---|---|
+| `slice(1:3)` | Select the first three rows |
+| `slice(-1)` | Exclude the first row |
+| `slice_head(n = 3)` | Select the first three rows |
+| `slice_tail(n = 3)` | Select the last three rows |
+| `slice_max(order_by = x, n = 3)` | Select rows with the largest values of `x` |
+| `slice_min(order_by = x, n = 3)` | Select rows with the smallest values of `x` |
+
+For example, to obtain the two transactions with the largest known revenues:
+
+```{r}
+sales_revenue %>%
+  slice_max(order_by = revenue, n = 2, with_ties = FALSE, na_rm = TRUE) %>%
+  select(id, region, revenue)
+```
+
+By default, `slice_max()` and `slice_min()` include ties, so they may return more than the requested number of rows. Set `with_ties = FALSE` when a specific number of rows is required (provided enough eligible rows exist).
+
+An alternative using familiar operations is:
+
+```{r}
+sales_revenue %>%
+  filter(!is.na(revenue)) %>%
+  arrange(desc(revenue)) %>%
+  head(2) %>%
+  select(id, region, revenue)
+```
+
+## Removing Duplicate Observations
+
+[Essential (to apply independently)]{.essential}
+
+[Package: dplyr (tidyverse)]{.package}
+
+In Chapter 3, duplicate rows were identified using `duplicated()` and removed using `unique()`. The tidyverse equivalent for retaining distinct observations is `distinct()`.
+
+```{r}
+repeated_sales <- sales[c(1, 2, 1), ]
+repeated_sales
+```
+
+```{r}
+repeated_sales %>% distinct()
+```
+
+When no columns are specified, `distinct()` compares entire rows. Only the first occurrence of each distinct row is retained.
+
+### Distinct Values across Selected Columns
+
+To obtain the distinct combinations of regions and sales channels:
+
+```{r}
+sales %>% distinct(region, channel)
+```
+
+Only the named columns are retained by default. To retain all columns while keeping the first observation for each distinct region:
+
+```{r}
+sales %>% distinct(region, .keep_all = TRUE)
+```
+
+## Combining Operations into Pipelines
+
+[Essential (to apply independently)]{.essential}
+
+Most data manipulation tasks require several operations in succession. Consider the following general workflow:
+
+1. Identify the observations to retain.
+2. Construct the required new variables.
+3. Select the desired output columns.
+4. Sort the result if necessary.
+5. Store and inspect the result.
+
+### Worked Example
+
+Suppose that we wish to identify online transactions in London or Manchester with known selling prices. We want to calculate their revenue and profit, retain transactions with revenue of at least 300, and display the identifier, region, revenue and profit in descending order of profit.
+
+```{r}
+selected_sales <- sales %>%
+  filter(
+    region %in% c("London", "Manchester"),
+    channel == "Online",
+    !is.na(price)
+  ) %>%
+  mutate(
+    revenue = price * quantity,
+    profit = revenue - unit_cost * quantity
+  ) %>%
+  filter(revenue >= 300) %>%
+  select(id, region, revenue, profit) %>%
+  arrange(desc(profit))
+
+selected_sales
+nrow(selected_sales)
+```
+
+The result can be used as an input to a separate analysis.
+
+```{r}
+selected_sales %>% pull(revenue) %>% mean()
+```
+
+### Why the Order of Operations Matters
+
+Each operation receives the result of the previous operation. For example, once `select()` removes a variable, that variable is no longer available to subsequent operations. Similarly, `filter(revenue >= 300)` must appear after the revenue variable has been constructed.
+
+When debugging a pipeline, execute it one step at a time and inspect intermediate results using `head()`, `names()`, `dim()` or `str()`.
+
+::: {.callout-tip}
+## Examination Technique
+
+Translate the requirements of the question into operations before writing the full pipeline. Check which rows should be retained, which variables must be constructed, and whether the requested result is a data frame, vector, count or numerical summary.
+
+Not every task requires assignment, but if the question asks for a named object to be used later, store the result using `<-`.
+:::
+
+## Essential Syntax Summary
+
+Unless otherwise stated, the following functions belong to `dplyr` and can be used after loading `library(dplyr)` or `library(tidyverse)`.
+
+### Essential (to Apply Independently)
+
+| Objective | Syntax |
+|---|---|
+| Chain operations with a pipe | `df %>% f() %>% g()` |
+| Select columns | `df %>% select(x, y)` |
+| Exclude a column | `df %>% select(-x)` |
+| Extract a column as a vector | `df %>% pull(x)` |
+| Retain matching rows | `df %>% filter(condition)` |
+| Retain rows satisfying both conditions | `df %>% filter(a, b)` |
+| Filter by membership | `df %>% filter(x %in% c(a, b))` |
+| Exclude missing values in a column | `df %>% filter(!is.na(x))` |
+| Sort ascending | `df %>% arrange(x)` |
+| Sort descending | `df %>% arrange(desc(x))` |
+| Sort by multiple columns | `df %>% arrange(x, y)` |
+| Create or modify a column | `df %>% mutate(z = x * y)` |
+| Remove a column | `df %>% mutate(x = NULL)` |
+| Two conditional outcomes | `if_else(condition, yes, no)` |
+| Multiple conditional outcomes | `case_when(a ~ x, b ~ y, TRUE ~ z)` |
+| Obtain previous value | `lag(x)` |
+| Remove exact duplicate rows | `df %>% distinct()` |
+| Obtain distinct combinations | `df %>% distinct(x, y)` |
+
+### Important (to Understand)
+
+| Objective | Syntax |
+|---|---|
+| Store transformed data | `new_df <- df %>% ...` |
+| Use native R pipe (no package) | <code>df &#124;&gt; f()</code> |
+| Specify pipe argument position | `x %>% f(y, .)` |
+| Rename a column | `df %>% rename(new = old)` |
+| Filter by inclusive interval | `df %>% filter(between(x, a, b))` |
+| Select using a vector of column names | `df %>% select(all_of(cols))` |
+| Select numeric columns | `df %>% select(where(is.numeric))` |
+| Select rows by position | `df %>% slice(1:5)` |
+| Select the first n rows | `df %>% slice_head(n = n)` |
+| Select highest values | `df %>% slice_max(order_by = x, n = 3)` |
+| Select lowest values | `df %>% slice_min(order_by = x, n = 3)` |
+| Keep first row for each distinct value | `df %>% distinct(x, .keep_all = TRUE)` |
+| Obtain following value | `lead(x)` |
+| Calculate percentage change | `mutate(change = (x - lag(x)) / lag(x) * 100)` |
+
+The next chapter extends these operations to grouped data and summary statistics using `group_by()` and `summarise()`.

@@ -145,17 +145,12 @@ The result is a conventional data frame.
 |---|---|---|
 | `file` | File path or URL | Required unless literal text is supplied |
 | `header` | Whether the first row contains column names | TRUE |
-| `sep` | Delimiter between fields | Comma |
 | `na.strings` | Text interpreted as missing values | "NA" |
-| `skip` | Initial lines to skip | 0 |
-| `nrows` | Maximum rows to read | -1 (no limit) |
-| `stringsAsFactors` | Convert character columns to factors | FALSE in modern R |
-| `colClasses` | Specify column types | Inferred |
 | `check.names` | Make column names syntactically valid and unique | TRUE |
 
 Usually, supplying the filename is sufficient. Consult `?read.csv` for additional arguments when necessary.
 
-A common import problem is that missing values are represented using several different strings.
+A common import problem is that missing values are represented using several different strings. Then we use the `na.strings` argument to state **which strings should be changed to R's native `NA` type**.
 
 ```r
 df <- read.csv(
@@ -239,6 +234,8 @@ Always inspect names before performing operations on imported columns.
 
 ### Automatically Inferred Column Types
 
+[Essential (to apply independently)]{.essential}
+
 Import functions infer the types of columns from their contents. This does not guarantee that the inferred type is the one required for analysis.
 
 ```{r}
@@ -267,7 +264,9 @@ orders$price <- parse_number(orders$Unit.Price)
 str(orders)
 ```
 
-`parse_number()` ignores surrounding currency symbols and the comma grouping separator under the default locale used here. If converting a percentage to a proportion, remember that `parse_number("85%")` returns 85, not 0.85.
+`parse_number()` is useful for **ignoring surrounding currency symbols and the comma grouping separator** under the default locale used here. If converting a percentage to a proportion, remember that `parse_number("85%")` returns 85, not 0.85. Either way, in these cases, the number which might be stored as a character is correctly converted into a numeric.
+
+Similarly, dates which may be stored as characters are **correctly converted to date type** with `as.Date()`.
 
 ::: {.callout-note collapse="true" icon=false}
 ## Explicit Column Types (Important)
@@ -448,7 +447,7 @@ length(unique(orders$product))
 table(orders$product)
 ```
 
-`unique()` returns the distinct observed values. `table()` counts the occurrences of each value or category.
+`unique()` returns the **distinct observed values**. `table()` **counts the occurrences** of each value or category.
 
 For factors, `levels()` represents the possible levels, including unused levels, whereas `unique()` represents the observed values.
 
@@ -472,7 +471,7 @@ A missing value is counted as a distinct value by default unless `na.rm = TRUE` 
 
 ### Identifying Missing Values
 
-The `is.na()` function identifies missing values. Logical values can then be summed or averaged to calculate missing-value counts and proportions.
+The `is.na()` function identifies missing values. Logical values can then be summed or averaged to calculate missing-value counts and proportions. Applying `is.na()` to an entire data frame produces a *logical matrix*.
 
 ```{r}
 is.na(orders$price)
@@ -490,10 +489,10 @@ rowSums(is.na(orders))
 
 | Expression | Purpose |
 |---|---|
-| `is.na(x)` | Logical mask identifying missing values |
-| `anyNA(x)` | Check whether any values are missing |
-| `sum(is.na(x))` | Number of missing values |
-| `mean(is.na(x))` | Proportion missing |
+| `is.na(df)` | Logical mask identifying missing values |
+| `anyNA(df)` | Check whether any values are missing |
+| `sum(is.na(df))` | Number of missing values |
+| `mean(is.na(df))` | Proportion missing |
 | `colSums(is.na(df))` | Missing-value counts by column |
 | `rowSums(is.na(df))` | Missing-value counts by row |
 
@@ -532,9 +531,9 @@ The treatment of missing data, including tidyverse alternatives, is discussed in
 
 ### Identifying Duplicated Observations
 
-[Important (to recognise and understand)]{.important}
+[Essential (to apply independently)]{.essential}
 
-`duplicated()` identifies elements or rows that duplicate earlier elements or rows.
+`duplicated()` **identifies elements or rows that duplicate earlier elements or rows**.
 
 ```{r}
 duplicated(orders)
@@ -542,18 +541,20 @@ sum(duplicated(orders))
 orders[duplicated(orders), ]
 ```
 
-It can also identify repeated values within a particular column.
+`anyDuplicated()` returns the **position of the first duplicated element**, or 0 if no duplicates exist. Then writing it as the condition `anyDuplicated(df) > 0` returns a logical.
+
+A repeated ID or category does not necessarily mean that the whole observation is duplicated. Check what each row represents before deciding whether a duplicate is an error.
 
 ```{r}
 anyDuplicated(orders$id)
 n_distinct(orders$id) == nrow(orders)
 ```
 
-`anyDuplicated()` returns the position of the first duplicated element, or 0 if no duplicates exist.
+One way of **removing duplicate** rows is `unique(df)`. The removal of duplicates using `dplyr::distinct()` will be discussed in Chapter 4.
 
-A repeated ID or category does not necessarily mean that the whole observation is duplicated. Check what each row represents before deciding whether a duplicate is an error.
-
-The removal of duplicates using `distinct()` will be discussed in Chapter 4.
+```{r}
+unique(orders)
+```
 
 ## Other File Formats and Exporting Data
 
