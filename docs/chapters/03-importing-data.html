@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/04-data-manipulation.html" rel="next">
+<link href="../practice/01-r-fundamentals.html" rel="next">
 <link href="../chapters/02-data-structures.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -148,6 +183,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Importing and Inspecting Data</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practice/01-r-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Practice Questions (R Fundamentals)</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -162,25 +203,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/04-data-manipulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Manipulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Data Manipulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-grouping-aggregation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Grouping and Aggregation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Grouping and Aggregation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-combining-dataframes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-data-cleaning-transformation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
   </div>
 </li>
       </ul>
@@ -197,19 +238,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-probability-simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-data-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -226,13 +267,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-regression-modelling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
   </div>
 </li>
       </ul>
@@ -249,13 +290,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-supervised-learning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-dimensionality-reduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
   </div>
 </li>
       </ul>
@@ -272,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/15-general-programming.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -305,8 +346,47 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#working-directories-and-file-paths" id="toc-working-directories-and-file-paths" class="nav-link active" data-scroll-target="#working-directories-and-file-paths"><span class="header-section-number">4.1</span> Working Directories and File Paths</a>
+  <ul class="collapse">
+  <li><a href="#absolute-and-relative-file-paths" id="toc-absolute-and-relative-file-paths" class="nav-link" data-scroll-target="#absolute-and-relative-file-paths"><span class="header-section-number">4.1.1</span> Absolute and Relative File Paths</a></li>
+  <li><a href="#working-directories-during-the-examination" id="toc-working-directories-during-the-examination" class="nav-link" data-scroll-target="#working-directories-during-the-examination"><span class="header-section-number">4.1.2</span> Working Directories during the Examination</a></li>
+  </ul></li>
+  <li><a href="#importing-csv-files" id="toc-importing-csv-files" class="nav-link" data-scroll-target="#importing-csv-files"><span class="header-section-number">4.2</span> Importing CSV Files</a>
+  <ul class="collapse">
+  <li><a href="#importing-using-standard-r" id="toc-importing-using-standard-r" class="nav-link" data-scroll-target="#importing-using-standard-r"><span class="header-section-number">4.2.1</span> Importing using Standard R</a></li>
+  <li><a href="#importing-using-the-tidyverse" id="toc-importing-using-the-tidyverse" class="nav-link" data-scroll-target="#importing-using-the-tidyverse"><span class="header-section-number">4.2.2</span> Importing using the Tidyverse</a></li>
+  <li><a href="#comparing-read.csv-and-read_csv" id="toc-comparing-read.csv-and-read_csv" class="nav-link" data-scroll-target="#comparing-read.csv-and-read_csv"><span class="header-section-number">4.2.3</span> Comparing read.csv() and read_csv()</a></li>
+  <li><a href="#automatically-inferred-column-types" id="toc-automatically-inferred-column-types" class="nav-link" data-scroll-target="#automatically-inferred-column-types"><span class="header-section-number">4.2.4</span> Automatically Inferred Column Types</a></li>
+  </ul></li>
+  <li><a href="#built-in-datasets" id="toc-built-in-datasets" class="nav-link" data-scroll-target="#built-in-datasets"><span class="header-section-number">4.3</span> Built-in Datasets</a></li>
+  <li><a href="#initial-data-inspection" id="toc-initial-data-inspection" class="nav-link" data-scroll-target="#initial-data-inspection"><span class="header-section-number">4.4</span> Initial Data Inspection</a>
+  <ul class="collapse">
+  <li><a href="#inspecting-observations-and-structure" id="toc-inspecting-observations-and-structure" class="nav-link" data-scroll-target="#inspecting-observations-and-structure"><span class="header-section-number">4.4.1</span> Inspecting Observations and Structure</a></li>
+  <li><a href="#the-glimpse-function" id="toc-the-glimpse-function" class="nav-link" data-scroll-target="#the-glimpse-function"><span class="header-section-number">4.4.2</span> The glimpse() Function</a></li>
+  <li><a href="#summary-statistics" id="toc-summary-statistics" class="nav-link" data-scroll-target="#summary-statistics"><span class="header-section-number">4.4.3</span> Summary Statistics</a></li>
+  </ul></li>
+  <li><a href="#inspecting-individual-variables-and-data-quality" id="toc-inspecting-individual-variables-and-data-quality" class="nav-link" data-scroll-target="#inspecting-individual-variables-and-data-quality"><span class="header-section-number">4.5</span> Inspecting Individual Variables and Data Quality</a>
+  <ul class="collapse">
+  <li><a href="#unique-values-and-frequencies" id="toc-unique-values-and-frequencies" class="nav-link" data-scroll-target="#unique-values-and-frequencies"><span class="header-section-number">4.5.1</span> Unique Values and Frequencies</a></li>
+  <li><a href="#identifying-missing-values" id="toc-identifying-missing-values" class="nav-link" data-scroll-target="#identifying-missing-values"><span class="header-section-number">4.5.2</span> Identifying Missing Values</a></li>
+  <li><a href="#identifying-duplicated-observations" id="toc-identifying-duplicated-observations" class="nav-link" data-scroll-target="#identifying-duplicated-observations"><span class="header-section-number">4.5.3</span> Identifying Duplicated Observations</a></li>
+  </ul></li>
+  <li><a href="#other-file-formats-and-exporting-data" id="toc-other-file-formats-and-exporting-data" class="nav-link" data-scroll-target="#other-file-formats-and-exporting-data"><span class="header-section-number">4.6</span> Other File Formats and Exporting Data</a>
+  <ul class="collapse">
+  <li><a href="#exporting-data" id="toc-exporting-data" class="nav-link" data-scroll-target="#exporting-data"><span class="header-section-number">4.6.1</span> Exporting Data</a></li>
+  </ul></li>
+  <li><a href="#examination-data-import-workflow" id="toc-examination-data-import-workflow" class="nav-link" data-scroll-target="#examination-data-import-workflow"><span class="header-section-number">4.7</span> Examination Data Import Workflow</a>
+  <ul class="collapse">
+  <li><a href="#worked-example" id="toc-worked-example" class="nav-link" data-scroll-target="#worked-example"><span class="header-section-number">4.7.1</span> Worked Example</a></li>
+  </ul></li>
+  <li><a href="#essential-syntax-summary" id="toc-essential-syntax-summary" class="nav-link" data-scroll-target="#essential-syntax-summary"><span class="header-section-number">4.8</span> Essential Syntax Summary</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -330,8 +410,1262 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>Before manipulating or analysing data, it is necessary to import the dataset and inspect its contents. This chapter focuses on the practical workflow of obtaining data from CSV files, verifying its structure and identifying potential data quality issues.</p>
+<section id="working-directories-and-file-paths" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="working-directories-and-file-paths"><span class="header-section-number">4.1</span> Working Directories and File Paths</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The <strong>working directory</strong> is the directory relative to which R interprets file paths.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>getwd()</code></td>
+<td>Obtain the current working directory</td>
+</tr>
+<tr class="even">
+<td><code>list.files()</code></td>
+<td>List files in a directory</td>
+</tr>
+<tr class="odd">
+<td><code>file.exists("data.csv")</code></td>
+<td>Check whether a file exists</td>
+</tr>
+<tr class="even">
+<td><code>setwd("path")</code></td>
+<td>Change the working directory</td>
+</tr>
+<tr class="odd">
+<td><code>file.path("data", "data.csv")</code></td>
+<td>Construct a file path</td>
+</tr>
+</tbody>
+</table>
+<p>These commands can be run in the RStudio Console.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="absolute-and-relative-file-paths" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="absolute-and-relative-file-paths"><span class="header-section-number">4.1.1</span> Absolute and Relative File Paths</h3>
+<p>An absolute path specifies the complete location of a file. A relative path specifies its location relative to the working directory.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Absolute path</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"/Users/username/MyProject/data/students.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Relative path</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/students.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.</code></td>
+<td>Current directory</td>
+</tr>
+<tr class="even">
+<td><code>..</code></td>
+<td>Parent directory</td>
+</tr>
+<tr class="odd">
+<td><code>~</code></td>
+<td>Home directory</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer relative paths within a project, because they remain valid when the entire project is moved to another computer.</p>
+</section>
+<section id="working-directories-during-the-examination" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="working-directories-during-the-examination"><span class="header-section-number">4.1.2</span> Working Directories during the Examination</h3>
+<p>The mock examination requires the solution script and supplied CSV files to be in the same folder.</p>
+<pre class="text"><code>Exam/
+  Solutions.R
+  dataset1.csv
+  dataset2.csv</code></pre>
+<p>Saving a script inside this folder does not automatically change the working directory. Before attempting the questions, verify that R can find the data files.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"dataset1.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If necessary, in RStudio, use <strong>Session &gt; Set Working Directory &gt; To Source File Location</strong> after saving the script.</p>
+<p>Then import the files using their filenames.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df1 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"dataset1.csv"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"dataset2.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Reproducible Examination Scripts
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not include machine-specific paths such as <code>/Users/username/...</code> in the submitted solution.</p>
+<p>Ensure that the complete script runs in a fresh R session with its working directory set to the folder containing the datasets. It should not depend on objects that were created only in the Console.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="importing-csv-files" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="importing-csv-files"><span class="header-section-number">4.2</span> Importing CSV Files</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;1 for read.csv()</span></p>
+<p>CSV (comma-separated values) files store tabular data as text. The first line commonly contains the column names.</p>
+<p>For example, consider the following small synthetic dataset.</p>
+<pre class="text"><code>id,date,product,Unit Price,quantity
+1,2026-01-03,Laptop,$850.00,2
+2,2026-01-05,Monitor,$250.00,3
+3,2026-02-02,Keyboard,$75.00,5
+4,2026-02-10,Laptop,NA,1
+5,2026-02-12,Monitor,"$1,250.00",2
+5,2026-02-12,Monitor,"$1,250.00",2</code></pre>
+<p>Note that commas within a text field must be quoted so that they are not interpreted as delimiters.</p>
+<p>The following hidden setup creates a temporary CSV file containing this data so that the worked examples can execute without an external dataset.</p>
+<section id="importing-using-standard-r" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="importing-using-standard-r"><span class="header-section-number">4.2.1</span> Importing using Standard R</h3>
+<p><code>read.csv()</code> belongs to the standard <code>utils</code> package and can be used without explicitly loading an external package.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"dataset.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For the worked example:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>orders <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(csv_file)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id       date  product Unit.Price quantity
+1  1 2026-01-03   Laptop    $850.00        2
+2  2 2026-01-05  Monitor    $250.00        3
+3  3 2026-02-02 Keyboard     $75.00        5
+4  4 2026-02-10   Laptop       &lt;NA&gt;        1
+5  5 2026-02-12  Monitor  $1,250.00        2
+6  5 2026-02-12  Monitor  $1,250.00        2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
+</div>
+</div>
+<p>The result is a conventional data frame.</p>
+<section id="common-arguments" class="level4" data-number="4.2.1.1">
+<h4 data-number="4.2.1.1" class="anchored" data-anchor-id="common-arguments"><span class="header-section-number">4.2.1.1</span> Common Arguments</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Purpose</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>file</code></td>
+<td>File path or URL</td>
+<td>Required unless literal text is supplied</td>
+</tr>
+<tr class="even">
+<td><code>header</code></td>
+<td>Whether the first row contains column names</td>
+<td>TRUE</td>
+</tr>
+<tr class="odd">
+<td><code>sep</code></td>
+<td>Delimiter between fields</td>
+<td>Comma</td>
+</tr>
+<tr class="even">
+<td><code>na.strings</code></td>
+<td>Text interpreted as missing values</td>
+<td>“NA”</td>
+</tr>
+<tr class="odd">
+<td><code>skip</code></td>
+<td>Initial lines to skip</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>nrows</code></td>
+<td>Maximum rows to read</td>
+<td>-1 (no limit)</td>
+</tr>
+<tr class="odd">
+<td><code>stringsAsFactors</code></td>
+<td>Convert character columns to factors</td>
+<td>FALSE in modern R</td>
+</tr>
+<tr class="even">
+<td><code>colClasses</code></td>
+<td>Specify column types</td>
+<td>Inferred</td>
+</tr>
+<tr class="odd">
+<td><code>check.names</code></td>
+<td>Make column names syntactically valid and unique</td>
+<td>TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>Usually, supplying the filename is sufficient. Consult <code>?read.csv</code> for additional arguments when necessary.</p>
+<p>A common import problem is that missing values are represented using several different strings.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dataset.csv"</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>, <span class="st">"N/A"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="importing-using-the-tidyverse" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="importing-using-the-tidyverse"><span class="header-section-number">4.2.2</span> Importing using the Tidyverse</h3>
+<p><span class="package">Package: readr (tidyverse)</span></p>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p><code>read_csv()</code> is the tidyverse alternative to <code>read.csv()</code> and returns a tibble.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"dataset.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>orders_tb <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(csv_file, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>orders_tb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+     id date       product  `Unit Price` quantity
+  &lt;dbl&gt; &lt;date&gt;     &lt;chr&gt;    &lt;chr&gt;           &lt;dbl&gt;
+1     1 2026-01-03 Laptop   $850.00             2
+2     2 2026-01-05 Monitor  $250.00             3
+3     3 2026-02-02 Keyboard $75.00              5
+4     4 2026-02-10 Laptop   &lt;NA&gt;                1
+5     5 2026-02-12 Monitor  $1,250.00           2
+6     5 2026-02-12 Monitor  $1,250.00           2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(orders_tb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "spec_tbl_df" "tbl_df"      "tbl"         "data.frame" </code></pre>
+</div>
+</div>
+<p>The argument <code>show_col_types = FALSE</code> suppresses the printed column specification; it does not prevent column types from being inferred.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Argument</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>file</code></td>
+<td>File path, URL or literal data</td>
+</tr>
+<tr class="even">
+<td><code>col_names</code></td>
+<td>Use first row as names, or specify column names</td>
+</tr>
+<tr class="odd">
+<td><code>col_types</code></td>
+<td>Specify the types of particular columns</td>
+</tr>
+<tr class="even">
+<td><code>na</code></td>
+<td>Text representing missing values</td>
+</tr>
+<tr class="odd">
+<td><code>skip</code></td>
+<td>Initial lines to skip</td>
+</tr>
+<tr class="even">
+<td><code>n_max</code></td>
+<td>Maximum number of rows to import</td>
+</tr>
+<tr class="odd">
+<td><code>show_col_types</code></td>
+<td>Show inferred column types</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comparing-read.csv-and-read_csv" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="comparing-read.csv-and-read_csv"><span class="header-section-number">4.2.3</span> Comparing read.csv() and read_csv()</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th><code>read.csv()</code></th>
+<th><code>read_csv()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Package</td>
+<td>Standard R (<code>utils</code>)</td>
+<td><code>readr</code></td>
+</tr>
+<tr class="even">
+<td>Return type</td>
+<td>Data frame</td>
+<td>Tibble</td>
+</tr>
+<tr class="odd">
+<td>Header argument</td>
+<td><code>header</code></td>
+<td><code>col_names</code></td>
+</tr>
+<tr class="even">
+<td>Missing values argument</td>
+<td><code>na.strings</code></td>
+<td><code>na</code></td>
+</tr>
+<tr class="odd">
+<td>Type specification</td>
+<td><code>colClasses</code></td>
+<td><code>col_types</code></td>
+</tr>
+<tr class="even">
+<td>Maximum rows</td>
+<td><code>nrows</code></td>
+<td><code>n_max</code></td>
+</tr>
+<tr class="odd">
+<td>Column names</td>
+<td>May convert spaces to dots</td>
+<td>Generally preserves names, subject to name repair</td>
+</tr>
+</tbody>
+</table>
+<p>Both approaches are valid. For this module, <code>read.csv()</code> is a convenient default because the information sheet provides its syntax and it requires no additional package.</p>
+<section id="column-names" class="level4" data-number="4.2.3.1">
+<h4 data-number="4.2.3.1" class="anchored" data-anchor-id="column-names"><span class="header-section-number">4.2.3.1</span> Column Names</h4>
+<p>By default, <code>read.csv()</code> may alter the column names in the original file to make them valid R names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"         "date"       "product"    "Unit.Price" "quantity"  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(orders_tb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"         "date"       "product"    "Unit Price" "quantity"  </code></pre>
+</div>
+</div>
+<p>In this example, the original name <code>Unit Price</code> becomes <code>Unit.Price</code> when imported using <code>read.csv()</code>. The tibble retains <code>Unit Price</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>orders<span class="sc">$</span>Unit.Price</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "$850.00"   "$250.00"   "$75.00"    NA          "$1,250.00" "$1,250.00"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>orders_tb<span class="sc">$</span><span class="st">`</span><span class="at">Unit Price</span><span class="st">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "$850.00"   "$250.00"   "$75.00"    NA          "$1,250.00" "$1,250.00"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>orders_tb[[<span class="st">"Unit Price"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "$850.00"   "$250.00"   "$75.00"    NA          "$1,250.00" "$1,250.00"</code></pre>
+</div>
+</div>
+<p>Alternatively, preserve the original column names in the data frame by specifying <code>check.names = FALSE</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">read.csv</span>(csv_file, <span class="at">check.names =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"         "date"       "product"    "Unit Price" "quantity"  </code></pre>
+</div>
+</div>
+<p>Always inspect names before performing operations on imported columns.</p>
+</section>
+</section>
+<section id="automatically-inferred-column-types" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="automatically-inferred-column-types"><span class="header-section-number">4.2.4</span> Automatically Inferred Column Types</h3>
+<p>Import functions infer the types of columns from their contents. This does not guarantee that the inferred type is the one required for analysis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   6 obs. of  5 variables:
+ $ id        : int  1 2 3 4 5 5
+ $ date      : chr  "2026-01-03" "2026-01-05" "2026-02-02" "2026-02-10" ...
+ $ product   : chr  "Laptop" "Monitor" "Keyboard" "Laptop" ...
+ $ Unit.Price: chr  "$850.00" "$250.00" "$75.00" NA ...
+ $ quantity  : int  2 3 5 1 2 2</code></pre>
+</div>
+</div>
+<p>The formatted price column is character rather than numeric. The date column imported by <code>read.csv()</code> is also character.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Imported variable</th>
+<th>Potential issue</th>
+<th>Relevant operation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Date</td>
+<td>Stored as character</td>
+<td><code>as.Date()</code></td>
+</tr>
+<tr class="even">
+<td>Currency</td>
+<td>Contains symbols and grouping separators</td>
+<td><code>readr::parse_number()</code></td>
+</tr>
+<tr class="odd">
+<td>Percentage</td>
+<td>Contains a percent sign</td>
+<td><code>readr::parse_number()</code></td>
+</tr>
+<tr class="even">
+<td>Identifier</td>
+<td>Leading zeros may be lost if read as numeric</td>
+<td>Import as character</td>
+</tr>
+<tr class="odd">
+<td>Categorical variable</td>
+<td>Unexpected labels or spelling</td>
+<td><code>unique()</code>, <code>table()</code></td>
+</tr>
+<tr class="even">
+<td>Numeric variable</td>
+<td>Missing values</td>
+<td><code>is.na()</code></td>
+</tr>
+<tr class="odd">
+<td>Column name</td>
+<td>Spaces or punctuation</td>
+<td><code>names()</code>, backticks</td>
+</tr>
+</tbody>
+</table>
+<p>These transformations are covered in greater detail in Chapter 7. A short illustration is useful here.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>orders<span class="sc">$</span>date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(orders<span class="sc">$</span>date)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>orders<span class="sc">$</span>price <span class="ot">&lt;-</span> <span class="fu">parse_number</span>(orders<span class="sc">$</span>Unit.Price)</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   6 obs. of  6 variables:
+ $ id        : int  1 2 3 4 5 5
+ $ date      : Date, format: "2026-01-03" "2026-01-05" ...
+ $ product   : chr  "Laptop" "Monitor" "Keyboard" "Laptop" ...
+ $ Unit.Price: chr  "$850.00" "$250.00" "$75.00" NA ...
+ $ quantity  : int  2 3 5 1 2 2
+ $ price     : num  850 250 75 NA 1250 1250</code></pre>
+</div>
+</div>
+<p><code>parse_number()</code> ignores surrounding currency symbols and the comma grouping separator under the default locale used here. If converting a percentage to a proportion, remember that <code>parse_number("85%")</code> returns 85, not 0.85.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Explicit Column Types (Important)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For identifiers, it may be necessary to preserve leading zeros.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dataset.csv"</span>,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">colClasses =</span> <span class="fu">c</span>(<span class="at">identifier =</span> <span class="st">"character"</span>)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The readr equivalent is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dataset.csv"</span>,</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">identifier =</span> <span class="fu">col_character</span>()</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Other readr column specifications include <code>col_double()</code>, <code>col_integer()</code>, <code>col_logical()</code>, <code>col_date()</code>, <code>col_factor()</code> and <code>col_skip()</code>.</p>
+<p>You should know why explicit types may be necessary, but need not memorise all the specifications.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Importing from URLs and Python Comparison (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Both functions accept suitable URLs that refer directly to data files.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://example.com/data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The pandas equivalent is <code>pd.read_csv()</code>. Its corresponding arguments include <code>na_values</code>, <code>dtype</code>, <code>skiprows</code> and <code>nrows</code>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="built-in-datasets" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="built-in-datasets"><span class="header-section-number">4.3</span> Built-in Datasets</h2>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>Built-in datasets can be used for testing R functions without downloading external files.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"iris"</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Sepal.Length Sepal.Width Petal.Length Petal.Width Species
+1          5.1         3.5          1.4         0.2  setosa
+2          4.9         3.0          1.4         0.2  setosa
+3          4.7         3.2          1.3         0.2  setosa
+4          4.6         3.1          1.5         0.2  setosa
+5          5.0         3.6          1.4         0.2  setosa
+6          5.4         3.9          1.7         0.4  setosa</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Package</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>iris</code></td>
+<td>datasets</td>
+<td>Flower measurements</td>
+</tr>
+<tr class="even">
+<td><code>mtcars</code></td>
+<td>datasets</td>
+<td>Automobile characteristics</td>
+</tr>
+<tr class="odd">
+<td><code>airquality</code></td>
+<td>datasets</td>
+<td>Air quality measurements</td>
+</tr>
+<tr class="even">
+<td><code>economics</code></td>
+<td>ggplot2</td>
+<td>US economic time-series data</td>
+</tr>
+<tr class="odd">
+<td><code>diamonds</code></td>
+<td>ggplot2</td>
+<td>Diamond characteristics and prices</td>
+</tr>
+</tbody>
+</table>
+<p>For an installed package, its datasets can be loaded explicitly.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"economics"</span>, <span class="at">package =</span> <span class="st">"ggplot2"</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(economics, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+  date         pce    pop psavert uempmed unemploy
+  &lt;date&gt;     &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;
+1 1967-07-01  507. 198712    12.6     4.5     2944
+2 1967-08-01  510. 198911    12.6     4.7     2945
+3 1967-09-01  516. 199113    11.9     4.6     2958</code></pre>
+</div>
+</div>
+<p>Exported datasets may also be accessed using the package namespace.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>economic_data <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span>economics</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(economic_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 574   6</code></pre>
+</div>
+</div>
+<p>The package must be installed, but need not be attached using <code>library()</code> when using <code>::</code>.</p>
+</section>
+<section id="initial-data-inspection" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="initial-data-inspection"><span class="header-section-number">4.4</span> Initial Data Inspection</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;1 for head() and str()</span></p>
+<p>Before writing a pipeline or applying statistical functions, determine the shape of the data, the column names and the types of the relevant variables.</p>
+<section id="inspecting-observations-and-structure" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="inspecting-observations-and-structure"><span class="header-section-number">4.4.1</span> Inspecting Observations and Structure</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>head(df)</code></td>
+<td>First six rows by default</td>
+</tr>
+<tr class="even">
+<td><code>tail(df, 3)</code></td>
+<td>Last three rows</td>
+</tr>
+<tr class="odd">
+<td><code>dim(df)</code></td>
+<td>Rows and columns</td>
+</tr>
+<tr class="even">
+<td><code>nrow(df)</code></td>
+<td>Number of observations</td>
+</tr>
+<tr class="odd">
+<td><code>ncol(df)</code></td>
+<td>Number of variables</td>
+</tr>
+<tr class="even">
+<td><code>names(df)</code></td>
+<td>Column names</td>
+</tr>
+<tr class="odd">
+<td><code>str(df)</code></td>
+<td>Structure, variable types and example values</td>
+</tr>
+<tr class="even">
+<td><code>View(df)</code></td>
+<td>Interactive data viewer</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(orders, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id       date  product Unit.Price quantity price
+1  1 2026-01-03   Laptop    $850.00        2   850
+2  2 2026-01-05  Monitor    $250.00        3   250
+3  3 2026-02-02 Keyboard     $75.00        5    75</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6 6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"         "date"       "product"    "Unit.Price" "quantity"  
+[6] "price"     </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   6 obs. of  6 variables:
+ $ id        : int  1 2 3 4 5 5
+ $ date      : Date, format: "2026-01-03" "2026-01-05" ...
+ $ product   : chr  "Laptop" "Monitor" "Keyboard" "Laptop" ...
+ $ Unit.Price: chr  "$850.00" "$250.00" "$75.00" NA ...
+ $ quantity  : int  2 3 5 1 2 2
+ $ price     : num  850 250 75 NA 1250 1250</code></pre>
+</div>
+</div>
+<p><code>View()</code> is useful when working in the RStudio Console. It opens a viewer rather than returning a useful subset for further manipulation.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="the-glimpse-function" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="the-glimpse-function"><span class="header-section-number">4.4.2</span> The glimpse() Function</h3>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 6
+Columns: 6
+$ id         &lt;int&gt; 1, 2, 3, 4, 5, 5
+$ date       &lt;date&gt; 2026-01-03, 2026-01-05, 2026-02-02, 2026-02-10, 2026-02-12,…
+$ product    &lt;chr&gt; "Laptop", "Monitor", "Keyboard", "Laptop", "Monitor", "Mon…
+$ Unit.Price &lt;chr&gt; "$850.00", "$250.00", "$75.00", NA, "$1,250.00", "$1,250.00"
+$ quantity   &lt;int&gt; 2, 3, 5, 1, 2, 2
+$ price      &lt;dbl&gt; 850, 250, 75, NA, 1250, 1250</code></pre>
+</div>
+</div>
+<p><code>glimpse()</code> provides a compact column-oriented overview of the dataset, which is particularly useful when there are many variables.</p>
+<p>Common type abbreviations include:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Abbreviation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;dbl&gt;</code></td>
+<td>Double</td>
+</tr>
+<tr class="even">
+<td><code>&lt;int&gt;</code></td>
+<td>Integer</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;chr&gt;</code></td>
+<td>Character</td>
+</tr>
+<tr class="even">
+<td><code>&lt;lgl&gt;</code></td>
+<td>Logical</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;fct&gt;</code></td>
+<td>Factor</td>
+</tr>
+<tr class="even">
+<td><code>&lt;ord&gt;</code></td>
+<td>Ordered factor</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;date&gt;</code></td>
+<td>Date</td>
+</tr>
+<tr class="even">
+<td><code>&lt;dttm&gt;</code></td>
+<td>Date-time</td>
+</tr>
+</tbody>
+</table>
+<p><code>str()</code> and <code>glimpse()</code> serve similar purposes. Neither should be confused with a statistical summary.</p>
+</section>
+<section id="summary-statistics" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="summary-statistics"><span class="header-section-number">4.4.3</span> Summary Statistics</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       id             date                 product      Unit.Price
+ Min.   :1.000   Min.   :2026-01-03   Length   :6   Length   :6   
+ 1st Qu.:2.250   1st Qu.:2026-01-12   N.unique :3   N.unique :4   
+ Median :3.500   Median :2026-02-06   N.blank  :0   N.blank  :0   
+ Mean   :3.333   Mean   :2026-01-28   Min.nchar:6   Min.nchar:6   
+ 3rd Qu.:4.750   3rd Qu.:2026-02-11   Max.nchar:8   Max.nchar:9   
+ Max.   :5.000   Max.   :2026-02-12                 NAs      :1   
+                                                                  
+    quantity        price     
+ Min.   :1.00   Min.   :  75  
+ 1st Qu.:2.00   1st Qu.: 250  
+ Median :2.00   Median : 850  
+ Mean   :2.50   Mean   : 735  
+ 3rd Qu.:2.75   3rd Qu.:1250  
+ Max.   :5.00   Max.   :1250  
+                NAs    :1     </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(orders<span class="sc">$</span>price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+     75     250     850     735    1250    1250       1 </code></pre>
+</div>
+</div>
+<p>For numeric columns, <code>summary()</code> normally reports the minimum, first quartile, median, mean, third quartile, maximum and missing-value count if present.</p>
+<p>For factors, it reports counts by level. The output for other classes is class-dependent.</p>
+<p>Descriptive statistics are discussed in greater detail in Chapter 8.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Python Comparison (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>R</th>
+<th>pandas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>head(df)</code></td>
+<td><code>df.head(6)</code></td>
+</tr>
+<tr class="even">
+<td><code>dim(df)</code></td>
+<td><code>df.shape</code></td>
+</tr>
+<tr class="odd">
+<td><code>names(df)</code></td>
+<td><code>df.columns</code></td>
+</tr>
+<tr class="even">
+<td><code>str(df)</code> / <code>glimpse(df)</code></td>
+<td><code>df.info()</code></td>
+</tr>
+<tr class="odd">
+<td><code>summary(df)</code></td>
+<td><code>df.describe(include="all")</code></td>
+</tr>
+</tbody>
+</table>
+<p>These functions are approximate equivalents and do not necessarily return identical results.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="inspecting-individual-variables-and-data-quality" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="inspecting-individual-variables-and-data-quality"><span class="header-section-number">4.5</span> Inspecting Individual Variables and Data Quality</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<section id="unique-values-and-frequencies" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="unique-values-and-frequencies"><span class="header-section-number">4.5.1</span> Unique Values and Frequencies</h3>
+<p>To inspect categories actually observed in a variable:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(orders<span class="sc">$</span>product)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Laptop"   "Monitor"  "Keyboard"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(orders<span class="sc">$</span>product))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(orders<span class="sc">$</span>product)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Keyboard   Laptop  Monitor 
+       1        2        3 </code></pre>
+</div>
+</div>
+<p><code>unique()</code> returns the distinct observed values. <code>table()</code> counts the occurrences of each value or category.</p>
+<p>For factors, <code>levels()</code> represents the possible levels, including unused levels, whereas <code>unique()</code> represents the observed values.</p>
+<p>Missing values are excluded from <code>table()</code> by default. Include them using:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(orders<span class="sc">$</span>price, <span class="at">useNA =</span> <span class="st">"ifany"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  75  250  850 1250 &lt;NA&gt; 
+   1    1    1    2    1 </code></pre>
+</div>
+</div>
+<p><span class="package">Package: dplyr (tidyverse)</span></p>
+<p><code>n_distinct()</code> counts distinct values directly.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(orders<span class="sc">$</span>product)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(orders<span class="sc">$</span>price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(orders<span class="sc">$</span>price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<p>A missing value is counted as a distinct value by default unless <code>na.rm = TRUE</code> is used.</p>
+</section>
+<section id="identifying-missing-values" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="identifying-missing-values"><span class="header-section-number">4.5.2</span> Identifying Missing Values</h3>
+<p>The <code>is.na()</code> function identifies missing values. Logical values can then be summed or averaged to calculate missing-value counts and proportions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(orders<span class="sc">$</span>price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE FALSE FALSE  TRUE FALSE FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(orders<span class="sc">$</span>price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">is.na</span>(orders<span class="sc">$</span>price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1666667</code></pre>
+</div>
+</div>
+<p>For an entire ordinary data frame:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(orders))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(orders))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        id       date    product Unit.Price   quantity      price 
+         0          0          0          1          0          1 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rowSums</span>(<span class="fu">is.na</span>(orders))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0 0 0 2 0 0</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>is.na(x)</code></td>
+<td>Logical mask identifying missing values</td>
+</tr>
+<tr class="even">
+<td><code>anyNA(x)</code></td>
+<td>Check whether any values are missing</td>
+</tr>
+<tr class="odd">
+<td><code>sum(is.na(x))</code></td>
+<td>Number of missing values</td>
+</tr>
+<tr class="even">
+<td><code>mean(is.na(x))</code></td>
+<td>Proportion missing</td>
+</tr>
+<tr class="odd">
+<td><code>colSums(is.na(df))</code></td>
+<td>Missing-value counts by column</td>
+</tr>
+<tr class="even">
+<td><code>rowSums(is.na(df))</code></td>
+<td>Missing-value counts by row</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Missingness and Conditional Indexing
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not compare values using <code>x == NA</code>. Use <code>is.na(x)</code> or <code>!is.na(x)</code>.</p>
+<p>When calculating summary statistics on vectors containing missing values, specify <code>na.rm = TRUE</code> if missing observations should be excluded.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(orders<span class="sc">$</span>price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(orders<span class="sc">$</span>price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 735</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(orders<span class="sc">$</span>price <span class="sc">&gt;=</span> <span class="dv">500</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<section id="selecting-complete-observations" class="level4" data-number="4.5.2.1">
+<h4 data-number="4.5.2.1" class="anchored" data-anchor-id="selecting-complete-observations"><span class="header-section-number">4.5.2.1</span> Selecting Complete Observations</h4>
+<p>The information sheet provides <code>na.omit()</code>, which removes incomplete rows from a data frame.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>complete_orders <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(orders)</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(complete_orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+</div>
+<p>However, a dataset with many columns may contain irrelevant missing values. If an analysis only requires the price column, it may be more appropriate to exclude rows with missing prices specifically.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>known_prices <span class="ot">&lt;-</span> orders[<span class="sc">!</span><span class="fu">is.na</span>(orders<span class="sc">$</span>price), ]</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(known_prices)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+</div>
+<p>The treatment of missing data, including tidyverse alternatives, is discussed in Chapter 7.</p>
+</section>
+</section>
+<section id="identifying-duplicated-observations" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="identifying-duplicated-observations"><span class="header-section-number">4.5.3</span> Identifying Duplicated Observations</h3>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p><code>duplicated()</code> identifies elements or rows that duplicate earlier elements or rows.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">duplicated</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE FALSE FALSE FALSE FALSE  TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(orders))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>orders[<span class="fu">duplicated</span>(orders), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id       date product Unit.Price quantity price
+6  5 2026-02-12 Monitor  $1,250.00        2  1250</code></pre>
+</div>
+</div>
+<p>It can also identify repeated values within a particular column.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anyDuplicated</span>(orders<span class="sc">$</span>id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(orders<span class="sc">$</span>id) <span class="sc">==</span> <span class="fu">nrow</span>(orders)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+</div>
+<p><code>anyDuplicated()</code> returns the position of the first duplicated element, or 0 if no duplicates exist.</p>
+<p>A repeated ID or category does not necessarily mean that the whole observation is duplicated. Check what each row represents before deciding whether a duplicate is an error.</p>
+<p>The removal of duplicates using <code>distinct()</code> will be discussed in Chapter 4.</p>
+</section>
+</section>
+<section id="other-file-formats-and-exporting-data" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="other-file-formats-and-exporting-data"><span class="header-section-number">4.6</span> Other File Formats and Exporting Data</h2>
+<p><span class="supplementary">Supplementary (reference material)</span></p>
+<p>CSV is the most relevant format for the mock examination. Other formats are useful for broader R projects.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>Import function</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TSV</td>
+<td><code>read_tsv()</code></td>
+<td>readr</td>
+</tr>
+<tr class="even">
+<td>Other delimited text</td>
+<td><code>read_delim()</code></td>
+<td>readr</td>
+</tr>
+<tr class="odd">
+<td>Excel</td>
+<td><code>read_excel()</code></td>
+<td>readxl</td>
+</tr>
+<tr class="even">
+<td>JSON</td>
+<td><code>fromJSON()</code></td>
+<td>jsonlite</td>
+</tr>
+<tr class="odd">
+<td>RDS</td>
+<td><code>readRDS()</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>RData</td>
+<td><code>load()</code></td>
+<td>Standard R</td>
+</tr>
+</tbody>
+</table>
+<p>The wider tidyverse ecosystem includes readxl, but it is not automatically attached by <code>library(tidyverse)</code>. Use <code>library(readxl)</code> or <code>readxl::read_excel()</code> if the package is installed.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Other Import Examples
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">read_tsv</span>(<span class="st">"data.tsv"</span>)</span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">read_delim</span>(<span class="st">"data.txt"</span>, <span class="at">delim =</span> <span class="st">";"</span>)</span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a>readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"data.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span>
+<span id="cb106-4"><a href="#cb106-4" aria-hidden="true" tabindex="-1"></a>jsonlite<span class="sc">::</span><span class="fu">fromJSON</span>(<span class="st">"data.json"</span>)</span>
+<span id="cb106-5"><a href="#cb106-5" aria-hidden="true" tabindex="-1"></a><span class="fu">readRDS</span>(<span class="st">"data.rds"</span>)</span>
+<span id="cb106-6"><a href="#cb106-6" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"data.RData"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>RDS preserves a single R object, including its type and attributes. RData may store multiple objects under their original names. Unlike <code>readRDS()</code>, <code>load()</code> creates or replaces named objects in the target environment.</p>
+</div>
+</div>
+</div>
+<section id="exporting-data" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="exporting-data"><span class="header-section-number">4.6.1</span> Exporting Data</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(orders, <span class="st">"output.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">write_csv</span>(orders, <span class="st">"output.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>write.csv()</code> includes row names by default unless <code>row.names = FALSE</code> is specified; <code>write_csv()</code> does not export row names.</p>
+<p>To preserve the original R object, rather than only its tabular values:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(orders, <span class="st">"orders.rds"</span>)</span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>restored <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"orders.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>CSV is generally preferable for sharing tabular data across languages, whereas RDS is useful for preserving R-specific objects such as fitted statistical models.</p>
+</section>
+</section>
+<section id="examination-data-import-workflow" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="examination-data-import-workflow"><span class="header-section-number">4.7</span> Examination Data Import Workflow</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The following template covers the typical initial steps of a practical data analysis question.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Import</span></span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"dataset.csv"</span>)</span>
+<span id="cb109-5"><a href="#cb109-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-6"><a href="#cb109-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect</span></span>
+<span id="cb109-7"><a href="#cb109-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span>
+<span id="cb109-8"><a href="#cb109-8" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span>
+<span id="cb109-9"><a href="#cb109-9" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(df)</span>
+<span id="cb109-10"><a href="#cb109-10" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(df)</span>
+<span id="cb109-11"><a href="#cb109-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-12"><a href="#cb109-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Check relevant variables</span></span>
+<span id="cb109-13"><a href="#cb109-13" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df)</span>
+<span id="cb109-14"><a href="#cb109-14" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(df))</span>
+<span id="cb109-15"><a href="#cb109-15" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">duplicated</span>(df))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Adapt this template to the task. Not every question requires every inspection command, and exploratory checks need not all be included in the submitted script.</p>
+<section id="worked-example" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="worked-example"><span class="header-section-number">4.7.1</span> Worked Example</h3>
+<p>Return to the synthetic orders dataset. Suppose we want the total revenue associated with transactions whose prices are known.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import a fresh copy.</span></span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(csv_file)</span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the relevant variables before converting them.</span></span>
+<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   6 obs. of  5 variables:
+ $ id        : int  1 2 3 4 5 5
+ $ date      : chr  "2026-01-03" "2026-01-05" "2026-02-02" "2026-02-10" ...
+ $ product   : chr  "Laptop" "Monitor" "Keyboard" "Laptop" ...
+ $ Unit.Price: chr  "$850.00" "$250.00" "$75.00" NA ...
+ $ quantity  : int  2 3 5 1 2 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df<span class="sc">$</span>Unit.Price)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "$850.00"   "$250.00"   "$75.00"    NA          "$1,250.00" "$1,250.00"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert the formatted prices and dates.</span></span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>price <span class="ot">&lt;-</span> <span class="fu">parse_number</span>(df<span class="sc">$</span>Unit.Price)</span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(df<span class="sc">$</span>date)</span>
+<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate a new variable.</span></span>
+<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>revenue <span class="ot">&lt;-</span> df<span class="sc">$</span>price <span class="sc">*</span> df<span class="sc">$</span>quantity</span>
+<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb114-8"><a href="#cb114-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify the result.</span></span>
+<span id="cb114-9"><a href="#cb114-9" aria-hidden="true" tabindex="-1"></a>df[, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"price"</span>, <span class="st">"quantity"</span>, <span class="st">"revenue"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id price quantity revenue
+1  1   850        2    1700
+2  2   250        3     750
+3  3    75        5     375
+4  4    NA        1      NA
+5  5  1250        2    2500
+6  5  1250        2    2500</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(df<span class="sc">$</span>revenue))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+</div>
+<p>The dataset also contains an exact duplicate. If each row is intended to represent one distinct transaction, it is reasonable to remove the repeated row before aggregating.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df[<span class="sc">!</span><span class="fu">duplicated</span>(df), ]</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(df<span class="sc">$</span>revenue, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5325</code></pre>
+</div>
+</div>
+<p>The total known revenue is 5,325. One transaction has an unknown price and is not included in this total. Removing the duplicate assumes it is a repeated record rather than a separate valid transaction.</p>
+<p>This illustrates a complete progression from importing and inspecting data to transforming columns, performing checks and obtaining a numerical result.</p>
+</section>
+</section>
+<section id="essential-syntax-summary" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="essential-syntax-summary"><span class="header-section-number">4.8</span> Essential Syntax Summary</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Syntax</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Check working directory</td>
+<td><code>getwd()</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>List available files</td>
+<td><code>list.files()</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="odd">
+<td>Import CSV</td>
+<td><code>read.csv("file.csv")</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Import CSV as tibble</td>
+<td><code>read_csv("file.csv")</code></td>
+<td>readr</td>
+</tr>
+<tr class="odd">
+<td>Inspect first observations</td>
+<td><code>head(df)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Inspect variable types</td>
+<td><code>str(df)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="odd">
+<td>Inspect column names</td>
+<td><code>names(df)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Compact data overview</td>
+<td><code>glimpse(df)</code></td>
+<td>dplyr</td>
+</tr>
+<tr class="odd">
+<td>Obtain preliminary summaries</td>
+<td><code>summary(df)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Find unique values</td>
+<td><code>unique(df$x)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="odd">
+<td>Frequency table</td>
+<td><code>table(df$x)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Count distinct values</td>
+<td><code>n_distinct(df$x)</code></td>
+<td>dplyr</td>
+</tr>
+<tr class="odd">
+<td>Count missing values</td>
+<td><code>sum(is.na(df$x))</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Count missing values by variable</td>
+<td><code>colSums(is.na(df))</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="odd">
+<td>Identify duplicated rows</td>
+<td><code>duplicated(df)</code></td>
+<td>Standard R</td>
+</tr>
+<tr class="even">
+<td>Remove incomplete rows</td>
+<td><code>na.omit(df)</code></td>
+<td>Standard R</td>
+</tr>
+</tbody>
+</table>
+<p>For examination revision, focus on CSV import, column names and types, initial data inspection, missing values and the ability to identify what must be transformed before proceeding to the next task.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -741,8 +2075,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/04-data-manipulation.html" class="pagination-link" aria-label="Data Manipulation">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Manipulation</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../practice/01-r-fundamentals.html" class="pagination-link" aria-label="Practice Questions (R Fundamentals)">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Practice Questions (R Fundamentals)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

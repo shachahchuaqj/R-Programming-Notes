@@ -1,1 +1,695 @@
 # Importing and Inspecting Data
+
+Before manipulating or analysing data, it is necessary to import the dataset and inspect its contents. This chapter focuses on the practical workflow of obtaining data from CSV files, verifying its structure and identifying potential data quality issues.
+
+## Working Directories and File Paths
+
+[Essential (to apply independently)]{.essential}
+
+The **working directory** is the directory relative to which R interprets file paths.
+
+| Function | Purpose |
+|---|---|
+| `getwd()` | Obtain the current working directory |
+| `list.files()` | List files in a directory |
+| `file.exists("data.csv")` | Check whether a file exists |
+| `setwd("path")` | Change the working directory |
+| `file.path("data", "data.csv")` | Construct a file path |
+
+These commands can be run in the RStudio Console.
+
+```r
+getwd()
+list.files()
+file.exists("data.csv")
+```
+
+### Absolute and Relative File Paths
+
+An absolute path specifies the complete location of a file. A relative path specifies its location relative to the working directory.
+
+```r
+# Absolute path
+df <- read.csv("/Users/username/MyProject/data/students.csv")
+
+# Relative path
+df <- read.csv("data/students.csv")
+```
+
+| Notation | Meaning |
+|---|---|
+| `.` | Current directory |
+| `..` | Parent directory |
+| `~` | Home directory |
+
+Prefer relative paths within a project, because they remain valid when the entire project is moved to another computer.
+
+### Working Directories during the Examination
+
+The mock examination requires the solution script and supplied CSV files to be in the same folder.
+
+```text
+Exam/
+  Solutions.R
+  dataset1.csv
+  dataset2.csv
+```
+
+Saving a script inside this folder does not automatically change the working directory. Before attempting the questions, verify that R can find the data files.
+
+```r
+getwd()
+list.files()
+file.exists("dataset1.csv")
+```
+
+If necessary, in RStudio, use **Session > Set Working Directory > To Source File Location** after saving the script.
+
+Then import the files using their filenames.
+
+```r
+df1 <- read.csv("dataset1.csv")
+df2 <- read.csv("dataset2.csv")
+```
+
+::: {.callout-important}
+## Reproducible Examination Scripts
+
+Do not include machine-specific paths such as `/Users/username/...` in the submitted solution.
+
+Ensure that the complete script runs in a fresh R session with its working directory set to the folder containing the datasets. It should not depend on objects that were created only in the Console.
+:::
+
+## Importing CSV Files
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 1 for read.csv()]{.exam-reference}
+
+CSV (comma-separated values) files store tabular data as text. The first line commonly contains the column names.
+
+For example, consider the following small synthetic dataset.
+
+```text
+id,date,product,Unit Price,quantity
+1,2026-01-03,Laptop,$850.00,2
+2,2026-01-05,Monitor,$250.00,3
+3,2026-02-02,Keyboard,$75.00,5
+4,2026-02-10,Laptop,NA,1
+5,2026-02-12,Monitor,"$1,250.00",2
+5,2026-02-12,Monitor,"$1,250.00",2
+```
+
+Note that commas within a text field must be quoted so that they are not interpreted as delimiters.
+
+The following hidden setup creates a temporary CSV file containing this data so that the worked examples can execute without an external dataset.
+
+```{r}
+#| include: false
+csv_file <- tempfile(fileext = ".csv")
+
+csv_text <- c(
+  "id,date,product,Unit Price,quantity",
+  "1,2026-01-03,Laptop,$850.00,2",
+  "2,2026-01-05,Monitor,$250.00,3",
+  "3,2026-02-02,Keyboard,$75.00,5",
+  "4,2026-02-10,Laptop,NA,1",
+  '5,2026-02-12,Monitor,"$1,250.00",2',
+  '5,2026-02-12,Monitor,"$1,250.00",2'
+)
+
+writeLines(csv_text, csv_file)
+```
+
+### Importing using Standard R
+
+`read.csv()` belongs to the standard `utils` package and can be used without explicitly loading an external package.
+
+```r
+df <- read.csv("dataset.csv")
+```
+
+For the worked example:
+
+```{r}
+orders <- read.csv(csv_file)
+head(orders)
+class(orders)
+```
+
+The result is a conventional data frame.
+
+#### Common Arguments
+
+| Argument | Purpose | Default |
+|---|---|---|
+| `file` | File path or URL | Required unless literal text is supplied |
+| `header` | Whether the first row contains column names | TRUE |
+| `sep` | Delimiter between fields | Comma |
+| `na.strings` | Text interpreted as missing values | "NA" |
+| `skip` | Initial lines to skip | 0 |
+| `nrows` | Maximum rows to read | -1 (no limit) |
+| `stringsAsFactors` | Convert character columns to factors | FALSE in modern R |
+| `colClasses` | Specify column types | Inferred |
+| `check.names` | Make column names syntactically valid and unique | TRUE |
+
+Usually, supplying the filename is sufficient. Consult `?read.csv` for additional arguments when necessary.
+
+A common import problem is that missing values are represented using several different strings.
+
+```r
+df <- read.csv(
+  "dataset.csv",
+  na.strings = c("", "NA", "N/A")
+)
+```
+
+### Importing using the Tidyverse
+
+[Package: readr (tidyverse)]{.package}
+
+[Important (to recognise and understand)]{.important}
+
+`read_csv()` is the tidyverse alternative to `read.csv()` and returns a tibble.
+
+```{r}
+library(tidyverse)
+```
+
+```r
+df <- read_csv("dataset.csv", show_col_types = FALSE)
+```
+
+```{r}
+orders_tb <- read_csv(csv_file, show_col_types = FALSE)
+orders_tb
+class(orders_tb)
+```
+
+The argument `show_col_types = FALSE` suppresses the printed column specification; it does not prevent column types from being inferred.
+
+| Argument | Purpose |
+|---|---|
+| `file` | File path, URL or literal data |
+| `col_names` | Use first row as names, or specify column names |
+| `col_types` | Specify the types of particular columns |
+| `na` | Text representing missing values |
+| `skip` | Initial lines to skip |
+| `n_max` | Maximum number of rows to import |
+| `show_col_types` | Show inferred column types |
+
+### Comparing read.csv() and read_csv()
+
+| Property | `read.csv()` | `read_csv()` |
+|---|---|---|
+| Package | Standard R (`utils`) | `readr` |
+| Return type | Data frame | Tibble |
+| Header argument | `header` | `col_names` |
+| Missing values argument | `na.strings` | `na` |
+| Type specification | `colClasses` | `col_types` |
+| Maximum rows | `nrows` | `n_max` |
+| Column names | May convert spaces to dots | Generally preserves names, subject to name repair |
+
+Both approaches are valid. For this module, `read.csv()` is a convenient default because the information sheet provides its syntax and it requires no additional package.
+
+#### Column Names
+
+By default, `read.csv()` may alter the column names in the original file to make them valid R names.
+
+```{r}
+names(orders)
+names(orders_tb)
+```
+
+In this example, the original name `Unit Price` becomes `Unit.Price` when imported using `read.csv()`. The tibble retains `Unit Price`.
+
+```{r}
+orders$Unit.Price
+orders_tb$`Unit Price`
+orders_tb[["Unit Price"]]
+```
+
+Alternatively, preserve the original column names in the data frame by specifying `check.names = FALSE`.
+
+```{r}
+names(read.csv(csv_file, check.names = FALSE))
+```
+
+Always inspect names before performing operations on imported columns.
+
+### Automatically Inferred Column Types
+
+Import functions infer the types of columns from their contents. This does not guarantee that the inferred type is the one required for analysis.
+
+```{r}
+str(orders)
+```
+
+The formatted price column is character rather than numeric. The date column imported by `read.csv()` is also character.
+
+| Imported variable | Potential issue | Relevant operation |
+|---|---|---|
+| Date | Stored as character | `as.Date()` |
+| Currency | Contains symbols and grouping separators | `readr::parse_number()` |
+| Percentage | Contains a percent sign | `readr::parse_number()` |
+| Identifier | Leading zeros may be lost if read as numeric | Import as character |
+| Categorical variable | Unexpected labels or spelling | `unique()`, `table()` |
+| Numeric variable | Missing values | `is.na()` |
+| Column name | Spaces or punctuation | `names()`, backticks |
+
+These transformations are covered in greater detail in Chapter 7. A short illustration is useful here.
+
+```{r}
+orders$date <- as.Date(orders$date)
+
+orders$price <- parse_number(orders$Unit.Price)
+
+str(orders)
+```
+
+`parse_number()` ignores surrounding currency symbols and the comma grouping separator under the default locale used here. If converting a percentage to a proportion, remember that `parse_number("85%")` returns 85, not 0.85.
+
+::: {.callout-note collapse="true" icon=false}
+## Explicit Column Types (Important)
+
+For identifiers, it may be necessary to preserve leading zeros.
+
+```r
+df <- read.csv(
+  "dataset.csv",
+  colClasses = c(identifier = "character")
+)
+```
+
+The readr equivalent is:
+
+```r
+df <- read_csv(
+  "dataset.csv",
+  col_types = cols(
+    identifier = col_character()
+  )
+)
+```
+
+Other readr column specifications include `col_double()`, `col_integer()`, `col_logical()`, `col_date()`, `col_factor()` and `col_skip()`.
+
+You should know why explicit types may be necessary, but need not memorise all the specifications.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## Importing from URLs and Python Comparison (Supplementary)
+
+Both functions accept suitable URLs that refer directly to data files.
+
+```r
+df <- read.csv("https://example.com/data.csv")
+```
+
+The pandas equivalent is `pd.read_csv()`. Its corresponding arguments include `na_values`, `dtype`, `skiprows` and `nrows`.
+:::
+
+## Built-in Datasets
+
+[Important (to recognise and understand)]{.important}
+
+Built-in datasets can be used for testing R functions without downloading external files.
+
+```r
+data()
+```
+
+```{r}
+data("iris")
+head(iris)
+```
+
+| Dataset | Package | Description |
+|---|---|---|
+| `iris` | datasets | Flower measurements |
+| `mtcars` | datasets | Automobile characteristics |
+| `airquality` | datasets | Air quality measurements |
+| `economics` | ggplot2 | US economic time-series data |
+| `diamonds` | ggplot2 | Diamond characteristics and prices |
+
+For an installed package, its datasets can be loaded explicitly.
+
+```{r}
+data("economics", package = "ggplot2")
+head(economics, 3)
+```
+
+Exported datasets may also be accessed using the package namespace.
+
+```{r}
+economic_data <- ggplot2::economics
+dim(economic_data)
+```
+
+The package must be installed, but need not be attached using `library()` when using `::`.
+
+## Initial Data Inspection
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 1 for head() and str()]{.exam-reference}
+
+Before writing a pipeline or applying statistical functions, determine the shape of the data, the column names and the types of the relevant variables.
+
+### Inspecting Observations and Structure
+
+| Syntax | Purpose |
+|---|---|
+| `head(df)` | First six rows by default |
+| `tail(df, 3)` | Last three rows |
+| `dim(df)` | Rows and columns |
+| `nrow(df)` | Number of observations |
+| `ncol(df)` | Number of variables |
+| `names(df)` | Column names |
+| `str(df)` | Structure, variable types and example values |
+| `View(df)` | Interactive data viewer |
+
+```{r}
+head(orders, 3)
+dim(orders)
+names(orders)
+str(orders)
+```
+
+`View()` is useful when working in the RStudio Console. It opens a viewer rather than returning a useful subset for further manipulation.
+
+```r
+View(orders)
+```
+
+### The glimpse() Function
+
+[Package: dplyr (tidyverse)]{.package}
+
+```{r}
+glimpse(orders)
+```
+
+`glimpse()` provides a compact column-oriented overview of the dataset, which is particularly useful when there are many variables.
+
+Common type abbreviations include:
+
+| Abbreviation | Meaning |
+|---|---|
+| `<dbl>` | Double |
+| `<int>` | Integer |
+| `<chr>` | Character |
+| `<lgl>` | Logical |
+| `<fct>` | Factor |
+| `<ord>` | Ordered factor |
+| `<date>` | Date |
+| `<dttm>` | Date-time |
+
+`str()` and `glimpse()` serve similar purposes. Neither should be confused with a statistical summary.
+
+### Summary Statistics
+
+```{r}
+summary(orders)
+summary(orders$price)
+```
+
+For numeric columns, `summary()` normally reports the minimum, first quartile, median, mean, third quartile, maximum and missing-value count if present.
+
+For factors, it reports counts by level. The output for other classes is class-dependent.
+
+Descriptive statistics are discussed in greater detail in Chapter 8.
+
+::: {.callout-note collapse="true" icon=false}
+## Python Comparison (Supplementary)
+
+| R | pandas |
+|---|---|
+| `head(df)` | `df.head(6)` |
+| `dim(df)` | `df.shape` |
+| `names(df)` | `df.columns` |
+| `str(df)` / `glimpse(df)` | `df.info()` |
+| `summary(df)` | `df.describe(include="all")` |
+
+These functions are approximate equivalents and do not necessarily return identical results.
+:::
+
+## Inspecting Individual Variables and Data Quality
+
+[Essential (to apply independently)]{.essential}
+
+### Unique Values and Frequencies
+
+To inspect categories actually observed in a variable:
+
+```{r}
+unique(orders$product)
+length(unique(orders$product))
+table(orders$product)
+```
+
+`unique()` returns the distinct observed values. `table()` counts the occurrences of each value or category.
+
+For factors, `levels()` represents the possible levels, including unused levels, whereas `unique()` represents the observed values.
+
+Missing values are excluded from `table()` by default. Include them using:
+
+```{r}
+table(orders$price, useNA = "ifany")
+```
+
+[Package: dplyr (tidyverse)]{.package}
+
+`n_distinct()` counts distinct values directly.
+
+```{r}
+n_distinct(orders$product)
+n_distinct(orders$price)
+n_distinct(orders$price, na.rm = TRUE)
+```
+
+A missing value is counted as a distinct value by default unless `na.rm = TRUE` is used.
+
+### Identifying Missing Values
+
+The `is.na()` function identifies missing values. Logical values can then be summed or averaged to calculate missing-value counts and proportions.
+
+```{r}
+is.na(orders$price)
+sum(is.na(orders$price))
+mean(is.na(orders$price))
+```
+
+For an entire ordinary data frame:
+
+```{r}
+sum(is.na(orders))
+colSums(is.na(orders))
+rowSums(is.na(orders))
+```
+
+| Expression | Purpose |
+|---|---|
+| `is.na(x)` | Logical mask identifying missing values |
+| `anyNA(x)` | Check whether any values are missing |
+| `sum(is.na(x))` | Number of missing values |
+| `mean(is.na(x))` | Proportion missing |
+| `colSums(is.na(df))` | Missing-value counts by column |
+| `rowSums(is.na(df))` | Missing-value counts by row |
+
+::: {.callout-warning}
+## Missingness and Conditional Indexing
+
+Do not compare values using `x == NA`. Use `is.na(x)` or `!is.na(x)`.
+
+When calculating summary statistics on vectors containing missing values, specify `na.rm = TRUE` if missing observations should be excluded.
+:::
+
+```{r}
+mean(orders$price)
+mean(orders$price, na.rm = TRUE)
+
+sum(orders$price >= 500, na.rm = TRUE)
+```
+
+#### Selecting Complete Observations
+
+The information sheet provides `na.omit()`, which removes incomplete rows from a data frame.
+
+```{r}
+complete_orders <- na.omit(orders)
+nrow(complete_orders)
+```
+
+However, a dataset with many columns may contain irrelevant missing values. If an analysis only requires the price column, it may be more appropriate to exclude rows with missing prices specifically.
+
+```{r}
+known_prices <- orders[!is.na(orders$price), ]
+nrow(known_prices)
+```
+
+The treatment of missing data, including tidyverse alternatives, is discussed in Chapter 7.
+
+### Identifying Duplicated Observations
+
+[Important (to recognise and understand)]{.important}
+
+`duplicated()` identifies elements or rows that duplicate earlier elements or rows.
+
+```{r}
+duplicated(orders)
+sum(duplicated(orders))
+orders[duplicated(orders), ]
+```
+
+It can also identify repeated values within a particular column.
+
+```{r}
+anyDuplicated(orders$id)
+n_distinct(orders$id) == nrow(orders)
+```
+
+`anyDuplicated()` returns the position of the first duplicated element, or 0 if no duplicates exist.
+
+A repeated ID or category does not necessarily mean that the whole observation is duplicated. Check what each row represents before deciding whether a duplicate is an error.
+
+The removal of duplicates using `distinct()` will be discussed in Chapter 4.
+
+## Other File Formats and Exporting Data
+
+[Supplementary (reference material)]{.supplementary}
+
+CSV is the most relevant format for the mock examination. Other formats are useful for broader R projects.
+
+| Format | Import function | Package |
+|---|---|---|
+| TSV | `read_tsv()` | readr |
+| Other delimited text | `read_delim()` | readr |
+| Excel | `read_excel()` | readxl |
+| JSON | `fromJSON()` | jsonlite |
+| RDS | `readRDS()` | Standard R |
+| RData | `load()` | Standard R |
+
+The wider tidyverse ecosystem includes readxl, but it is not automatically attached by `library(tidyverse)`. Use `library(readxl)` or `readxl::read_excel()` if the package is installed.
+
+::: {.callout-note collapse="true" icon=false}
+## Other Import Examples
+
+```r
+readr::read_tsv("data.tsv")
+readr::read_delim("data.txt", delim = ";")
+readxl::read_excel("data.xlsx", sheet = 1)
+jsonlite::fromJSON("data.json")
+readRDS("data.rds")
+load("data.RData")
+```
+
+RDS preserves a single R object, including its type and attributes. RData may store multiple objects under their original names. Unlike `readRDS()`, `load()` creates or replaces named objects in the target environment.
+:::
+
+### Exporting Data
+
+```r
+write.csv(orders, "output.csv", row.names = FALSE)
+readr::write_csv(orders, "output.csv")
+```
+
+`write.csv()` includes row names by default unless `row.names = FALSE` is specified; `write_csv()` does not export row names.
+
+To preserve the original R object, rather than only its tabular values:
+
+```r
+saveRDS(orders, "orders.rds")
+restored <- readRDS("orders.rds")
+```
+
+CSV is generally preferable for sharing tabular data across languages, whereas RDS is useful for preserving R-specific objects such as fitted statistical models.
+
+## Examination Data Import Workflow
+
+[Essential (to apply independently)]{.essential}
+
+The following template covers the typical initial steps of a practical data analysis question.
+
+```r
+library(tidyverse)
+
+# Import
+df <- read.csv("dataset.csv")
+
+# Inspect
+head(df)
+str(df)
+dim(df)
+names(df)
+
+# Check relevant variables
+summary(df)
+colSums(is.na(df))
+sum(duplicated(df))
+```
+
+Adapt this template to the task. Not every question requires every inspection command, and exploratory checks need not all be included in the submitted script.
+
+### Worked Example
+
+Return to the synthetic orders dataset. Suppose we want the total revenue associated with transactions whose prices are known.
+
+```{r}
+# Import a fresh copy.
+df <- read.csv(csv_file)
+
+# Inspect the relevant variables before converting them.
+str(df)
+head(df$Unit.Price)
+
+# Convert the formatted prices and dates.
+df$price <- parse_number(df$Unit.Price)
+df$date <- as.Date(df$date)
+
+# Calculate a new variable.
+df$revenue <- df$price * df$quantity
+
+# Verify the result.
+df[, c("id", "price", "quantity", "revenue")]
+sum(is.na(df$revenue))
+```
+
+The dataset also contains an exact duplicate. If each row is intended to represent one distinct transaction, it is reasonable to remove the repeated row before aggregating.
+
+```{r}
+df <- df[!duplicated(df), ]
+sum(df$revenue, na.rm = TRUE)
+```
+
+The total known revenue is 5,325. One transaction has an unknown price and is not included in this total. Removing the duplicate assumes it is a repeated record rather than a separate valid transaction.
+
+This illustrates a complete progression from importing and inspecting data to transforming columns, performing checks and obtaining a numerical result.
+
+```{r}
+#| include: false
+unlink(csv_file)
+```
+
+## Essential Syntax Summary
+
+| Task | Syntax | Package |
+|---|---|---|
+| Check working directory | `getwd()` | Standard R |
+| List available files | `list.files()` | Standard R |
+| Import CSV | `read.csv("file.csv")` | Standard R |
+| Import CSV as tibble | `read_csv("file.csv")` | readr |
+| Inspect first observations | `head(df)` | Standard R |
+| Inspect variable types | `str(df)` | Standard R |
+| Inspect column names | `names(df)` | Standard R |
+| Compact data overview | `glimpse(df)` | dplyr |
+| Obtain preliminary summaries | `summary(df)` | Standard R |
+| Find unique values | `unique(df$x)` | Standard R |
+| Frequency table | `table(df$x)` | Standard R |
+| Count distinct values | `n_distinct(df$x)` | dplyr |
+| Count missing values | `sum(is.na(df$x))` | Standard R |
+| Count missing values by variable | `colSums(is.na(df))` | Standard R |
+| Identify duplicated rows | `duplicated(df)` | Standard R |
+| Remove incomplete rows | `na.omit(df)` | Standard R |
+
+For examination revision, focus on CSV import, column names and types, initial data inspection, missing values and the ability to identify what must be transformed before proceeding to the next task.

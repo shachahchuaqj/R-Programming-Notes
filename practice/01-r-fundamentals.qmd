@@ -1,0 +1,199 @@
+---
+title: "Practice Questions (R Fundamentals)"
+format: html
+---
+
+# Practice Questions: R Fundamentals {.unnumbered}
+
+These questions cover Chapters 1 to 3: basic syntax and operations, data structures and indexing, and importing and inspecting data.
+
+**Total: 30 marks**
+
+::: {.callout-note icon=false}
+## Instructions
+
+- Attempt the questions in a standalone R script in RStudio.
+- Use the official R information sheet and R's built-in documentation, as permitted in the mock examination.
+- Begin with a fresh R session and ensure that your complete script executes from beginning to end.
+- Use standard R for data manipulation. External packages introduced in Chapters 1 to 3, such as readr and tibble, may be used where appropriate.
+- Do not use dplyr pipelines, grouping, joins or plotting functions for this set of questions.
+- Display the requested results and store objects under the specified names.
+- Questions within each exercise are connected. Continue using the objects you created in previous questions unless instructed otherwise.
+:::
+
+## Exercise A: Retail Transactions (18 marks)
+
+A retailer records individual sales transactions from several regions and sales channels. The file contains the following variables.
+
+| Variable | Description |
+|---|---|
+| `Transaction ID` | Transaction identifier |
+| `Date` | Date of the transaction |
+| `Region` | Region in which the sale was recorded |
+| `Channel` | Sales channel |
+| `Unit Price` | Selling price per unit in dollars |
+| `Quantity` | Number of units sold |
+| `Unit Cost` | Cost per unit in dollars |
+
+The data are synthetic. Save the CSV contents below in a plain-text file named `transactions.csv` in the same directory as your solution script, or use the supplied CSV file.
+
+::: {.callout-note collapse="true" icon=false}
+## Dataset contents
+
+```text
+Transaction ID,Date,Region,Channel,Unit Price,Quantity,Unit Cost
+1001,2026-01-03,London,Online,$85.00,4,55
+1002,2026-01-05,Manchester,Store,$120.00,2,80
+1003,2026-01-07,Leeds,Online,$49.99,6,30
+1004,2026-01-12,London,Store,"$1,250.00",1,900
+1005,2026-01-14,Edinburgh,Online,N/A,3,45
+1006,2026-01-20,Manchester,Online,$95.00,5,60
+1007,2026-01-23,Leeds,Store,$75.00,4,50
+1008,2026-01-25,London,Online,$150.00,3,100
+1008,2026-01-25,London,Online,$150.00,3,100
+1009,2026-02-01,Edinburgh,Store,$65.50,2,40
+1010,2026-02-03,London,Online,,2,70
+1011,2026-02-05,Manchester,Online,$220.00,2,160
+1012,2026-02-09,Leeds,N/A,$80.00,5,55
+1013,2026-02-10,London,Online,$60.00,5,35
+1014,2026-02-12,Manchester,Store,$310.00,1,250
+1015,2026-02-14,Edinburgh,Online,"$1,100.00",2,750
+1016,2026-02-17,London,Store,$45.00,3,28
+1016,2026-02-17,London,Store,$45.00,3,28
+```
+:::
+
+### Question 1 (2 marks)
+
+Import the CSV file into a conventional R data frame named `transactions`. Ensure that both blank fields and the string `"N/A"` are treated as missing values.
+
+### Question 2 (2 marks)
+
+Determine the number of observations and variables. Display the first four rows, the actual column names after importing the file, and the data types of the date and unit price columns.
+
+### Question 3 (3 marks)
+
+Construct two new columns without overwriting the original variables:
+
+- `sale_date`: the transaction date represented as an R Date object.
+- `price_numeric`: the selling price per unit represented as a numerical value in dollars, including values containing thousands separators.
+
+Verify that both new columns have the intended types.
+
+### Question 4 (1 mark)
+
+Display the number of missing values in each column of `transactions`.
+
+### Question 5 (2 marks)
+
+Determine how many rows are exact duplicates of earlier observations. Create a new data frame named `clean_orders` that retains only the first occurrence of each identical row.
+
+Do not discard observations simply because they contain missing values. Use `clean_orders` for all remaining questions in this exercise.
+
+### Question 6 (2 marks)
+
+Construct two new columns in `clean_orders`:
+
+- `revenue`: total revenue associated with each transaction.
+- `profit`: total profit associated with each transaction, where profit equals revenue minus total cost.
+
+Leave the results missing wherever the required unit price is missing.
+
+### Question 7 (2 marks)
+
+Create a data frame named `selected_orders` containing only transactions that meet all of the following conditions:
+
+- The sale took place in London or Manchester.
+- The sales channel was Online.
+- The selling price is known.
+
+Retain only the original transaction identifier, `sale_date` and `revenue`, in that order. Ensure that no artificial missing rows appear in the resulting data frame.
+
+### Question 8 (2 marks)
+
+Determine the number of transactions with revenue of at least 300 dollars, and calculate the percentage of transactions with known revenue that satisfy this condition.
+
+### Question 9 (1 mark)
+
+Calculate the total revenue from transactions with known prices in the deduplicated dataset.
+
+### Question 10 (1 mark)
+
+Produce a frequency table showing the number of transactions in each sales channel. Include missing sales channels as a separate category.
+
+## Exercise B: Air Quality (8 marks)
+
+Use the built-in R dataset `airquality`, which contains daily air quality measurements in New York.
+
+The relevant variables are:
+
+| Variable | Description |
+|---|---|
+| `Ozone` | Ozone concentration |
+| `Solar.R` | Solar radiation |
+| `Wind` | Wind speed in miles per hour |
+| `Temp` | Temperature in degrees Fahrenheit |
+| `Month` | Month number |
+| `Day` | Day of the month |
+
+### Question 11 (2 marks)
+
+Load the dataset, assign a copy to an object named `air`, display its dimensions, and determine the number of missing values in each of the `Ozone` and `Solar.R` columns.
+
+### Question 12 (2 marks)
+
+Create a new column called `Temp_C` containing temperature in degrees Celsius. The conversion is given by
+
+$$
+T_C = \frac{5}{9}(T_F - 32).
+$$
+
+Round the values to two decimal places when displaying the first six converted temperatures, but retain the unrounded values in `Temp_C` for subsequent calculations.
+
+### Question 13 (2 marks)
+
+Create a data frame named `hot_days` containing only observations from July and August for which:
+
+- Temperature is at least 25 degrees Celsius.
+- Ozone concentration is known.
+
+Retain only the `Month`, `Day`, `Temp_C` and `Ozone` columns, in that order.
+
+### Question 14 (2 marks)
+
+Create a named list called `hot_summary` containing the following three objects:
+
+- `observations`: the entire `hot_days` data frame.
+- `n_days`: the number of observations in `hot_days`.
+- `mean_ozone`: the mean ozone concentration in `hot_days`.
+
+Extract and display only the value of `mean_ozone` from the list.
+
+## Exercise C: Debugging (4 marks)
+
+Use the `clean_orders` data frame from Exercise A. The code below contains incorrect attempts to perform data analysis tasks. For each question, identify the error or errors and write corrected R code.
+
+### Question 15 (2 marks)
+
+The following code is intended to calculate the mean numerical selling price, excluding missing values.
+
+```r
+mean(clean_orders["price_numeric"], na.rm = TRUE)
+```
+
+Explain why the expression does not produce the intended numerical mean and correct it.
+
+### Question 16 (2 marks)
+
+The following code is intended to return all observations from London with non-missing numerical selling prices.
+
+```r
+london_orders <- clean_orders[
+  clean_orders$Region == "London" &
+  clean_orders$price_numeric != NA
+]
+```
+
+Correct both problems in the expression so that `london_orders` is a data frame containing precisely the required rows.
+
+End of practice questions.

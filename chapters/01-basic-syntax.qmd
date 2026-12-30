@@ -5,7 +5,7 @@ and data types used in R.
 
 ## Packages and libraries
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 A package is a collection of functions, datasets and
 documentation that extends the functionality of R.
@@ -15,13 +15,6 @@ documentation that extends the functionality of R.
 | `install.packages("package")` | Install a package |
 | `library(package)` | Load an installed package |
 | `package::function()` | Access a function from a specific package |
-| `help(function_name)` | Access documentation |
-| `?function_name` | Shorthand for accessing documentation |
-
-:::{.callout-tip}
-## Looking up during exam settings
-`?function_name` is useful in closed-book exam settings, and can be done in the console. 
-:::
 
 For example:
 
@@ -45,9 +38,51 @@ This is particularly useful when multiple packages contain
 functions with the same name, such as `dplyr::filter()`
 and `stats::filter()`.
 
+
+### Accessing Documentation
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 1]{.exam-reference}
+
+R provides built-in documentation for functions and packages.
+
+| Command | Purpose |
+|---|---|
+| `?mean` or `help(mean)` | Opens documentation for `mean()` |
+| `?dplyr::filter` | Opens documentation for a specific package's function |
+| `??"date"` | Searches available documentation |
+| `args(mean)` | Displays the formal arguments of a function |
+| `example(mean)` | Executes examples from the documentation |
+
+When consulting documentation, pay particular attention to:
+
+- **Usage:** The general syntax of the function.
+- **Arguments:** The purpose of each argument.
+- **Value:** The type of object returned.
+- **Examples:** Demonstrations of how the function is used.
+
+::: {.callout-tip}
+## Using Documentation during the Examination
+
+If the appropriate function is known but its syntax
+is uncertain, consult its documentation.
+
+For example, suppose that a question requires the
+creation of a histogram with intervals of width 10.
+
+```r
+?ggplot2::geom_histogram
+```
+
+The documentation identifies the `binwidth` argument,
+which can then be incorporated into the solution.
+:::
+
+
 ## Variables and assignment
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 Variables are typically assigned using the assignment
 operator `<-`.
@@ -85,7 +120,7 @@ Do not confuse the following:
 
 ## Arithmetic operators
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 | Operator | Purpose | Example | Result |
 |---|---|---|---|
@@ -127,7 +162,7 @@ round(3.14159, digits = 2)
 
 ## Relational operators
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 Relational operators compare values and return logical
 values (`TRUE` or `FALSE`).
@@ -168,14 +203,14 @@ indexing and filtering dataframes.
 
 ## Logical operators
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 Logical operators combine or modify logical conditions.
 
 | Operator | Meaning |
 |---|---|
 | `&` | Elementwise AND |
-| `\|` | Elementwise OR |
+| `|` | Elementwise OR |
 | `!` | NOT |
 | `%in%` | Membership |
 
@@ -200,7 +235,7 @@ The truth tables for AND and OR are:
 
 ### Membership operator
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 The `%in%` operator determines whether each element
 of one vector appears in another vector (similar to the logical $\in$, 
@@ -226,7 +261,7 @@ To test for non-membership, negate the condition.
 
 ## Data types
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 The main atomic data types in R are:
 
@@ -236,11 +271,16 @@ The main atomic data types in R are:
 | Integer | Integer values | `3L` | `int` |
 | Character | Text | `"Singapore"` | `str` |
 | Logical | Boolean values | `TRUE`, `FALSE` | `bool` |
-| Complex | Complex numbers | `2 + 3i` | `complex` |
-| Raw | Raw bytes | `as.raw(10)` | `bytes` |
 
 Double, integer, character and logical values are
 the most relevant for introductory data analysis.
+
+```{r}
+typeof(5)
+typeof(5L)
+typeof("5")
+typeof(TRUE)
+```
 
 ::: {.callout-note}
 Unlike in Python, ordinary numerical literals in R are
@@ -249,12 +289,37 @@ stored as doubles, even when they represent whole numbers.
 To explicitly create an integer in R, use the suffix `L`, as in `5L`.
 :::
 
+
+::: {.callout-warning}
+## Formatted Numerical Values
+
+Numerical quantities imported from external datasets
+may be represented as character strings.
+
 ```{r}
-typeof(5)
-typeof(5L)
-typeof("5")
-typeof(TRUE)
+prices <- c("$70.00", "$149.00", "$1,250.00")
 ```
+
+Direct conversion using `as.numeric()` is unsuccessful
+because the strings contain currency symbols and
+formatting characters.
+
+```{r}
+#| warning: true
+as.numeric(prices)
+```
+
+A more appropriate approach is to use `parse_number()`
+from the `readr` package.
+
+```{r}
+readr::parse_number(prices)
+```
+
+String processing and data cleaning are discussed in
+greater detail in Chapter 7.
+:::
+
 
 ### Factors
 
@@ -276,7 +341,7 @@ on data structures.
 
 ### Inspecting data types
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 | Function | Purpose |
 |---|---|
@@ -308,7 +373,7 @@ typeof(x)
 
 ### Explicit type conversion
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 | Function | Purpose |
 |---|---|
@@ -378,7 +443,7 @@ to character values.
 
 ## Special values
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 R contains several special values that represent
 missing, undefined or infinite quantities.
@@ -452,7 +517,7 @@ in the chapter on data cleaning and transformation.
 
 ## Vectorised operations
 
-[Essential (to memorise)]{.essential}
+[Essential (to apply independently)]{.essential}
 
 Many operations in R are vectorised, meaning that
 they **operate on multiple elements simultaneously**
@@ -475,6 +540,158 @@ Mathematical functions can also be vectorised.
 ```{r}
 sqrt(c(1, 4, 9, 16))
 ```
+
+
+### Vectorised Operations on Columns
+
+[Essential (to apply independently)]{.essential}
+
+Since individual numerical columns of a data frame are
+typically vectors, vectorised operations can be used to
+construct new variables without explicitly iterating
+through each observation.
+
+Consider the following dataset containing sales transactions.
+
+```{r}
+sales <- data.frame(
+  product = c("Laptop", "Monitor", "Keyboard"),
+  price = c(850, 250, 75),
+  quantity = c(2, 3, 5),
+  unit_cost = c(650, 180, 40)
+)
+
+sales
+```
+
+#### Arithmetic Operations
+
+Suppose we wish to construct a new column containing
+the total revenue associated with each transaction.
+
+```{r}
+sales$revenue <- sales$price * sales$quantity
+
+sales
+```
+
+The multiplication is performed elementwise, producing
+one revenue value for each observation.
+
+Similarly, we can calculate the total cost and profit
+associated with each transaction.
+
+```{r}
+sales$total_cost <- sales$unit_cost * sales$quantity
+
+sales$profit <- sales$revenue - sales$total_cost
+
+sales
+```
+
+We can also calculate the profit margin as a percentage
+of revenue.
+
+```{r}
+sales$profit_margin <- sales$profit / sales$revenue * 100
+
+sales
+```
+
+This assumes that revenue is non-zero for every observation.
+
+#### Applying a Constant to an Entire Column
+
+A scalar can be applied to every element of a column.
+
+For example, suppose that all products receive a
+10% discount.
+
+```{r}
+sales$discounted_price <- sales$price * 0.9
+
+sales
+```
+
+The value `0.9` is recycled across all elements of
+the price column.
+
+#### Relational and Logical Operations
+
+Vectorised comparisons can be used to construct
+logical variables.
+
+```{r}
+sales$high_value <- sales$revenue >= 500
+
+sales
+```
+
+Multiple conditions can also be combined.
+
+```{r}
+sales$selected <- sales$profit > 200 &
+                  sales$quantity >= 2
+
+sales
+```
+
+Each observation is independently evaluated against
+both conditions.
+
+#### Applying Mathematical Functions
+
+Mathematical functions such as `abs()`, `log()`
+and `round()` can also operate on entire columns.
+
+```{r}
+sales$profit_margin <- round(
+  sales$profit_margin,
+  digits = 2
+)
+
+sales
+```
+
+::: {.callout-important}
+## Vectorisation in Data Analysis
+
+When constructing a new column, it is generally
+unnecessary to use a loop to calculate the value
+for each individual observation.
+
+The general pattern is:
+
+```r
+df$new_column <- expression
+```
+
+where the expression typically involves one or more
+existing columns of the data frame.
+
+This approach will also be used extensively with
+the `mutate()` function introduced in Chapter 4.
+:::
+
+::: {.callout-note}
+## Vectorised Operations versus Aggregation
+
+Vectorised arithmetic typically returns one value
+for each observation.
+
+In contrast, aggregation functions such as `sum()`
+and `mean()` combine multiple observations into
+a single summary statistic.
+:::
+
+```{r}
+sales$price * sales$quantity
+
+sum(sales$revenue)
+
+mean(sales$profit)
+```
+
 
 ### Recycling rule
 

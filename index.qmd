@@ -27,7 +27,7 @@ The notes are divided into six parts:
 
 Commands and concepts are classified according to their importance for examination revision.
 
-### [Essential (to memorise)]{.essential}
+### [Essential (to apply independently)]{.essential}
 
 Commands, syntax and concepts that should be recalled and applied without reference to documentation.
 
@@ -97,14 +97,83 @@ mean(x)
 
 Each chapter is intended to be largely self-contained, with the necessary packages and example datasets introduced where required.
 
+
 ## Recommended approach to revision
 
-When revising a command, consider the following questions:
+The programming component of the examination assesses
+the ability to construct executable R code to solve
+practical data analysis problems.
 
-1.  What is the purpose of the command?
-2.  Which package does it belong to?
-3.  What arguments does it accept?
-4.  What type of object does it return?
-5.  How does it affect the dimensions or structure of the data?
-6.  When should it be used instead of an alternative command?
-7.  What are the common mistakes associated with its usage?
+Although the examination is closed-book, the R information
+sheet and R's built-in documentation are available.
+
+Revision should therefore emphasise the application and
+combination of commands, rather than the memorisation of
+every function and its arguments.
+
+### Core competencies
+
+For each operation, one should be able to:
+
+1. Recognise when the operation is appropriate.
+2. Identify the required package and function.
+3. Construct the relevant code independently.
+4. Understand the structure of the resulting object.
+5. Combine the operation with other commands.
+6. Verify that the output satisfies the requirements.
+7. Identify and resolve errors using R's documentation.
+
+### The development loop
+
+When solving a programming problem:
+
+1. Interpret the requirements of the question.
+2. Inspect the relevant data and variables.
+3. Identify the necessary operations.
+4. Write and execute a small segment of code.
+5. Inspect the resulting output.
+6. Correct any errors and refine the code.
+7. Repeat until the required result is obtained.
+
+Complex problems should be decomposed into smaller,
+individually testable operations.
+
+### Using the R information sheet
+
+The R information sheet provides examples of many
+commonly used operations, including data manipulation,
+grouping, aggregation, joins and visualisation.
+
+During revision, practise locating and adapting the
+relevant examples rather than simply memorising them.
+
+Particular attention should be given to useful functions
+and operations that are not explicitly covered by the
+information sheet.
+
+### Practice questions
+
+Practice questions are provided at the end of each Part.
+
+These questions primarily assess the ability to write,
+execute and debug R code in the context of practical
+data analysis problems.
+
+Where appropriate, questions are organised into connected
+tasks involving a common dataset.
+
+Worked solutions are initially collapsed and should only
+be consulted after attempting the questions independently.
+
+### Examination preparation
+
+When attempting mock examinations:
+
+- Begin with a fresh R session.
+- Use only the permitted information sheet and R documentation.
+- Write solutions in a standalone R script.
+- Execute individual sections while developing the solution.
+- Ensure that the complete script executes from beginning
+  to end without relying on previously created objects.
+- Use relative file paths when importing datasets.
+- Verify that all required packages have been loaded.

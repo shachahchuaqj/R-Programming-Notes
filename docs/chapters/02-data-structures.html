@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -148,6 +183,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Importing and Inspecting Data</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practice/01-r-fundamentals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Practice Questions (R Fundamentals)</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -162,25 +203,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/04-data-manipulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Manipulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Data Manipulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-grouping-aggregation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Grouping and Aggregation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Grouping and Aggregation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/06-combining-dataframes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Combining Dataframes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/07-data-cleaning-transformation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Cleaning and Transformation</span></span></a>
   </div>
 </li>
       </ul>
@@ -197,19 +238,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/08-descriptive-statistics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Descriptive Statistics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/09-probability-simulation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Probability and Simulation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/10-data-visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Data Visualisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -226,13 +267,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/11-hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hypothesis Testing</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/12-regression-modelling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Regression and Statistical Modelling</span></span></a>
   </div>
 </li>
       </ul>
@@ -249,13 +290,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/13-supervised-learning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Supervised Learning</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/14-dimensionality-reduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dimensionality Reduction</span></span></a>
   </div>
 </li>
       </ul>
@@ -272,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/15-general-programming.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Programming in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -305,8 +346,63 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview-of-data-structures" id="toc-overview-of-data-structures" class="nav-link active" data-scroll-target="#overview-of-data-structures"><span class="header-section-number">3.1</span> Overview of Data Structures</a></li>
+  <li><a href="#vectors" id="toc-vectors" class="nav-link" data-scroll-target="#vectors"><span class="header-section-number">3.2</span> Vectors</a>
+  <ul class="collapse">
+  <li><a href="#creating-vectors" id="toc-creating-vectors" class="nav-link" data-scroll-target="#creating-vectors"><span class="header-section-number">3.2.1</span> Creating Vectors</a></li>
+  <li><a href="#vector-indexing" id="toc-vector-indexing" class="nav-link" data-scroll-target="#vector-indexing"><span class="header-section-number">3.2.2</span> Vector Indexing</a></li>
+  <li><a href="#sequences-and-repetition" id="toc-sequences-and-repetition" class="nav-link" data-scroll-target="#sequences-and-repetition"><span class="header-section-number">3.2.3</span> Sequences and Repetition</a></li>
+  <li><a href="#named-vectors" id="toc-named-vectors" class="nav-link" data-scroll-target="#named-vectors"><span class="header-section-number">3.2.4</span> Named Vectors</a></li>
+  </ul></li>
+  <li><a href="#lists" id="toc-lists" class="nav-link" data-scroll-target="#lists"><span class="header-section-number">3.3</span> Lists</a>
+  <ul class="collapse">
+  <li><a href="#selecting-versus-extracting-elements" id="toc-selecting-versus-extracting-elements" class="nav-link" data-scroll-target="#selecting-versus-extracting-elements"><span class="header-section-number">3.3.1</span> Selecting versus Extracting Elements</a></li>
+  <li><a href="#nested-lists" id="toc-nested-lists" class="nav-link" data-scroll-target="#nested-lists"><span class="header-section-number">3.3.2</span> Nested Lists</a></li>
+  </ul></li>
+  <li><a href="#matrices" id="toc-matrices" class="nav-link" data-scroll-target="#matrices"><span class="header-section-number">3.4</span> Matrices</a>
+  <ul class="collapse">
+  <li><a href="#creating-and-combining-matrices" id="toc-creating-and-combining-matrices" class="nav-link" data-scroll-target="#creating-and-combining-matrices"><span class="header-section-number">3.4.1</span> Creating and Combining Matrices</a></li>
+  <li><a href="#matrix-indexing-and-dimensions" id="toc-matrix-indexing-and-dimensions" class="nav-link" data-scroll-target="#matrix-indexing-and-dimensions"><span class="header-section-number">3.4.2</span> Matrix Indexing and Dimensions</a></li>
+  </ul></li>
+  <li><a href="#data-frames" id="toc-data-frames" class="nav-link" data-scroll-target="#data-frames"><span class="header-section-number">3.5</span> Data Frames</a>
+  <ul class="collapse">
+  <li><a href="#creating-data-frames" id="toc-creating-data-frames" class="nav-link" data-scroll-target="#creating-data-frames"><span class="header-section-number">3.5.1</span> Creating Data Frames</a></li>
+  <li><a href="#selecting-rows-and-columns" id="toc-selecting-rows-and-columns" class="nav-link" data-scroll-target="#selecting-rows-and-columns"><span class="header-section-number">3.5.2</span> Selecting Rows and Columns</a></li>
+  <li><a href="#extracting-columns" id="toc-extracting-columns" class="nav-link" data-scroll-target="#extracting-columns"><span class="header-section-number">3.5.3</span> Extracting Columns</a></li>
+  <li><a href="#conditional-indexing" id="toc-conditional-indexing" class="nav-link" data-scroll-target="#conditional-indexing"><span class="header-section-number">3.5.4</span> Conditional Indexing</a></li>
+  <li><a href="#counting-observations-that-satisfy-conditions" id="toc-counting-observations-that-satisfy-conditions" class="nav-link" data-scroll-target="#counting-observations-that-satisfy-conditions"><span class="header-section-number">3.5.5</span> Counting Observations that Satisfy Conditions</a></li>
+  <li><a href="#adding-and-modifying-columns" id="toc-adding-and-modifying-columns" class="nav-link" data-scroll-target="#adding-and-modifying-columns"><span class="header-section-number">3.5.6</span> Adding and Modifying Columns</a></li>
+  <li><a href="#removing-columns" id="toc-removing-columns" class="nav-link" data-scroll-target="#removing-columns"><span class="header-section-number">3.5.7</span> Removing Columns</a></li>
+  </ul></li>
+  <li><a href="#tibbles" id="toc-tibbles" class="nav-link" data-scroll-target="#tibbles"><span class="header-section-number">3.6</span> Tibbles</a>
+  <ul class="collapse">
+  <li><a href="#differences-between-data-frames-and-tibbles" id="toc-differences-between-data-frames-and-tibbles" class="nav-link" data-scroll-target="#differences-between-data-frames-and-tibbles"><span class="header-section-number">3.6.1</span> Differences between Data Frames and Tibbles</a></li>
+  </ul></li>
+  <li><a href="#indexing-and-return-types" id="toc-indexing-and-return-types" class="nav-link" data-scroll-target="#indexing-and-return-types"><span class="header-section-number">3.7</span> Indexing and Return Types</a>
+  <ul class="collapse">
+  <li><a href="#data-frames-one-index-versus-two-indices" id="toc-data-frames-one-index-versus-two-indices" class="nav-link" data-scroll-target="#data-frames-one-index-versus-two-indices"><span class="header-section-number">3.7.1</span> Data Frames: One Index versus Two Indices</a></li>
+  <li><a href="#dimension-dropping" id="toc-dimension-dropping" class="nav-link" data-scroll-target="#dimension-dropping"><span class="header-section-number">3.7.2</span> Dimension Dropping</a></li>
+  <li><a href="#limitations-of-the-dollar-operator" id="toc-limitations-of-the-dollar-operator" class="nav-link" data-scroll-target="#limitations-of-the-dollar-operator"><span class="header-section-number">3.7.3</span> Limitations of the Dollar Operator</a></li>
+  <li><a href="#summary-of-return-types" id="toc-summary-of-return-types" class="nav-link" data-scroll-target="#summary-of-return-types"><span class="header-section-number">3.7.4</span> Summary of Return Types</a></li>
+  </ul></li>
+  <li><a href="#inspecting-data-structures" id="toc-inspecting-data-structures" class="nav-link" data-scroll-target="#inspecting-data-structures"><span class="header-section-number">3.8</span> Inspecting Data Structures</a>
+  <ul class="collapse">
+  <li><a href="#length-and-dimensions" id="toc-length-and-dimensions" class="nav-link" data-scroll-target="#length-and-dimensions"><span class="header-section-number">3.8.1</span> Length and Dimensions</a></li>
+  <li><a href="#class-and-structural-conversion" id="toc-class-and-structural-conversion" class="nav-link" data-scroll-target="#class-and-structural-conversion"><span class="header-section-number">3.8.2</span> Class and Structural Conversion</a></li>
+  </ul></li>
+  <li><a href="#factors" id="toc-factors" class="nav-link" data-scroll-target="#factors"><span class="header-section-number">3.9</span> Factors</a>
+  <ul class="collapse">
+  <li><a href="#ordered-factors" id="toc-ordered-factors" class="nav-link" data-scroll-target="#ordered-factors"><span class="header-section-number">3.9.1</span> Ordered Factors</a></li>
+  <li><a href="#converting-factors" id="toc-converting-factors" class="nav-link" data-scroll-target="#converting-factors"><span class="header-section-number">3.9.2</span> Converting Factors</a></li>
+  </ul></li>
+  <li><a href="#essential-syntax-summary" id="toc-essential-syntax-summary" class="nav-link" data-scroll-target="#essential-syntax-summary"><span class="header-section-number">3.10</span> Essential Syntax Summary</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -330,8 +426,1857 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>This chapter covers the data structures most commonly encountered in R, with particular emphasis on accessing, modifying and inspecting data frames.</p>
+<section id="overview-of-data-structures" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="overview-of-data-structures"><span class="header-section-number">3.1</span> Overview of Data Structures</h2>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Structure</th>
+<th>Dimensions</th>
+<th>Contents</th>
+<th>Creation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atomic vector</td>
+<td>1D</td>
+<td>Elements of the same type</td>
+<td><code>c()</code></td>
+</tr>
+<tr class="even">
+<td>List</td>
+<td>1D</td>
+<td>Objects of potentially different types and sizes</td>
+<td><code>list()</code></td>
+</tr>
+<tr class="odd">
+<td>Atomic matrix</td>
+<td>2D</td>
+<td>Elements of the same type</td>
+<td><code>matrix()</code></td>
+</tr>
+<tr class="even">
+<td>Data frame</td>
+<td>2D</td>
+<td>Columns of potentially different types</td>
+<td><code>data.frame()</code></td>
+</tr>
+<tr class="odd">
+<td>Tibble</td>
+<td>2D</td>
+<td>A modern variation of the data frame</td>
+<td><code>tibble()</code></td>
+</tr>
+<tr class="even">
+<td>Factor</td>
+<td>1D</td>
+<td>Categorical observations with defined levels</td>
+<td><code>factor()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Python Comparison
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>R</th>
+<th>Approximate Python analogue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unnamed atomic vector</td>
+<td>NumPy 1D array</td>
+</tr>
+<tr class="even">
+<td>Named atomic vector</td>
+<td>pandas Series</td>
+</tr>
+<tr class="odd">
+<td>Unnamed list</td>
+<td>Python list</td>
+</tr>
+<tr class="even">
+<td>Named list</td>
+<td>Python dictionary</td>
+</tr>
+<tr class="odd">
+<td>Atomic matrix</td>
+<td>NumPy 2D array</td>
+</tr>
+<tr class="even">
+<td>Data frame / tibble</td>
+<td>pandas DataFrame</td>
+</tr>
+<tr class="odd">
+<td>Factor</td>
+<td>pandas Categorical</td>
+</tr>
+</tbody>
+</table>
+<p>These are useful analogues, not exact equivalents. In particular, names in R are optional attributes, whereas dictionary keys in Python are required and unique.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="vectors" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="vectors"><span class="header-section-number">3.2</span> Vectors</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;1</span></p>
+<p>An <strong>atomic vector</strong> is a collection of elements of the same underlying data type. An individual value in R is itself a vector of length one.</p>
+<section id="creating-vectors" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="creating-vectors"><span class="header-section-number">3.2.1</span> Creating Vectors</h3>
+<p><code>c()</code> combines values into a vector. The resulting vector has a common underlying type.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 20 30 40 50</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="st">"UK"</span>, <span class="st">"Singapore"</span>, <span class="st">"Japan"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "UK"        "Singapore" "Japan"    </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE FALSE  TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+</div>
+<p>Combining different atomic types may cause automatic type coercion, as discussed in Chapter 1.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="dv">1</span>, <span class="cn">TRUE</span>, <span class="st">"three"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "1"     "TRUE"  "three"</code></pre>
+</div>
+</div>
+</section>
+<section id="vector-indexing" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="vector-indexing"><span class="header-section-number">3.2.2</span> Vector Indexing</h3>
+<p>R uses <strong>one-based indexing</strong>. Square brackets select a subset of a vector.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">1</span>]             <span class="co"># First element</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>]           <span class="co"># Elements 2, 3 and 4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20 30 40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>)]    <span class="co"># Specified positions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 30 50</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x[<span class="sc">-</span><span class="dv">2</span>]            <span class="co"># Exclude second element</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 30 40 50</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]      <span class="co"># Exclude second and fourth elements</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 30 50</code></pre>
+</div>
+</div>
+<p>Logical conditions can be used to <em>select elements satisfying a criterion</em>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">&gt;</span> <span class="dv">25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE FALSE  TRUE  TRUE  TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x[x <span class="sc">&gt;</span> <span class="dv">25</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 30 40 50</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x[x <span class="sc">&gt;=</span> <span class="dv">20</span> <span class="sc">&amp;</span> x <span class="sc">&lt;=</span> <span class="dv">40</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20 30 40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>x[x <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">50</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 30 50</code></pre>
+</div>
+</div>
+<p>R evaluates the condition elementwise and uses the resulting logical vector to determine which elements to retain.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Indexing Pitfalls
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>R starts indexing from 1, whereas Python starts indexing from 0.</li>
+<li><code>2:4</code> <strong>includes both endpoints</strong>, whereas in Python the right endpoint is excluded.</li>
+<li>In R, <code>x[-1]</code> <strong>excludes the first element</strong>. In Python, it selects the last element.</li>
+<li>Positive and negative indices cannot be mixed in the same index vector (except for zero).</li>
+</ul>
+</div>
+</div>
+<p>Indexing can also modify elements.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>v[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>v[v <span class="sc">&gt;</span> <span class="dv">30</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>v</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10  0 30  0</code></pre>
+</div>
+</div>
+</section>
+<section id="sequences-and-repetition" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="sequences-and-repetition"><span class="header-section-number">3.2.3</span> Sequences and Repetition</h3>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>1:5</code></td>
+<td>Consecutive integers from 1 to 5</td>
+</tr>
+<tr class="even">
+<td><code>seq(0, 10, by = 2)</code></td>
+<td>Sequence with a specified step</td>
+</tr>
+<tr class="odd">
+<td><code>seq(0, 10, length.out = 5)</code></td>
+<td>Five equally spaced values</td>
+</tr>
+<tr class="even">
+<td><code>seq_len(n)</code></td>
+<td>Sequence of length n starting at 1</td>
+</tr>
+<tr class="odd">
+<td><code>rep(x, times = 2)</code></td>
+<td>Repeat the entire vector twice</td>
+</tr>
+<tr class="even">
+<td><code>rep(x, each = 2)</code></td>
+<td>Repeat each element twice</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  0  2  4  6  8 10</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">times =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3 1 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">each =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 1 2 2 3 3</code></pre>
+</div>
+</div>
+<p><code>seq_len(nrow(df))</code> will be useful when constructing training and test datasets later in the book. Unlike <code>1:nrow(df)</code>, it <em>returns an empty sequence when the data frame has no rows</em>.</p>
+</section>
+<section id="named-vectors" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="named-vectors"><span class="header-section-number">3.2.4</span> Named Vectors</h3>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>Elements may optionally be <strong>assigned names</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Alice =</span> <span class="dv">85</span>, <span class="at">Bob =</span> <span class="dv">72</span>, <span class="at">Charlie =</span> <span class="dv">91</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>scores[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Bob 
+ 72 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>scores[<span class="st">"Bob"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Bob 
+ 72 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>scores[<span class="fu">c</span>(<span class="st">"Alice"</span>, <span class="st">"Charlie"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Alice Charlie 
+     85      91 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Alice"   "Bob"     "Charlie"</code></pre>
+</div>
+</div>
+<p>Names coexist with positional indices; they are not required to be unique. For an atomic vector, <code>x["name"]</code> retains the name, while <code>x[["name"]]</code> extracts the individual value without its name.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Additional Indexing Behaviour
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For an ordinary named atomic vector:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x[0]</code></td>
+<td>Empty vector</td>
+</tr>
+<tr class="even">
+<td><code>x[]</code></td>
+<td>All elements</td>
+</tr>
+<tr class="odd">
+<td><code>x[c(2, 2)]</code></td>
+<td>Second element twice</td>
+</tr>
+<tr class="even">
+<td><code>x[100]</code></td>
+<td>NA if the position does not exist</td>
+</tr>
+<tr class="odd">
+<td><code>x["unknown"]</code></td>
+<td>NA if the name does not exist</td>
+</tr>
+</tbody>
+</table>
+<p>These rules are for atomic vector subsetting with <code>[ ]</code>. Other objects and extraction operators may behave differently.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="lists" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="lists"><span class="header-section-number">3.3</span> Lists</h2>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>Lists store objects of potentially different types, lengths and dimensions. They are particularly relevant when statistical and machine learning functions return several different results.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>student <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"Alice"</span>,</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">marks =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">75</span>, <span class="dv">90</span>),</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">passed =</span> <span class="cn">TRUE</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>student</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$name
+[1] "Alice"
+
+$marks
+[1] 80 75 90
+
+$passed
+[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(student)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>The list has three top-level elements, even though its second element contains several values.</p>
+<section id="selecting-versus-extracting-elements" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="selecting-versus-extracting-elements"><span class="header-section-number">3.3.1</span> Selecting versus Extracting Elements</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>student[<span class="dv">2</span>]       <span class="co"># A list of one element, which is the marks vector.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$marks
+[1] 80 75 90</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>student[[<span class="dv">2</span>]]     <span class="co"># The marks vector itself</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 80 75 90</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>student<span class="sc">$</span>marks    <span class="co"># The marks vector itself</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 80 75 90</code></pre>
+</div>
+</div>
+<p><code>[ ]</code> selects a subset of the list. <code>[[ ]]</code> extracts an object contained in a list. <code>$</code> extracts an object by name.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(student<span class="sc">$</span>marks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 81.66667</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>student<span class="sc">$</span>marks[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 75</code></pre>
+</div>
+</div>
+</section>
+<section id="nested-lists" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="nested-lists"><span class="header-section-number">3.3.2</span> Nested Lists</h3>
+<p>Lists may contain other lists. This is common in model outputs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"example"</span>,</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">output =</span> <span class="fu">list</span>(</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">predictions =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>),</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">rmse =</span> <span class="fl">2.5</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>output<span class="sc">$</span>predictions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 15 20</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>result[[<span class="st">"output"</span>]][[<span class="st">"rmse"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.5</code></pre>
+</div>
+</div>
+<p>The same principles will be used to access regression, random forest and PCA results in later chapters.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Modifying Lists (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>student<span class="sc">$</span>year <span class="ot">&lt;-</span> <span class="dv">2027</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>student<span class="sc">$</span>name <span class="ot">&lt;-</span> <span class="st">"Bob"</span></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>student<span class="sc">$</span>year <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>student</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$name
+[1] "Bob"
+
+$marks
+[1] 80 75 90
+
+$passed
+[1] TRUE</code></pre>
+</div>
+</div>
+<p>Assigning NULL using <code>$</code> or <code>[[ ]]</code> removes a list element. To retain an element whose value is NULL, use an assignment such as <code>student["year"] &lt;- list(NULL)</code>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="matrices" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="matrices"><span class="header-section-number">3.4</span> Matrices</h2>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>An ordinary atomic matrix is a two-dimensional array whose elements share an underlying data type.</p>
+<section id="creating-and-combining-matrices" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="creating-and-combining-matrices"><span class="header-section-number">3.4.1</span> Creating and Combining Matrices</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>A</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">matrix</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2] [,3]
+[1,]    1    2    3
+[2,]    4    5    6</code></pre>
+</div>
+</div>
+<p>R fills matrices column-wise by default. <code>byrow = TRUE</code> fills them row-wise instead.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(u, v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  [,1] [,2] [,3]
+u    1    2    3
+v    4    5    6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(u, v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     u v
+[1,] 1 4
+[2,] 2 5
+[3,] 3 6</code></pre>
+</div>
+</div>
+</section>
+<section id="matrix-indexing-and-dimensions" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="matrix-indexing-and-dimensions"><span class="header-section-number">3.4.2</span> Matrix Indexing and Dimensions</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>A[<span class="dv">2</span>, <span class="dv">3</span>]             <span class="co"># Element in row 2, column 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>A[<span class="dv">1</span>, ]              <span class="co"># First row as a vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 3 5</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>A[, <span class="dv">2</span>]              <span class="co"># Second column as a vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>A[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]            <span class="co"># Second and third columns</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1] [,2]
+[1,]    3    5
+[2,]    4    6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>A[, <span class="dv">2</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>] <span class="co"># Preserve matrix dimensions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     [,1]
+[1,]    3
+[2,]    4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+</div>
+<p>A single index, such as <code>A[2]</code>, selects an element in column-major order rather than an entire row or column.</p>
+<p>Unlike data frames, <code>length(A)</code> returns the total number of matrix elements.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Matrix Operations (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>A + B</code></td>
+<td>Elementwise addition</td>
+</tr>
+<tr class="even">
+<td><code>A * B</code></td>
+<td>Elementwise multiplication</td>
+</tr>
+<tr class="odd">
+<td><code>A %*% B</code></td>
+<td>Matrix multiplication (compatible dimensions)</td>
+</tr>
+<tr class="even">
+<td><code>t(A)</code></td>
+<td>Transpose</td>
+</tr>
+<tr class="odd">
+<td><code>diag(A)</code></td>
+<td>Extract diagonal of a matrix</td>
+</tr>
+<tr class="even">
+<td><code>diag(n)</code></td>
+<td>Construct an n by n identity matrix</td>
+</tr>
+<tr class="odd">
+<td><code>solve(A)</code></td>
+<td>Inverse of a nonsingular square matrix</td>
+</tr>
+<tr class="even">
+<td><code>solve(A, b)</code></td>
+<td>Solve a linear system</td>
+</tr>
+<tr class="odd">
+<td><code>det(A)</code></td>
+<td>Determinant of a square matrix</td>
+</tr>
+</tbody>
+</table>
+<p>The Python NumPy equivalents of elementwise and matrix multiplication are <code>*</code> and <code>@</code>, respectively.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="data-frames" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="data-frames"><span class="header-section-number">3.5</span> Data Frames</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p><span class="exam-reference">Information sheet: p.&nbsp;1 for creation and indexing; p.&nbsp;2 for column extraction</span></p>
+<p>A <strong>data frame</strong> is a list of columns arranged in a two-dimensional tabular structure. Each column has the same number of observations, but different columns may have different data types.</p>
+<p>In a typical tidy dataset, each row represents an observation and each column represents a variable.</p>
+<section id="creating-data-frames" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="creating-data-frames"><span class="header-section-number">3.5.1</span> Creating Data Frames</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">product =</span> <span class="fu">c</span>(<span class="st">"Laptop"</span>, <span class="st">"Monitor"</span>, <span class="st">"Keyboard"</span>, <span class="st">"Laptop"</span>, <span class="st">"Monitor"</span>),</span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">price =</span> <span class="fu">c</span>(<span class="dv">850</span>, <span class="dv">250</span>, <span class="dv">75</span>, <span class="dv">900</span>, <span class="cn">NA</span>),</span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">quantity =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">unit_cost =</span> <span class="fu">c</span>(<span class="dv">650</span>, <span class="dv">180</span>, <span class="dv">40</span>, <span class="dv">650</span>, <span class="dv">180</span>)</span>
+<span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb91-8"><a href="#cb91-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-9"><a href="#cb91-9" aria-hidden="true" tabindex="-1"></a>sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id  product price quantity unit_cost
+1  1   Laptop   850        2       650
+2  2  Monitor   250        3       180
+3  3 Keyboard    75        5        40
+4  4   Laptop   900        1       650
+5  5  Monitor    NA        2       180</code></pre>
+</div>
+</div>
+<p>Data frames will usually be imported from CSV files in the examination, rather than created manually. However, small manually created data frames are useful when testing an operation.</p>
+</section>
+<section id="selecting-rows-and-columns" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="selecting-rows-and-columns"><span class="header-section-number">3.5.2</span> Selecting Rows and Columns</h3>
+<p>The general syntax for two-dimensional indexing is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>df[rows, columns]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>An omitted index <em>selects all rows or all columns along that dimension</em>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="dv">2</span>, ]                  <span class="co"># Second observation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id product price quantity unit_cost
+2  2 Monitor   250        3       180</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]                <span class="co"># First three observations</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id  product price quantity unit_cost
+1  1   Laptop   850        2       650
+2  2  Monitor   250        3       180
+3  3 Keyboard    75        5        40</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>sales[, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]                <span class="co"># Columns 2 and 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   product price
+1   Laptop   850
+2  Monitor   250
+3 Keyboard    75
+4   Laptop   900
+5  Monitor    NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="dv">2</span>, <span class="dv">3</span>]                 <span class="co"># Price of second observation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 250</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="sc">-</span><span class="dv">1</span>, ]                 <span class="co"># All but first observation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id  product price quantity unit_cost
+2  2  Monitor   250        3       180
+3  3 Keyboard    75        5        40
+4  4   Laptop   900        1       650
+5  5  Monitor    NA        2       180</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>sales[, <span class="fu">c</span>(<span class="st">"product"</span>, <span class="st">"price"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   product price
+1   Laptop   850
+2  Monitor   250
+3 Keyboard    75
+4   Laptop   900
+5  Monitor    NA</code></pre>
+</div>
+</div>
+<p>Similar to a pandas dataframe in Python, a single index without a comma selects columns, because a data frame is also a list of columns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   product
+1   Laptop
+2  Monitor
+3 Keyboard
+4   Laptop
+5  Monitor</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="st">"product"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   product
+1   Laptop
+2  Monitor
+3 Keyboard
+4   Laptop
+5  Monitor</code></pre>
+</div>
+</div>
+<p>These return one-column data frames, not rows.</p>
+</section>
+<section id="extracting-columns" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="extracting-columns"><span class="header-section-number">3.5.3</span> Extracting Columns</h3>
+<p>For calculations on individual numerical variables, extract the column as a vector using <code>$</code> or <code>[[ ]]</code>. For example, the following three expressions extract the same column.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>price</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 850 250  75 900  NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>sales[[<span class="st">"price"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 850 250  75 900  NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>sales[[<span class="dv">3</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 850 250  75 900  NA</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sales<span class="sc">$</span>price, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 518.75</code></pre>
+</div>
+</div>
+<p>A column name containing spaces or punctuation can be <em>referenced using backticks or a character index</em>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>example_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Unit Price"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>),</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>example_df<span class="sc">$</span><span class="st">`</span><span class="at">Unit Price</span><span class="st">`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 20</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>example_df[[<span class="st">"Unit Price"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 20</code></pre>
+</div>
+</div>
+<p>Chapter 3 explains why imported column names may differ from their names in the original file.</p>
+</section>
+<section id="conditional-indexing" class="level3" data-number="3.5.4">
+<h3 data-number="3.5.4" class="anchored" data-anchor-id="conditional-indexing"><span class="header-section-number">3.5.4</span> Conditional Indexing</h3>
+<p>A logical condition determines which observations to retain.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>condition <span class="ot">&lt;-</span> sales<span class="sc">$</span>product <span class="sc">==</span> <span class="st">"Laptop"</span></span>
+<span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>condition</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE FALSE FALSE  TRUE FALSE</code></pre>
+</div>
+</div>
+<p>As with vectors, only certain rows or columns which satisfy a given condition can be extracted through conditional indexing. In this case, <code>condition</code> is a vector of booleans.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>sales[condition, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id product price quantity unit_cost
+1  1  Laptop   850        2       650
+4  4  Laptop   900        1       650</code></pre>
+</div>
+</div>
+<p>Multiple conditions can be combined.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>sales[sales<span class="sc">$</span>product <span class="sc">==</span> <span class="st">"Laptop"</span> <span class="sc">&amp;</span> sales<span class="sc">$</span>quantity <span class="sc">&gt;=</span> <span class="dv">2</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id product price quantity unit_cost
+1  1  Laptop   850        2       650</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>sales[sales<span class="sc">$</span>product <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Laptop"</span>, <span class="st">"Monitor"</span>), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id product price quantity unit_cost
+1  1  Laptop   850        2       650
+2  2 Monitor   250        3       180
+4  4  Laptop   900        1       650
+5  5 Monitor    NA        2       180</code></pre>
+</div>
+</div>
+<p>Rows and columns can be selected simultaneously.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>sales[sales<span class="sc">$</span>quantity <span class="sc">&gt;=</span> <span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"product"</span>, <span class="st">"quantity"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   product quantity
+2  Monitor        3
+3 Keyboard        5</code></pre>
+</div>
+</div>
+<section id="handling-missing-values-in-conditions" class="level4" data-number="3.5.4.1">
+<h4 data-number="3.5.4.1" class="anchored" data-anchor-id="handling-missing-values-in-conditions"><span class="header-section-number">3.5.4.1</span> Handling Missing Values in Conditions</h4>
+<p>A condition involving a missing value may itself evaluate to NA.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>price <span class="sc">&gt;</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE  TRUE FALSE  TRUE    NA</code></pre>
+</div>
+</div>
+<p>Base R indexing with an NA in a logical row index may produce an NA row. To retain only rows with a known price above 100, explicitly exclude missing values. In the example below, we use <code>!is.na()</code> to extract non-NA values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb134"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a>known_expensive <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(sales<span class="sc">$</span>price) <span class="sc">&amp;</span> sales<span class="sc">$</span>price <span class="sc">&gt;</span> <span class="dv">100</span></span>
+<span id="cb134-2"><a href="#cb134-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-3"><a href="#cb134-3" aria-hidden="true" tabindex="-1"></a>sales[known_expensive, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id product price quantity unit_cost
+1  1  Laptop   850        2       650
+2  2 Monitor   250        3       180
+4  4  Laptop   900        1       650</code></pre>
+</div>
+</div>
+<p>Chapter 4 introduces <code>dplyr::filter()</code>, which retains only rows where its condition evaluates to TRUE.</p>
+</section>
+</section>
+<section id="counting-observations-that-satisfy-conditions" class="level3" data-number="3.5.5">
+<h3 data-number="3.5.5" class="anchored" data-anchor-id="counting-observations-that-satisfy-conditions"><span class="header-section-number">3.5.5</span> Counting Observations that Satisfy Conditions</h3>
+<p>Logical vectors are useful not only for selecting rows but also for calculating counts and proportions. Here we use the fact that in R, <code>TRUE</code> is converted to the numerical value 1, and <code>FALSE</code> is converted to 0 when performing arithmetic.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>condition <span class="ot">&lt;-</span> sales<span class="sc">$</span>product <span class="sc">==</span> <span class="st">"Laptop"</span> <span class="sc">&amp;</span> sales<span class="sc">$</span>quantity <span class="sc">&gt;=</span> <span class="dv">1</span></span>
+<span id="cb136-2"><a href="#cb136-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb136-3"><a href="#cb136-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(sales[condition, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a><span class="fu">any</span>(condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb144"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Select matching observations</td>
+<td><code>df[condition, ]</code></td>
+</tr>
+<tr class="even">
+<td>Count matching observations</td>
+<td><code>sum(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Count rows of a subset</td>
+<td><code>nrow(subset_df)</code></td>
+</tr>
+<tr class="even">
+<td>Proportion of known conditions that are TRUE</td>
+<td><code>mean(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>At least one condition is TRUE</td>
+<td><code>any(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>All non-missing conditions are TRUE</td>
+<td><code>all(condition, na.rm = TRUE)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first expression assumes that the condition contains no NA values or that they have been dealt with. When calculating a proportion, consider whether missing observations should be excluded from the denominator.</p>
+</section>
+<section id="adding-and-modifying-columns" class="level3" data-number="3.5.6">
+<h3 data-number="3.5.6" class="anchored" data-anchor-id="adding-and-modifying-columns"><span class="header-section-number">3.5.6</span> Adding and Modifying Columns</h3>
+<p>A common pattern in data analysis is to extract one or more columns, transform their values and assign the results to a new column.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb146"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>revenue <span class="ot">&lt;-</span> sales<span class="sc">$</span>price <span class="sc">*</span> sales<span class="sc">$</span>quantity</span>
+<span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>profit <span class="ot">&lt;-</span> (sales<span class="sc">$</span>price <span class="sc">-</span> sales<span class="sc">$</span>unit_cost) <span class="sc">*</span> sales<span class="sc">$</span>quantity</span>
+<span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>bulk_order <span class="ot">&lt;-</span> sales<span class="sc">$</span>quantity <span class="sc">&gt;=</span> <span class="dv">3</span></span>
+<span id="cb146-4"><a href="#cb146-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb146-5"><a href="#cb146-5" aria-hidden="true" tabindex="-1"></a>sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id  product price quantity unit_cost revenue profit bulk_order
+1  1   Laptop   850        2       650    1700    400      FALSE
+2  2  Monitor   250        3       180     750    210       TRUE
+3  3 Keyboard    75        5        40     375    175       TRUE
+4  4   Laptop   900        1       650     900    250      FALSE
+5  5  Monitor    NA        2       180      NA     NA      FALSE</code></pre>
+</div>
+</div>
+<p>These operations are vectorised, as discussed in Chapter 1. No loop is required.</p>
+<p>Existing columns can also be modified in place.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb148"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb148-1"><a href="#cb148-1" aria-hidden="true" tabindex="-1"></a>sales[<span class="dv">2</span>, <span class="st">"quantity"</span>] <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb148-2"><a href="#cb148-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb148-3"><a href="#cb148-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Recalculate dependent columns after modifying the data.</span></span>
+<span id="cb148-4"><a href="#cb148-4" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>revenue <span class="ot">&lt;-</span> sales<span class="sc">$</span>price <span class="sc">*</span> sales<span class="sc">$</span>quantity</span>
+<span id="cb148-5"><a href="#cb148-5" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>profit <span class="ot">&lt;-</span> (sales<span class="sc">$</span>price <span class="sc">-</span> sales<span class="sc">$</span>unit_cost) <span class="sc">*</span> sales<span class="sc">$</span>quantity</span>
+<span id="cb148-6"><a href="#cb148-6" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>bulk_order <span class="ot">&lt;-</span> sales<span class="sc">$</span>quantity <span class="sc">&gt;=</span> <span class="dv">3</span></span>
+<span id="cb148-7"><a href="#cb148-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb148-8"><a href="#cb148-8" aria-hidden="true" tabindex="-1"></a>sales</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id  product price quantity unit_cost revenue profit bulk_order
+1  1   Laptop   850        2       650    1700    400      FALSE
+2  2  Monitor   250        4       180    1000    280       TRUE
+3  3 Keyboard    75        5        40     375    175       TRUE
+4  4   Laptop   900        1       650     900    250      FALSE
+5  5  Monitor    NA        2       180      NA     NA      FALSE</code></pre>
+</div>
+</div>
+<p>The same column-assignment pattern can be used for type conversion or for constructing identifiers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a>records <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb150-2"><a href="#cb150-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">c</span>(<span class="st">"2026-01-03"</span>, <span class="st">"2026-02-05"</span>),</span>
+<span id="cb150-3"><a href="#cb150-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">year =</span> <span class="fu">c</span>(<span class="dv">2026</span>, <span class="dv">2026</span>),</span>
+<span id="cb150-4"><a href="#cb150-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">month =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb150-5"><a href="#cb150-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb150-6"><a href="#cb150-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb150-7"><a href="#cb150-7" aria-hidden="true" tabindex="-1"></a>records<span class="sc">$</span>date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(records<span class="sc">$</span>date)</span>
+<span id="cb150-8"><a href="#cb150-8" aria-hidden="true" tabindex="-1"></a>records<span class="sc">$</span>key <span class="ot">&lt;-</span> <span class="fu">paste</span>(records<span class="sc">$</span>year, records<span class="sc">$</span>month, <span class="at">sep =</span> <span class="st">"-"</span>)</span>
+<span id="cb150-9"><a href="#cb150-9" aria-hidden="true" tabindex="-1"></a>records</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        date year month    key
+1 2026-01-03 2026     1 2026-1
+2 2026-02-05 2026     2 2026-2</code></pre>
+</div>
+</div>
+<p>The details of date manipulation and string processing are covered in Chapter 7.</p>
+</section>
+<section id="removing-columns" class="level3" data-number="3.5.7">
+<h3 data-number="3.5.7" class="anchored" data-anchor-id="removing-columns"><span class="header-section-number">3.5.7</span> Removing Columns</h3>
+<p>Negative indexing produces a subset without changing the original object unless the result is assigned.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb152"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb152-1"><a href="#cb152-1" aria-hidden="true" tabindex="-1"></a>sales[, <span class="sc">-</span><span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   product price quantity unit_cost revenue profit bulk_order
+1   Laptop   850        2       650    1700    400      FALSE
+2  Monitor   250        4       180    1000    280       TRUE
+3 Keyboard    75        5        40     375    175       TRUE
+4   Laptop   900        1       650     900    250      FALSE
+5  Monitor    NA        2       180      NA     NA      FALSE</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Assigning NULL to a column removes it from the data frame.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb154"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb154-1"><a href="#cb154-1" aria-hidden="true" tabindex="-1"></a>sales<span class="sc">$</span>bulk_order <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb154-2"><a href="#cb154-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(sales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"        "product"   "price"     "quantity"  "unit_cost" "revenue"  
+[7] "profit"   </code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Assignment is Required
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An expression such as <code>sales[, -1]</code> returns a modified data frame. It does not permanently update <code>sales</code> unless the result is assigned.</p>
+<p>This principle also applies to most data manipulation functions introduced in the next part of the book.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Python Comparison
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The closest analogue is a pandas DataFrame. Python below assumes <code>import pandas as pd</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th>R</th>
+<th>Python (pandas)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create table</td>
+<td><code>data.frame()</code></td>
+<td><code>pd.DataFrame()</code></td>
+</tr>
+<tr class="even">
+<td>Select first row as table</td>
+<td><code>df[1, ]</code></td>
+<td><code>df.iloc[[0]]</code></td>
+</tr>
+<tr class="odd">
+<td>Select named column as table</td>
+<td><code>df["price"]</code></td>
+<td><code>df[["price"]]</code></td>
+</tr>
+<tr class="even">
+<td>Extract named column</td>
+<td><code>df$price</code></td>
+<td><code>df["price"]</code></td>
+</tr>
+<tr class="odd">
+<td>Conditional row selection</td>
+<td><code>df[df$price &gt; 100, ]</code></td>
+<td><code>df[df["price"] &gt; 100]</code></td>
+</tr>
+<tr class="even">
+<td>Create a column</td>
+<td><code>df$new &lt;- values</code></td>
+<td><code>df["new"] = values</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pandas explicitly distinguishes label-based indexing (<code>.loc</code>) and position-based indexing (<code>.iloc</code>). Note that their missing-value behaviour and return types are not always identical to R’s.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="tibbles" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="tibbles"><span class="header-section-number">3.6</span> Tibbles</h2>
+<p><span class="package">Package: tibble (tidyverse)</span></p>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>A tibble is a variation of the conventional data frame used extensively in the tidyverse. In particular, importing data with <code>read_csv()</code> produces a tibble.</p>
+<p>To use tibble functions, load the package directly or load the tidyverse collection.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb156"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb156-1"><a href="#cb156-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb157"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb157-1"><a href="#cb157-1" aria-hidden="true" tabindex="-1"></a>tb <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb157-2"><a href="#cb157-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">product =</span> <span class="fu">c</span>(<span class="st">"Laptop"</span>, <span class="st">"Monitor"</span>),</span>
+<span id="cb157-3"><a href="#cb157-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">price =</span> <span class="fu">c</span>(<span class="dv">850</span>, <span class="dv">250</span>)</span>
+<span id="cb157-4"><a href="#cb157-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb157-5"><a href="#cb157-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb157-6"><a href="#cb157-6" aria-hidden="true" tabindex="-1"></a>tb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  product price
+  &lt;chr&gt;   &lt;dbl&gt;
+1 Laptop    850
+2 Monitor   250</code></pre>
+</div>
+</div>
+<p>An existing data frame can be converted to a tibble, and vice versa.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb159"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1" aria-hidden="true" tabindex="-1"></a>tb <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(sales)</span>
+<span id="cb159-2"><a href="#cb159-2" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(tb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  id  product price quantity unit_cost revenue profit
+1  1   Laptop   850        2       650    1700    400
+2  2  Monitor   250        4       180    1000    280
+3  3 Keyboard    75        5        40     375    175
+4  4   Laptop   900        1       650     900    250
+5  5  Monitor    NA        2       180      NA     NA</code></pre>
+</div>
+</div>
+<section id="differences-between-data-frames-and-tibbles" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="differences-between-data-frames-and-tibbles"><span class="header-section-number">3.6.1</span> Differences between Data Frames and Tibbles</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Data frame</th>
+<th>Tibble</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Creation</td>
+<td><code>data.frame()</code></td>
+<td><code>tibble()</code></td>
+</tr>
+<tr class="even">
+<td>Printing</td>
+<td>Conventional table</td>
+<td>Compact with column types</td>
+</tr>
+<tr class="odd">
+<td>Single-column <code>[, ]</code></td>
+<td>Usually returns the column vector</td>
+<td>Returns a tibble by default</td>
+</tr>
+<tr class="even">
+<td>Partial matching with <code>$</code></td>
+<td>Possible</td>
+<td>Not supported</td>
+</tr>
+<tr class="odd">
+<td>Recycling during creation</td>
+<td>Compatible shorter vectors</td>
+<td>Generally only length-one vectors</td>
+</tr>
+<tr class="even">
+<td>Row names</td>
+<td>Supported</td>
+<td>Generally avoided</td>
+</tr>
+<tr class="odd">
+<td>Non-syntactic column names</td>
+<td>Usually modified during creation</td>
+<td>Preserved by default</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb161"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb161-1"><a href="#cb161-1" aria-hidden="true" tabindex="-1"></a>sales[, <span class="st">"price"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 850 250  75 900  NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb163"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb163-1"><a href="#cb163-1" aria-hidden="true" tabindex="-1"></a>tb[, <span class="st">"price"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 1
+  price
+  &lt;dbl&gt;
+1   850
+2   250
+3    75
+4   900
+5    NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb165"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb165-1"><a href="#cb165-1" aria-hidden="true" tabindex="-1"></a>tb<span class="sc">$</span>price</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 850 250  75 900  NA</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb167"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href="#cb167-1" aria-hidden="true" tabindex="-1"></a>tb[[<span class="st">"price"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 850 250  75 900  NA</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Practical Implication
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For both data frames and tibbles, use <code>$</code> or <code>[[ ]]</code> when you need the column itself and use <code>[ ]</code> with appropriate indices when you need a tabular subset.</p>
+<p>Be particularly careful when moving between <code>read.csv()</code> and <code>read_csv()</code> because they return different classes.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="indexing-and-return-types" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="indexing-and-return-types"><span class="header-section-number">3.7</span> Indexing and Return Types</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The important distinction is between selecting a <strong>subset of a container</strong> and extracting the <strong>object inside a container</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Operator</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>[ ]</code></td>
+<td>Select one or more elements or a tabular subset</td>
+</tr>
+<tr class="even">
+<td><code>[[ ]]</code></td>
+<td>Extract an individual object</td>
+</tr>
+<tr class="odd">
+<td><code>$</code></td>
+<td>Extract an individual named object from a list-like object</td>
+</tr>
+</tbody>
+</table>
+<p>For an ordinary list, <code>x[1]</code> returns a list containing the first element, while <code>x[[1]]</code> returns the first element itself. The same distinction applies to one-dimensional subsetting of a data frame.</p>
+<section id="data-frames-one-index-versus-two-indices" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="data-frames-one-index-versus-two-indices"><span class="header-section-number">3.7.1</span> Data Frames: One Index versus Two Indices</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb169"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href="#cb169-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb169-2"><a href="#cb169-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>),</span>
+<span id="cb169-3"><a href="#cb169-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">20</span>, <span class="dv">18</span>),</span>
+<span id="cb169-4"><a href="#cb169-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">score =</span> <span class="fu">c</span>(<span class="dv">85</span>, <span class="dv">72</span>, <span class="dv">91</span>)</span>
+<span id="cb169-5"><a href="#cb169-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb169-6"><a href="#cb169-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb169-7"><a href="#cb169-7" aria-hidden="true" tabindex="-1"></a>df[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  age
+1  19
+2  20
+3  18</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb171"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb171-1"><a href="#cb171-1" aria-hidden="true" tabindex="-1"></a>df[<span class="dv">2</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  name age score
+2  Bob  20    72</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb173"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb173-1"><a href="#cb173-1" aria-hidden="true" tabindex="-1"></a>df[, <span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19 20 18</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb175"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb175-1"><a href="#cb175-1" aria-hidden="true" tabindex="-1"></a>df[[<span class="dv">2</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19 20 18</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Meaning</th>
+<th>Result in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>df[2]</code></td>
+<td>Select second column as a table</td>
+<td>3 by 1 data frame</td>
+</tr>
+<tr class="even">
+<td><code>df[2, ]</code></td>
+<td>Select second row</td>
+<td>1 by 3 data frame</td>
+</tr>
+<tr class="odd">
+<td><code>df[, 2]</code></td>
+<td>Select second column</td>
+<td>Numeric vector of length 3</td>
+</tr>
+<tr class="even">
+<td><code>df[[2]]</code></td>
+<td>Extract second column</td>
+<td>Numeric vector of length 3</td>
+</tr>
+<tr class="odd">
+<td><code>df[2, 2]</code></td>
+<td>Select individual value</td>
+<td>Numeric vector of length 1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dimension-dropping" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="dimension-dropping"><span class="header-section-number">3.7.2</span> Dimension Dropping</h3>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>R may simplify the result of two-dimensional subsetting if only one row or column is selected.</p>
+<p>For matrices, a single row or column is normally simplified to a vector. For conventional data frames, selecting a single column normally returns the column itself, whereas selecting a single row with multiple columns returns a data frame.</p>
+<p>To prevent this simplification, use <code>drop = FALSE</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb177"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb177-1"><a href="#cb177-1" aria-hidden="true" tabindex="-1"></a>df[, <span class="st">"age"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19 20 18</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb179-1"><a href="#cb179-1" aria-hidden="true" tabindex="-1"></a>df[, <span class="st">"age"</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  age
+1  19
+2  20
+3  18</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb181"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb181-1"><a href="#cb181-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(df[, <span class="st">"age"</span>, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3 1</code></pre>
+</div>
+</div>
+<p>Tibbles preserve their tabular structure by default when subsetted using <code>[ ]</code>.</p>
+</section>
+<section id="limitations-of-the-dollar-operator" class="level3" data-number="3.7.3">
+<h3 data-number="3.7.3" class="anchored" data-anchor-id="limitations-of-the-dollar-operator"><span class="header-section-number">3.7.3</span> Limitations of the Dollar Operator</h3>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>The <code>$</code> operator cannot be used with ordinary atomic vectors, even when those vectors have names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb183-1"><a href="#cb183-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="dv">10</span>, <span class="at">b =</span> <span class="dv">20</span>)</span>
+<span id="cb183-2"><a href="#cb183-2" aria-hidden="true" tabindex="-1"></a>v[[<span class="st">"a"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+</div>
+<p>The following expression produces an error.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb185"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb185-1"><a href="#cb185-1" aria-hidden="true" tabindex="-1"></a>v<span class="sc">$</span>a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Also, <code>$</code> interprets the name after it literally. When a column name is stored in a variable, use <code>[[ ]]</code> instead.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb186"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb186-1"><a href="#cb186-1" aria-hidden="true" tabindex="-1"></a>key <span class="ot">&lt;-</span> <span class="st">"age"</span></span>
+<span id="cb186-2"><a href="#cb186-2" aria-hidden="true" tabindex="-1"></a>df[[key]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 19 20 18</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb188"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb188-1"><a href="#cb188-1" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>key</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NULL</code></pre>
+</div>
+</div>
+<p>The latter expression searches for a column named “key”, which does not exist here.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Partial Name Matching (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ordinary lists and data frames may allow unique partial name matching with <code>$</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb190"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb190-1"><a href="#cb190-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">population =</span> <span class="dv">1000</span>)</span>
+<span id="cb190-2"><a href="#cb190-2" aria-hidden="true" tabindex="-1"></a>x<span class="sc">$</span>pop</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1000</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb192"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb192-1"><a href="#cb192-1" aria-hidden="true" tabindex="-1"></a>x[[<span class="st">"pop"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NULL</code></pre>
+</div>
+</div>
+<p>Prefer exact names. Tibbles do not use partial matching with <code>$</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary-of-return-types" class="level3" data-number="3.7.4">
+<h3 data-number="3.7.4" class="anchored" data-anchor-id="summary-of-return-types"><span class="header-section-number">3.7.4</span> Summary of Return Types</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Atomic vector</th>
+<th>List</th>
+<th>Matrix</th>
+<th>Data frame</th>
+<th>Tibble</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x[1]</code></td>
+<td><strong>Vector</strong></td>
+<td>List</td>
+<td>Vector</td>
+<td><strong>Data frame</strong></td>
+<td>Tibble</td>
+</tr>
+<tr class="even">
+<td><code>x[[1]]</code></td>
+<td><strong>Single value</strong></td>
+<td>Contained object</td>
+<td>Single value</td>
+<td><strong>Column</strong></td>
+<td>Column</td>
+</tr>
+<tr class="odd">
+<td><code>x$name</code></td>
+<td>Invalid</td>
+<td>Named object</td>
+<td>Invalid</td>
+<td>Column</td>
+<td>Column</td>
+</tr>
+<tr class="even">
+<td><code>x[1, ]</code></td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Vector</td>
+<td>Data frame</td>
+<td>Tibble</td>
+</tr>
+<tr class="odd">
+<td><code>x[, 1]</code></td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Vector</td>
+<td>Usually vector</td>
+<td>Tibble</td>
+</tr>
+<tr class="even">
+<td><code>x[1, 1]</code></td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Single value</td>
+<td>Usually single value</td>
+<td>Tibble</td>
+</tr>
+<tr class="odd">
+<td><code>x[, 1, drop = FALSE]</code></td>
+<td>Invalid</td>
+<td>Invalid</td>
+<td>Matrix</td>
+<td>Data frame</td>
+<td>Tibble</td>
+</tr>
+</tbody>
+</table>
+<p>Assume ordinary atomic matrices, ordinary lists, atomic data frame columns and tables containing more than one row and column. A single atomic value in R is technically a vector of length one.</p>
+<p>For practical problems, the most important question is whether you need a vector of values for calculation or a table of observations for further analysis.</p>
+</section>
+</section>
+<section id="inspecting-data-structures" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="inspecting-data-structures"><span class="header-section-number">3.8</span> Inspecting Data Structures</h2>
+<p><span class="essential">Essential (to apply independently)</span></p>
+<p>The following functions are available in a standard R session.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>length(x)</code></td>
+<td>Number of elements or top-level components</td>
+</tr>
+<tr class="even">
+<td><code>dim(x)</code></td>
+<td>Dimensions of a matrix or data frame</td>
+</tr>
+<tr class="odd">
+<td><code>nrow(x)</code></td>
+<td>Number of rows</td>
+</tr>
+<tr class="even">
+<td><code>ncol(x)</code></td>
+<td>Number of columns</td>
+</tr>
+<tr class="odd">
+<td><code>names(x)</code></td>
+<td>Element names or data frame column names</td>
+</tr>
+<tr class="even">
+<td><code>rownames(x)</code></td>
+<td>Row names</td>
+</tr>
+<tr class="odd">
+<td><code>colnames(x)</code></td>
+<td>Column names</td>
+</tr>
+<tr class="even">
+<td><code>class(x)</code></td>
+<td>Object class</td>
+</tr>
+<tr class="odd">
+<td><code>typeof(x)</code></td>
+<td>Underlying storage type</td>
+</tr>
+<tr class="even">
+<td><code>str(x)</code></td>
+<td>Overview of structure and types</td>
+</tr>
+</tbody>
+</table>
+<section id="length-and-dimensions" class="level3" data-number="3.8.1">
+<h3 data-number="3.8.1" class="anchored" data-anchor-id="length-and-dimensions"><span class="header-section-number">3.8.1</span> Length and Dimensions</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb194"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb194-1"><a href="#cb194-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>)</span>
+<span id="cb194-2"><a href="#cb194-2" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb194-3"><a href="#cb194-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb194-4"><a href="#cb194-4" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb196"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb196-1"><a href="#cb196-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb198"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb198-1"><a href="#cb198-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb200"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb200-1"><a href="#cb200-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb202"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb202-1"><a href="#cb202-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb204"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb204-1"><a href="#cb204-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb206"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb206-1"><a href="#cb206-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "name"  "age"   "score"</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Counting Observations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a data frame or tibble, <code>length(df)</code> returns the <strong>number of columns</strong> rather than rows. Use <code>nrow(df)</code> to count observations.</p>
+<p>This differs from pandas, where <code>len(df)</code> returns the number of rows.</p>
+</div>
+</div>
+</section>
+<section id="class-and-structural-conversion" class="level3" data-number="3.8.2">
+<h3 data-number="3.8.2" class="anchored" data-anchor-id="class-and-structural-conversion"><span class="header-section-number">3.8.2</span> Class and Structural Conversion</h3>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb208"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb208-1"><a href="#cb208-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb210"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb210-1"><a href="#cb210-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "list"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb212"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb212-1"><a href="#cb212-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "matrix" "array" </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb214"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb214-1"><a href="#cb214-1" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "integer"</code></pre>
+</div>
+</div>
+<p>A data frame has class <code>"data.frame"</code> but is stored as a list.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Conversion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>is.list(x)</code></td>
+<td><code>as.list(x)</code></td>
+</tr>
+<tr class="even">
+<td><code>is.matrix(x)</code></td>
+<td><code>as.matrix(x)</code></td>
+</tr>
+<tr class="odd">
+<td><code>is.data.frame(x)</code></td>
+<td><code>as.data.frame(x)</code></td>
+</tr>
+<tr class="even">
+<td><code>tibble::is_tibble(x)</code></td>
+<td><code>tibble::as_tibble(x)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb216"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb216-1"><a href="#cb216-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.data.frame</span>(tb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb218"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb218-1"><a href="#cb218-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.matrix</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     name      age  score
+[1,] "Alice"   "19" "85" 
+[2,] "Bob"     "20" "72" 
+[3,] "Charlie" "18" "91" </code></pre>
+</div>
+</div>
+<p>Converting a data frame with character and numeric columns to an ordinary matrix can coerce all elements to character. This is relevant when preparing numerical data for modelling or PCA.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Additional Structural Functions (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>NROW()</code> and <code>NCOL()</code> treat an ordinary vector as a single column.</li>
+<li><code>unlist()</code> simplifies a list into a vector when possible.</li>
+<li><code>is.vector()</code> tests whether an object is a vector with no attributes other than names; matrices and factors need not satisfy this test.</li>
+<li><code>as.vector()</code> can remove attributes and simplifies an object where possible.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="factors" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="factors"><span class="header-section-number">3.9</span> Factors</h2>
+<p><span class="important">Important (to recognise and understand)</span></p>
+<p>A factor represents categorical data with a defined set of possible categories called <strong>levels</strong>. Factors are relevant to hypothesis testing, statistical modelling and visualisation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb220"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb220-1"><a href="#cb220-1" aria-hidden="true" tabindex="-1"></a>region <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb220-2"><a href="#cb220-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Asia"</span>, <span class="st">"Europe"</span>, <span class="st">"Asia"</span>, <span class="st">"Africa"</span>),</span>
+<span id="cb220-3"><a href="#cb220-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Africa"</span>, <span class="st">"Asia"</span>, <span class="st">"Europe"</span>, <span class="st">"Oceania"</span>)</span>
+<span id="cb220-4"><a href="#cb220-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb220-5"><a href="#cb220-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-6"><a href="#cb220-6" aria-hidden="true" tabindex="-1"></a>region</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] Asia   Europe Asia   Africa
+Levels: Africa Asia Europe Oceania</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb222"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb222-1"><a href="#cb222-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Africa"  "Asia"    "Europe"  "Oceania"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb224"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb224-1"><a href="#cb224-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nlevels</span>(region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb226"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb226-1"><a href="#cb226-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>region
+ Africa    Asia  Europe Oceania 
+      1       2       1       0 </code></pre>
+</div>
+</div>
+<p>A factor can contain levels that are not observed in the data. Here there are four possible levels but only three observed categories.</p>
+<section id="ordered-factors" class="level3" data-number="3.9.1">
+<h3 data-number="3.9.1" class="anchored" data-anchor-id="ordered-factors"><span class="header-section-number">3.9.1</span> Ordered Factors</h3>
+<p>For nominal data, there is no inherent category ordering. For ordinal data, categories have a meaningful order.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb228"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb228-1"><a href="#cb228-1" aria-hidden="true" tabindex="-1"></a>rating <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb228-2"><a href="#cb228-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"High"</span>, <span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>),</span>
+<span id="cb228-3"><a href="#cb228-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>),</span>
+<span id="cb228-4"><a href="#cb228-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ordered =</span> <span class="cn">TRUE</span></span>
+<span id="cb228-5"><a href="#cb228-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb228-6"><a href="#cb228-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb228-7"><a href="#cb228-7" aria-hidden="true" tabindex="-1"></a>rating</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] High   Low    Medium High  
+Levels: Low &lt; Medium &lt; High</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb230"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb230-1"><a href="#cb230-1" aria-hidden="true" tabindex="-1"></a>rating[<span class="dv">1</span>] <span class="sc">&gt;</span> rating[<span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+</section>
+<section id="converting-factors" class="level3" data-number="3.9.2">
+<h3 data-number="3.9.2" class="anchored" data-anchor-id="converting-factors"><span class="header-section-number">3.9.2</span> Converting Factors</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb232"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb232-1"><a href="#cb232-1" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"10"</span>, <span class="st">"20"</span>, <span class="st">"30"</span>))</span>
+<span id="cb232-2"><a href="#cb232-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb232-3"><a href="#cb232-3" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(f)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb234"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb234-1"><a href="#cb234-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">as.character</span>(f))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10 20 30</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Factor to Numeric Conversion
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Factors are internally represented by integer codes associated with their levels.</p>
+<p><code>as.numeric(f)</code> therefore returns the codes rather than the numerical values represented by the labels.</p>
+<p>If the labels contain ordinary numerical strings, use <code>as.numeric(as.character(f))</code>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Additional Factor Operations and Python Comparison (Supplementary)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>is.factor(x)</code></td>
+<td>Check whether x is a factor</td>
+</tr>
+<tr class="even">
+<td><code>is.ordered(x)</code></td>
+<td>Check whether x is ordered</td>
+</tr>
+<tr class="odd">
+<td><code>as.integer(x)</code></td>
+<td>Retrieve internal category codes</td>
+</tr>
+<tr class="even">
+<td><code>droplevels(x)</code></td>
+<td>Remove unused levels</td>
+</tr>
+<tr class="odd">
+<td><code>as.character(x)</code></td>
+<td>Retrieve character labels</td>
+</tr>
+</tbody>
+</table>
+<p>Subsetting does not automatically remove unused levels.</p>
+<p>Python’s pandas provides a similar representation:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb236"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb236-1"><a href="#cb236-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb236-2"><a href="#cb236-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb236-3"><a href="#cb236-3" aria-hidden="true" tabindex="-1"></a>rating <span class="op">=</span> pd.Categorical(</span>
+<span id="cb236-4"><a href="#cb236-4" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"High"</span>, <span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>],</span>
+<span id="cb236-5"><a href="#cb236-5" aria-hidden="true" tabindex="-1"></a>    categories<span class="op">=</span>[<span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>],</span>
+<span id="cb236-6"><a href="#cb236-6" aria-hidden="true" tabindex="-1"></a>    ordered<span class="op">=</span><span class="va">True</span></span>
+<span id="cb236-7"><a href="#cb236-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R factor codes are one-based; pandas categorical codes are zero-based. Missing values have different internal representations.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="essential-syntax-summary" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="essential-syntax-summary"><span class="header-section-number">3.10</span> Essential Syntax Summary</h2>
+<p>The following operations should be usable without substantial reliance on documentation.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create vector</td>
+<td><code>c(10, 20, 30)</code></td>
+</tr>
+<tr class="even">
+<td>Select vector elements</td>
+<td><code>x[c(1, 3)]</code></td>
+</tr>
+<tr class="odd">
+<td>Select observations by condition</td>
+<td><code>df[df$price &gt; 100, ]</code> (handle missing values if needed)</td>
+</tr>
+<tr class="even">
+<td>Select columns as table</td>
+<td><code>df[c("product", "price")]</code></td>
+</tr>
+<tr class="odd">
+<td>Extract column</td>
+<td><code>df$price</code> or <code>df[["price"]]</code></td>
+</tr>
+<tr class="even">
+<td>Extract element</td>
+<td><code>df[2, 3]</code></td>
+</tr>
+<tr class="odd">
+<td>Create calculated column</td>
+<td><code>df$total &lt;- df$price * df$quantity</code></td>
+</tr>
+<tr class="even">
+<td>Count matching observations</td>
+<td><code>sum(condition, na.rm = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Count rows</td>
+<td><code>nrow(df)</code></td>
+</tr>
+<tr class="even">
+<td>Count columns</td>
+<td><code>ncol(df)</code></td>
+</tr>
+<tr class="odd">
+<td>Inspect column names</td>
+<td><code>names(df)</code></td>
+</tr>
+<tr class="even">
+<td>Inspect types and structure</td>
+<td><code>str(df)</code></td>
+</tr>
+</tbody>
+</table>
+<p>When revising, practise building small data frames, constructing logical conditions, extracting columns, adding calculated variables and checking the resulting observations. More elaborate details of indexing and the R object system can be retained as a reference.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

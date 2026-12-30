@@ -1,1 +1,878 @@
 # Data Structures and Indexing
+
+This chapter covers the data structures most commonly encountered in R, with particular emphasis on accessing, modifying and inspecting data frames. 
+
+## Overview of Data Structures
+
+[Important (to recognise and understand)]{.important}
+
+| Structure | Dimensions | Contents | Creation |
+|---|---|---|---|
+| Atomic vector | 1D | Elements of the same type | `c()` |
+| List | 1D | Objects of potentially different types and sizes | `list()` |
+| Atomic matrix | 2D | Elements of the same type | `matrix()` |
+| Data frame | 2D | Columns of potentially different types | `data.frame()` |
+| Tibble | 2D | A modern variation of the data frame | `tibble()` |
+| Factor | 1D | Categorical observations with defined levels | `factor()` |
+
+::: {.callout-note collapse="true"}
+## Python Comparison
+
+| R | Approximate Python analogue |
+|---|---|
+| Unnamed atomic vector | NumPy 1D array |
+| Named atomic vector | pandas Series |
+| Unnamed list | Python list |
+| Named list | Python dictionary |
+| Atomic matrix | NumPy 2D array |
+| Data frame / tibble | pandas DataFrame |
+| Factor | pandas Categorical |
+
+These are useful analogues, not exact equivalents. In particular, names in R are optional attributes, whereas dictionary keys in Python are required and unique.
+:::
+
+## Vectors
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 1]{.exam-reference}
+
+An **atomic vector** is a collection of elements of the same underlying data type. An individual value in R is itself a vector of length one.
+
+### Creating Vectors
+
+`c()` combines values into a vector. The resulting vector has a common underlying type.
+
+```{r}
+x <- c(10, 20, 30, 40, 50)
+x
+
+c("UK", "Singapore", "Japan")
+c(TRUE, FALSE, TRUE)
+length(x)
+```
+
+Combining different atomic types may cause automatic type coercion, as discussed in Chapter 1.
+
+```{r}
+c(1, TRUE, "three")
+```
+
+### Vector Indexing
+
+R uses **one-based indexing**. Square brackets select a subset of a vector.
+
+```{r}
+x <- c(10, 20, 30, 40, 50)
+
+x[1]             # First element
+x[2:4]           # Elements 2, 3 and 4
+x[c(1, 3, 5)]    # Specified positions
+x[-2]            # Exclude second element
+x[-c(2, 4)]      # Exclude second and fourth elements
+```
+
+Logical conditions can be used to *select elements satisfying a criterion*.
+
+```{r}
+x > 25
+x[x > 25]
+
+x[x >= 20 & x <= 40]
+x[x %in% c(10, 30, 50)]
+```
+
+R evaluates the condition elementwise and uses the resulting logical vector to determine which elements to retain.
+
+::: {.callout-warning}
+## Indexing Pitfalls
+
+- R starts indexing from 1, whereas Python starts indexing from 0.
+- `2:4` **includes both endpoints**, whereas in Python the right endpoint is excluded.
+- In R, `x[-1]` **excludes the first element**. In Python, it selects the last element.
+- Positive and negative indices cannot be mixed in the same index vector (except for zero).
+:::
+
+Indexing can also modify elements.
+
+```{r}
+v <- c(10, 20, 30, 40)
+v[2] <- 100
+v[v > 30] <- 0
+v
+```
+
+### Sequences and Repetition
+
+[Important (to recognise and understand)]{.important}
+
+| Syntax | Purpose |
+|---|---|
+| `1:5` | Consecutive integers from 1 to 5 |
+| `seq(0, 10, by = 2)` | Sequence with a specified step |
+| `seq(0, 10, length.out = 5)` | Five equally spaced values |
+| `seq_len(n)` | Sequence of length n starting at 1 |
+| `rep(x, times = 2)` | Repeat the entire vector twice |
+| `rep(x, each = 2)` | Repeat each element twice |
+
+```{r}
+seq(0, 10, by = 2)
+
+rep(c(1, 2, 3), times = 2)
+rep(c(1, 2, 3), each = 2)
+```
+
+`seq_len(nrow(df))` will be useful when constructing training and test datasets later in the book. Unlike `1:nrow(df)`, it *returns an empty sequence when the data frame has no rows*.
+
+### Named Vectors
+
+[Important (to recognise and understand)]{.important}
+
+Elements may optionally be **assigned names**.
+
+```{r}
+scores <- c(Alice = 85, Bob = 72, Charlie = 91)
+
+scores[2]
+scores["Bob"]
+scores[c("Alice", "Charlie")]
+names(scores)
+```
+
+Names coexist with positional indices; they are not required to be unique. For an atomic vector, `x["name"]` retains the name, while `x[["name"]]` extracts the individual value without its name.
+
+::: {.callout-note collapse="true"}
+## Additional Indexing Behaviour
+
+For an ordinary named atomic vector:
+
+| Expression | Result |
+|---|---|
+| `x[0]` | Empty vector |
+| `x[]` | All elements |
+| `x[c(2, 2)]` | Second element twice |
+| `x[100]` | NA if the position does not exist |
+| `x["unknown"]` | NA if the name does not exist |
+
+These rules are for atomic vector subsetting with `[ ]`. Other objects and extraction operators may behave differently.
+:::
+
+## Lists
+
+[Important (to recognise and understand)]{.important}
+
+Lists store objects of potentially different types, lengths and dimensions. They are particularly relevant when statistical and machine learning functions return several different results.
+
+```{r}
+student <- list(
+  name = "Alice",
+  marks = c(80, 75, 90),
+  passed = TRUE
+)
+
+student
+length(student)
+```
+
+The list has three top-level elements, even though its second element contains several values.
+
+### Selecting versus Extracting Elements
+
+```{r}
+student[2]       # A list of one element, which is the marks vector.
+student[[2]]     # The marks vector itself
+student$marks    # The marks vector itself
+```
+
+`[ ]` selects a subset of the list. `[[ ]]` extracts an object contained in a list. `$` extracts an object by name.
+
+```{r}
+mean(student$marks)
+student$marks[2]
+```
+
+### Nested Lists
+
+Lists may contain other lists. This is common in model outputs.
+
+```{r}
+result <- list(
+  model = "example",
+  output = list(
+    predictions = c(10, 15, 20),
+    rmse = 2.5
+  )
+)
+
+result$output$predictions
+result[["output"]][["rmse"]]
+```
+
+The same principles will be used to access regression, random forest and PCA results in later chapters.
+
+::: {.callout-note collapse="true" icon=false}
+## Modifying Lists (Supplementary)
+
+```{r}
+student$year <- 2027
+student$name <- "Bob"
+student$year <- NULL
+student
+```
+
+Assigning NULL using `$` or `[[ ]]` removes a list element. To retain an element whose value is NULL, use an assignment such as `student["year"] <- list(NULL)`.
+:::
+
+## Matrices
+
+[Important (to recognise and understand)]{.important}
+
+An ordinary atomic matrix is a two-dimensional array whose elements share an underlying data type.
+
+### Creating and Combining Matrices
+
+```{r}
+A <- matrix(1:6, nrow = 2)
+A
+
+matrix(1:6, nrow = 2, byrow = TRUE)
+```
+
+R fills matrices column-wise by default. `byrow = TRUE` fills them row-wise instead.
+
+```{r}
+u <- c(1, 2, 3)
+v <- c(4, 5, 6)
+
+rbind(u, v)
+cbind(u, v)
+```
+
+### Matrix Indexing and Dimensions
+
+```{r}
+A[2, 3]             # Element in row 2, column 3
+A[1, ]              # First row as a vector
+A[, 2]              # Second column as a vector
+A[, 2:3]            # Second and third columns
+A[, 2, drop = FALSE] # Preserve matrix dimensions
+
+dim(A)
+nrow(A)
+ncol(A)
+length(A)
+```
+
+A single index, such as `A[2]`, selects an element in column-major order rather than an entire row or column.
+
+Unlike data frames, `length(A)` returns the total number of matrix elements.
+
+::: {.callout-note collapse="true" icon=false}
+## Matrix Operations (Supplementary)
+
+| Syntax | Purpose |
+|---|---|
+| `A + B` | Elementwise addition |
+| `A * B` | Elementwise multiplication |
+| `A %*% B` | Matrix multiplication (compatible dimensions) |
+| `t(A)` | Transpose |
+| `diag(A)` | Extract diagonal of a matrix |
+| `diag(n)` | Construct an n by n identity matrix |
+| `solve(A)` | Inverse of a nonsingular square matrix |
+| `solve(A, b)` | Solve a linear system |
+| `det(A)` | Determinant of a square matrix |
+
+The Python NumPy equivalents of elementwise and matrix multiplication are `*` and `@`, respectively.
+:::
+
+## Data Frames
+
+[Essential (to apply independently)]{.essential}
+
+[Information sheet: p. 1 for creation and indexing; p. 2 for column extraction]{.exam-reference}
+
+A **data frame** is a list of columns arranged in a two-dimensional tabular structure. Each column has the same number of observations, but different columns may have different data types.
+
+In a typical tidy dataset, each row represents an observation and each column represents a variable.
+
+### Creating Data Frames
+
+```{r}
+sales <- data.frame(
+  id = 1:5,
+  product = c("Laptop", "Monitor", "Keyboard", "Laptop", "Monitor"),
+  price = c(850, 250, 75, 900, NA),
+  quantity = c(2, 3, 5, 1, 2),
+  unit_cost = c(650, 180, 40, 650, 180)
+)
+
+sales
+```
+
+Data frames will usually be imported from CSV files in the examination, rather than created manually. However, small manually created data frames are useful when testing an operation.
+
+### Selecting Rows and Columns
+
+The general syntax for two-dimensional indexing is:
+
+```r
+df[rows, columns]
+```
+
+An omitted index *selects all rows or all columns along that dimension*.
+
+```{r}
+sales[2, ]                  # Second observation
+sales[1:3, ]                # First three observations
+sales[, 2:3]                # Columns 2 and 3
+sales[2, 3]                 # Price of second observation
+sales[-1, ]                 # All but first observation
+sales[, c("product", "price")]
+```
+
+Similar to a pandas dataframe in Python, a single index without a comma selects columns, because a data frame is also a list of columns.
+
+```{r}
+sales[2]
+sales["product"]
+```
+
+These return one-column data frames, not rows.
+
+### Extracting Columns
+
+For calculations on individual numerical variables, extract the column as a vector using `$` or `[[ ]]`. For example, the following three expressions extract the same column.
+
+```{r}
+sales$price
+sales[["price"]]
+sales[[3]]
+```
+
+```{r}
+mean(sales$price, na.rm = TRUE)
+```
+
+A column name containing spaces or punctuation can be *referenced using backticks or a character index*.
+
+```{r}
+example_df <- data.frame(
+  "Unit Price" = c(10, 20),
+  check.names = FALSE
+)
+
+example_df$`Unit Price`
+example_df[["Unit Price"]]
+```
+
+Chapter 3 explains why imported column names may differ from their names in the original file.
+
+### Conditional Indexing
+
+A logical condition determines which observations to retain.
+
+```{r}
+condition <- sales$product == "Laptop"
+condition
+```
+
+As with vectors, only certain rows or columns which satisfy a given condition can be extracted through conditional indexing. In this case, `condition` is a vector of booleans.
+
+```{r}
+sales[condition, ]
+```
+
+Multiple conditions can be combined.
+
+```{r}
+sales[sales$product == "Laptop" & sales$quantity >= 2, ]
+
+sales[sales$product %in% c("Laptop", "Monitor"), ]
+```
+
+Rows and columns can be selected simultaneously.
+
+```{r}
+sales[sales$quantity >= 3, c("product", "quantity")]
+```
+
+#### Handling Missing Values in Conditions
+
+A condition involving a missing value may itself evaluate to NA.
+
+```{r}
+sales$price > 100
+```
+
+Base R indexing with an NA in a logical row index may produce an NA row. To retain only rows with a known price above 100, explicitly exclude missing values. In the example below, we use `!is.na()` to extract non-NA values.
+
+```{r}
+known_expensive <- !is.na(sales$price) & sales$price > 100
+
+sales[known_expensive, ]
+```
+
+Chapter 4 introduces `dplyr::filter()`, which retains only rows where its condition evaluates to TRUE.
+
+### Counting Observations that Satisfy Conditions
+
+Logical vectors are useful not only for selecting rows but also for calculating counts and proportions. Here we use the fact that in R, `TRUE` is converted to the numerical value 1, and `FALSE` is converted to 0 when performing arithmetic.
+
+```{r}
+condition <- sales$product == "Laptop" & sales$quantity >= 1
+
+sum(condition)
+nrow(sales[condition, ])
+mean(condition)
+any(condition)
+all(condition)
+```
+
+| Objective | Syntax |
+|---|---|
+| Select matching observations | `df[condition, ]` |
+| Count matching observations | `sum(condition, na.rm = TRUE)` |
+| Count rows of a subset | `nrow(subset_df)` |
+| Proportion of known conditions that are TRUE | `mean(condition, na.rm = TRUE)` |
+| At least one condition is TRUE | `any(condition, na.rm = TRUE)` |
+| All non-missing conditions are TRUE | `all(condition, na.rm = TRUE)` |
+
+The first expression assumes that the condition contains no NA values or that they have been dealt with. When calculating a proportion, consider whether missing observations should be excluded from the denominator.
+
+### Adding and Modifying Columns
+
+A common pattern in data analysis is to extract one or more columns, transform their values and assign the results to a new column.
+
+```{r}
+sales$revenue <- sales$price * sales$quantity
+sales$profit <- (sales$price - sales$unit_cost) * sales$quantity
+sales$bulk_order <- sales$quantity >= 3
+
+sales
+```
+
+These operations are vectorised, as discussed in Chapter 1. No loop is required.
+
+Existing columns can also be modified in place.
+
+```{r}
+sales[2, "quantity"] <- 4
+
+# Recalculate dependent columns after modifying the data.
+sales$revenue <- sales$price * sales$quantity
+sales$profit <- (sales$price - sales$unit_cost) * sales$quantity
+sales$bulk_order <- sales$quantity >= 3
+
+sales
+```
+
+The same column-assignment pattern can be used for type conversion or for constructing identifiers.
+
+```{r}
+records <- data.frame(
+  date = c("2026-01-03", "2026-02-05"),
+  year = c(2026, 2026),
+  month = c(1, 2)
+)
+
+records$date <- as.Date(records$date)
+records$key <- paste(records$year, records$month, sep = "-")
+records
+```
+
+The details of date manipulation and string processing are covered in Chapter 7.
+
+### Removing Columns
+
+Negative indexing produces a subset without changing the original object unless the result is assigned. 
+
+```{r}
+sales[, -1]
+```
+
+::: {.callout-tip}
+Assigning NULL to a column removes it from the data frame.
+
+```{r}
+sales$bulk_order <- NULL
+names(sales)
+```
+:::
+
+::: {.callout-warning}
+## Assignment is Required
+
+An expression such as `sales[, -1]` returns a modified data frame. It does not permanently update `sales` unless the result is assigned.
+
+This principle also applies to most data manipulation functions introduced in the next part of the book.
+:::
+
+::: {.callout-note collapse="true"}
+## Python Comparison
+
+The closest analogue is a pandas DataFrame. Python below assumes `import pandas as pd`.
+
+| Operation | R | Python (pandas) |
+|---|---|---|
+| Create table | `data.frame()` | `pd.DataFrame()` |
+| Select first row as table | `df[1, ]` | `df.iloc[[0]]` |
+| Select named column as table | `df["price"]` | `df[["price"]]` |
+| Extract named column | `df$price` | `df["price"]` |
+| Conditional row selection | `df[df$price > 100, ]` | `df[df["price"] > 100]` |
+| Create a column | `df$new <- values` | `df["new"] = values` |
+
+Pandas explicitly distinguishes label-based indexing (`.loc`) and position-based indexing (`.iloc`). Note that their missing-value behaviour and return types are not always identical to R's.
+:::
+
+## Tibbles
+
+[Package: tibble (tidyverse)]{.package}
+
+[Important (to recognise and understand)]{.important}
+
+A tibble is a variation of the conventional data frame used extensively in the tidyverse. In particular, importing data with `read_csv()` produces a tibble.
+
+To use tibble functions, load the package directly or load the tidyverse collection.
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+tb <- tibble(
+  product = c("Laptop", "Monitor"),
+  price = c(850, 250)
+)
+
+tb
+```
+
+An existing data frame can be converted to a tibble, and vice versa.
+
+```{r}
+tb <- as_tibble(sales)
+as.data.frame(tb)
+```
+
+### Differences between Data Frames and Tibbles
+
+| Property | Data frame | Tibble |
+|---|---|---|
+| Creation | `data.frame()` | `tibble()` |
+| Printing | Conventional table | Compact with column types |
+| Single-column `[, ]` | Usually returns the column vector | Returns a tibble by default |
+| Partial matching with `$` | Possible | Not supported |
+| Recycling during creation | Compatible shorter vectors | Generally only length-one vectors |
+| Row names | Supported | Generally avoided |
+| Non-syntactic column names | Usually modified during creation | Preserved by default |
+
+```{r}
+sales[, "price"]
+tb[, "price"]
+
+tb$price
+tb[["price"]]
+```
+
+::: {.callout-important}
+## Practical Implication
+
+For both data frames and tibbles, use `$` or `[[ ]]` when you need the column itself and use `[ ]` with appropriate indices when you need a tabular subset.
+
+Be particularly careful when moving between `read.csv()` and `read_csv()` because they return different classes.
+:::
+
+## Indexing and Return Types
+
+[Essential (to apply independently)]{.essential}
+
+The important distinction is between selecting a **subset of a container** and extracting the **object inside a container**.
+
+| Operator | Purpose |
+|---|---|
+| `[ ]` | Select one or more elements or a tabular subset |
+| `[[ ]]` | Extract an individual object |
+| `$` | Extract an individual named object from a list-like object |
+
+For an ordinary list, `x[1]` returns a list containing the first element, while `x[[1]]` returns the first element itself. The same distinction applies to one-dimensional subsetting of a data frame.
+
+### Data Frames: One Index versus Two Indices
+
+```{r}
+df <- data.frame(
+  name = c("Alice", "Bob", "Charlie"),
+  age = c(19, 20, 18),
+  score = c(85, 72, 91)
+)
+
+df[2]
+df[2, ]
+df[, 2]
+df[[2]]
+```
+
+| Expression | Meaning | Result in this example |
+|---|---|---|
+| `df[2]` | Select second column as a table | 3 by 1 data frame |
+| `df[2, ]` | Select second row | 1 by 3 data frame |
+| `df[, 2]` | Select second column | Numeric vector of length 3 |
+| `df[[2]]` | Extract second column | Numeric vector of length 3 |
+| `df[2, 2]` | Select individual value | Numeric vector of length 1 |
+
+### Dimension Dropping
+
+[Important (to recognise and understand)]{.important}
+
+R may simplify the result of two-dimensional subsetting if only one row or column is selected.
+
+For matrices, a single row or column is normally simplified to a vector. For conventional data frames, selecting a single column normally returns the column itself, whereas selecting a single row with multiple columns returns a data frame.
+
+To prevent this simplification, use `drop = FALSE`.
+
+```{r}
+df[, "age"]
+df[, "age", drop = FALSE]
+
+dim(df[, "age", drop = FALSE])
+```
+
+Tibbles preserve their tabular structure by default when subsetted using `[ ]`.
+
+### Limitations of the Dollar Operator
+
+[Important (to recognise and understand)]{.important}
+
+The `$` operator cannot be used with ordinary atomic vectors, even when those vectors have names.
+
+```{r}
+v <- c(a = 10, b = 20)
+v[["a"]]
+```
+
+The following expression produces an error.
+
+```r
+v$a
+```
+
+Also, `$` interprets the name after it literally. When a column name is stored in a variable, use `[[ ]]` instead.
+
+```{r}
+key <- "age"
+df[[key]]
+df$key
+```
+
+The latter expression searches for a column named "key", which does not exist here.
+
+::: {.callout-note collapse="true"}
+## Partial Name Matching (Supplementary)
+
+Ordinary lists and data frames may allow unique partial name matching with `$`.
+
+```{r}
+x <- list(population = 1000)
+x$pop
+x[["pop"]]
+```
+
+Prefer exact names. Tibbles do not use partial matching with `$`.
+:::
+
+### Summary of Return Types
+
+| Expression | Atomic vector | List | Matrix | Data frame | Tibble |
+|---|---|---|---|---|---|
+| `x[1]` | **Vector** | List | Vector | **Data frame** | Tibble |
+| `x[[1]]` | **Single value** | Contained object | Single value | **Column** | Column |
+| `x$name` | Invalid | Named object | Invalid | Column | Column |
+| `x[1, ]` | Invalid | Invalid | Vector | Data frame | Tibble |
+| `x[, 1]` | Invalid | Invalid | Vector | Usually vector | Tibble |
+| `x[1, 1]` | Invalid | Invalid | Single value | Usually single value | Tibble |
+| `x[, 1, drop = FALSE]` | Invalid | Invalid | Matrix | Data frame | Tibble |
+
+Assume ordinary atomic matrices, ordinary lists, atomic data frame columns and tables containing more than one row and column. A single atomic value in R is technically a vector of length one.
+
+For practical problems, the most important question is whether you need a vector of values for calculation or a table of observations for further analysis.
+
+## Inspecting Data Structures
+
+[Essential (to apply independently)]{.essential}
+
+The following functions are available in a standard R session.
+
+| Function | Purpose |
+|---|---|
+| `length(x)` | Number of elements or top-level components |
+| `dim(x)` | Dimensions of a matrix or data frame |
+| `nrow(x)` | Number of rows |
+| `ncol(x)` | Number of columns |
+| `names(x)` | Element names or data frame column names |
+| `rownames(x)` | Row names |
+| `colnames(x)` | Column names |
+| `class(x)` | Object class |
+| `typeof(x)` | Underlying storage type |
+| `str(x)` | Overview of structure and types |
+
+### Length and Dimensions
+
+```{r}
+v <- c(10, 20, 30)
+A <- matrix(1:6, nrow = 2)
+
+length(v)
+length(A)
+length(df)
+
+dim(df)
+nrow(df)
+ncol(df)
+names(df)
+```
+
+::: {.callout-warning}
+## Counting Observations
+
+For a data frame or tibble, `length(df)` returns the **number of columns** rather than rows. Use `nrow(df)` to count observations.
+
+This differs from pandas, where `len(df)` returns the number of rows.
+:::
+
+### Class and Structural Conversion
+
+[Important (to recognise and understand)]{.important}
+
+```{r}
+class(df)
+typeof(df)
+class(A)
+typeof(A)
+```
+
+A data frame has class `"data.frame"` but is stored as a list.
+
+| Test | Conversion |
+|---|---|
+| `is.list(x)` | `as.list(x)` |
+| `is.matrix(x)` | `as.matrix(x)` |
+| `is.data.frame(x)` | `as.data.frame(x)` |
+| `tibble::is_tibble(x)` | `tibble::as_tibble(x)` |
+
+```{r}
+is.data.frame(tb)
+as.matrix(df)
+```
+
+Converting a data frame with character and numeric columns to an ordinary matrix can coerce all elements to character. This is relevant when preparing numerical data for modelling or PCA.
+
+::: {.callout-note collapse="true" icon=false}
+## Additional Structural Functions (Supplementary)
+
+- `NROW()` and `NCOL()` treat an ordinary vector as a single column.
+- `unlist()` simplifies a list into a vector when possible.
+- `is.vector()` tests whether an object is a vector with no attributes other than names; matrices and factors need not satisfy this test.
+- `as.vector()` can remove attributes and simplifies an object where possible.
+:::
+
+## Factors
+
+[Important (to recognise and understand)]{.important}
+
+A factor represents categorical data with a defined set of possible categories called **levels**. Factors are relevant to hypothesis testing, statistical modelling and visualisation.
+
+```{r}
+region <- factor(
+  c("Asia", "Europe", "Asia", "Africa"),
+  levels = c("Africa", "Asia", "Europe", "Oceania")
+)
+
+region
+levels(region)
+nlevels(region)
+table(region)
+```
+
+A factor can contain levels that are not observed in the data. Here there are four possible levels but only three observed categories.
+
+### Ordered Factors
+
+For nominal data, there is no inherent category ordering. For ordinal data, categories have a meaningful order.
+
+```{r}
+rating <- factor(
+  c("High", "Low", "Medium", "High"),
+  levels = c("Low", "Medium", "High"),
+  ordered = TRUE
+)
+
+rating
+rating[1] > rating[2]
+```
+
+### Converting Factors
+
+```{r}
+f <- factor(c("10", "20", "30"))
+
+as.numeric(f)
+as.numeric(as.character(f))
+```
+
+::: {.callout-warning}
+## Factor to Numeric Conversion
+
+Factors are internally represented by integer codes associated with their levels.
+
+`as.numeric(f)` therefore returns the codes rather than the numerical values represented by the labels.
+
+If the labels contain ordinary numerical strings, use `as.numeric(as.character(f))`.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## Additional Factor Operations and Python Comparison (Supplementary)
+
+| Syntax | Purpose |
+|---|---|
+| `is.factor(x)` | Check whether x is a factor |
+| `is.ordered(x)` | Check whether x is ordered |
+| `as.integer(x)` | Retrieve internal category codes |
+| `droplevels(x)` | Remove unused levels |
+| `as.character(x)` | Retrieve character labels |
+
+Subsetting does not automatically remove unused levels.
+
+Python's pandas provides a similar representation:
+
+```python
+import pandas as pd
+
+rating = pd.Categorical(
+    ["High", "Low", "Medium", "High"],
+    categories=["Low", "Medium", "High"],
+    ordered=True
+)
+```
+
+R factor codes are one-based; pandas categorical codes are zero-based. Missing values have different internal representations.
+:::
+
+## Essential Syntax Summary
+
+The following operations should be usable without substantial reliance on documentation.
+
+| Task | Syntax |
+|---|---|
+| Create vector | `c(10, 20, 30)` |
+| Select vector elements | `x[c(1, 3)]` |
+| Select observations by condition | `df[df$price > 100, ]` (handle missing values if needed) |
+| Select columns as table | `df[c("product", "price")]` |
+| Extract column | `df$price` or `df[["price"]]` |
+| Extract element | `df[2, 3]` |
+| Create calculated column | `df$total <- df$price * df$quantity` |
+| Count matching observations | `sum(condition, na.rm = TRUE)` |
+| Count rows | `nrow(df)` |
+| Count columns | `ncol(df)` |
+| Inspect column names | `names(df)` |
+| Inspect types and structure | `str(df)` |
+
+When revising, practise building small data frames, constructing logical conditions, extracting columns, adding calculated variables and checking the resulting observations. More elaborate details of indexing and the R object system can be retained as a reference.

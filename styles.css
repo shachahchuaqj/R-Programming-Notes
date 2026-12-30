@@ -16,3 +16,31 @@
   color: #90d4c4;
   font-weight: 600;
 }
+
+/* =========================================
+   Required packages
+   ========================================= */
+   
+.package {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* =========================================
+   Appearance in R information sheet for exam
+   ========================================= */
+
+.exam-reference {
+  display: inline-block;
+  background-color: #fadbff;
+  color: #b441d1;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 400;
+}
